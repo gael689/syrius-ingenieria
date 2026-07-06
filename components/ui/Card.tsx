@@ -6,6 +6,8 @@ type CardProps = {
   /** Añade elevación sutil al hover (para tarjetas enlazadas). */
   interactive?: boolean;
   className?: string;
+  /** Props extra reenviadas al elemento (ej. `href` cuando `as={Link}`). */
+  [prop: string]: unknown;
 };
 
 /**
@@ -17,6 +19,7 @@ export function Card({
   as: Tag = "div",
   interactive = false,
   className = "",
+  ...rest
 }: CardProps) {
   const hover = interactive
     ? "transition-shadow duration-150 hover:shadow-md hover:border-slate-300"
@@ -24,6 +27,7 @@ export function Card({
   return (
     <Tag
       className={`rounded-md border border-border bg-surface p-6 shadow-sm ${hover} ${className}`}
+      {...rest}
     >
       {children}
     </Tag>
