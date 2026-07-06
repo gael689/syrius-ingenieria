@@ -1,65 +1,56 @@
-import Image from "next/image";
+import { Section } from "@/components/layout/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { Badge } from "@/components/ui/Badge";
 
+/**
+ * Home provisional (Fase 1): valida tokens, tipografía y componentes base.
+ * Se reemplaza por el Inicio real en la Fase 2 (hero, bloques de valor, etc.).
+ */
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <Section>
+        <div className="flex flex-col gap-6">
+          <Badge>Fase 1 · Fundaciones</Badge>
+          <SectionHeading
+            eyebrow="Automatización · Instrumentación · Control de procesos"
+            title="Soluciones de automatización e instrumentación para la industria"
+            subtitle="Andamiaje listo: tokens de diseño, tipografía IBM Plex Sans, layout raíz, Header con navegación y Footer. El contenido real llega en las próximas fases."
+          />
+          <div className="flex flex-wrap gap-3">
+            <Button href="/contacto" size="lg">
+              Contactanos
+            </Button>
+            <Button href="/productos" size="lg" variant="secondary">
+              Ver productos
+            </Button>
+          </div>
+        </div>
+      </Section>
+
+      <Section variant="subtle">
+        <SectionHeading
+          eyebrow="Componentes base"
+          title="Piezas reutilizables"
+          subtitle="Container, Section, SectionHeading, Button, Card y Badge — la base sobre la que se construyen todas las secciones."
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            "Representantes de Emerson",
+            "Asesoramiento técnico",
+            "Stock disponible",
+          ].map((titulo) => (
+            <Card key={titulo} interactive>
+              <h3 className="text-h3 font-semibold">{titulo}</h3>
+              <p className="mt-2 text-body text-text-muted">
+                Tarjeta de ejemplo usando los tokens del sistema de diseño.
+              </p>
+            </Card>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </Section>
+    </>
   );
 }
