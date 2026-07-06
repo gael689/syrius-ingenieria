@@ -73,66 +73,72 @@
 
 /* ============================================================
    Reset / base
+   IMPORTANTE: va dentro de @layer base para que las utilidades de
+   Tailwind (text-*, bg-*) ganen sobre estas reglas de elemento. Sin la
+   capa, el CSS "sin capa" pisa las utilidades y, por ejemplo, un
+   <h2 class="text-text-invert"> sobre navy quedaría con color oscuro.
    ============================================================ */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
-}
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
 
-body {
-  margin: 0;
-  min-height: 100%;
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  font-size: var(--text-body);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
-h1,
-h2,
-h3,
-h4 {
-  color: var(--color-text);
-  font-weight: 600;
-  line-height: 1.15;
-  text-wrap: balance;
-  margin: 0;
-}
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-text);
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+    margin: 0;
+  }
 
-p {
-  margin: 0;
-  text-wrap: pretty;
-}
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-img {
-  max-width: 100%;
-  height: auto;
-}
+  img {
+    max-width: 100%;
+    height: auto;
+  }
 
-/* Foco visible y accesible en toda la UI interactiva */
-:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-  border-radius: 3px;
-}
+  /* Foco visible y accesible en toda la UI interactiva */
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
 
-::selection {
-  background: var(--color-primary);
-  color: var(--color-text-invert);
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-text-invert);
+  }
 }
 
 /* Ancho de lectura cómodo para bloques de texto largo */

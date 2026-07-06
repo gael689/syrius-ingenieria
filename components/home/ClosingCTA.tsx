@@ -13,11 +13,7 @@ export function ClosingCTA() {
           Hablemos de tu próximo proyecto
         </h2>
         <p className="max-w-2xl text-body text-slate-300">{compromiso}</p>
-        <Button
-          href="/contacto"
-          size="lg"
-          className="bg-white text-primary hover:bg-slate-300"
-        >
+        <Button href="/contacto" size="lg" variant="inverse">
           Contactanos
         </Button>
       </Container>

@@ -22,11 +22,7 @@ export function EmersonStrip() {
           </p>
         </div>
         <div className="shrink-0">
-          <Button
-            href="/emerson"
-            size="lg"
-            className="bg-white text-primary hover:bg-slate-300"
-          >
+          <Button href="/emerson" size="lg" variant="inverse">
             Conocé Emerson
           </Button>
         </div>
