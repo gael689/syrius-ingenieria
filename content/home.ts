@@ -44,31 +44,31 @@ export const valoresIntro =
   "Somos representantes de Emerson en Bahía Blanca, acercando tecnologías de clase mundial para industrias como Oil & Gas, petroquímica, química, energía, alimentos, tratamiento de agua y otras aplicaciones industriales.";
 
 export type SolucionItem = {
-  icon: IconName;
   titulo: string;
   texto: string;
   href: string;
+  image: string;
 };
 
 export const soluciones: SolucionItem[] = [
   {
-    icon: "valve",
     titulo: "Válvulas",
     texto: "Control, seguridad y bloqueo para los procesos más exigentes.",
     href: "/productos/valvulas",
+    image: "/images/home/solutions-valvulas.jpeg",
   },
   {
-    icon: "cpu",
     titulo: "Automatización",
     texto:
       "Actuadores, posicionadores digitales y control en tiempo real.",
     href: "/productos/automatizacion",
+    image: "/images/home/solutions-automatizacion.jpeg",
   },
   {
-    icon: "gauge",
     titulo: "Instrumentos de Medición",
     texto: "Caudal, temperatura, presión y nivel con alta precisión.",
     href: "/productos/instrumentos-de-medicion",
+    image: "/images/home/solutions-instrumentos.jpeg",
   },
 ];
 

@@ -4,6 +4,7 @@ import { EmersonStrip } from "@/components/home/EmersonStrip";
 import { SolutionsPreview } from "@/components/home/SolutionsPreview";
 import { SectorsStrip } from "@/components/home/SectorsStrip";
 import { ClosingCTA } from "@/components/home/ClosingCTA";
+import { Reveal } from "@/components/common/Reveal";
 
 /**
  * Inicio (Fase 2). Ritmo alternado default / subtle / dark para que las
@@ -13,11 +14,21 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <ValueCards />
-      <EmersonStrip />
-      <SolutionsPreview />
-      <SectorsStrip />
-      <ClosingCTA />
+      <Reveal>
+        <ValueCards />
+      </Reveal>
+      <Reveal>
+        <EmersonStrip />
+      </Reveal>
+      <Reveal>
+        <SolutionsPreview />
+      </Reveal>
+      <Reveal>
+        <SectorsStrip />
+      </Reveal>
+      <Reveal>
+        <ClosingCTA />
+      </Reveal>
     </>
   );
 }

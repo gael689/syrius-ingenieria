@@ -12,15 +12,50 @@ export const emersonPagina = {
   ctaHref: "https://www.emerson.com/es/corporate",
 } as const;
 
-export type Marca = { nombre: string; descripcion: string };
+export type Marca = { slug: string; nombre: string; descripcion: string; image: string };
 
 /** Marcas del grupo Emerson que Syrius ofrece (ver docs/05). */
 export const marcasEmerson: Marca[] = [
-  { nombre: "Fisher", descripcion: "Válvulas de control" },
-  { nombre: "Rosemount", descripcion: "Instrumentación de medición" },
-  { nombre: "Crosby", descripcion: "Válvulas de alivio de presión" },
-  { nombre: "Anderson Greenwood", descripcion: "Válvulas de seguridad" },
-  { nombre: "Micro Motion", descripcion: "Caudalímetros Coriolis" },
-  { nombre: "Bettis", descripcion: "Actuadores" },
-  { nombre: "FIELDVUE", descripcion: "Posicionadores digitales" },
+  {
+    slug: "fisher",
+    nombre: "Fisher",
+    descripcion: "Válvulas de control",
+    image: "/images/emerson/marca-fisher.jpeg",
+  },
+  {
+    slug: "rosemount",
+    nombre: "Rosemount",
+    descripcion: "Instrumentación de medición",
+    image: "/images/emerson/marca-rosemount.jpeg",
+  },
+  {
+    slug: "crosby",
+    nombre: "Crosby",
+    descripcion: "Válvulas de alivio de presión",
+    image: "/images/emerson/marca-crosby.png",
+  },
+  {
+    slug: "anderson-greenwood",
+    nombre: "Anderson Greenwood",
+    descripcion: "Válvulas de seguridad",
+    image: "/images/emerson/marca-anderson-greenwood.jpeg",
+  },
+  {
+    slug: "micro-motion",
+    nombre: "Micro Motion",
+    descripcion: "Caudalímetros Coriolis",
+    image: "/images/emerson/marca-micro-motion.jpeg",
+  },
+  {
+    slug: "bettis",
+    nombre: "Bettis",
+    descripcion: "Actuadores",
+    image: "/images/emerson/marca-bettis.jpeg",
+  },
+  {
+    slug: "fieldvue",
+    nombre: "FIELDVUE",
+    descripcion: "Posicionadores digitales",
+    image: "/images/emerson/marca-fieldvue.png",
+  },
 ];

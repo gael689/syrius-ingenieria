@@ -12,12 +12,12 @@ export const navegacion: NavItem[] = [
     label: "Servicios",
     href: "/servicios",
     children: [
-      { label: "Ingeniería", href: "/servicios/ingenieria" },
+      { label: "Ingeniería", href: "/servicios#ingenieria" },
       {
         label: "Mantenimiento de Válvulas",
-        href: "/servicios/mantenimiento-valvulas",
+        href: "/servicios#mantenimiento-valvulas",
       },
-      { label: "Instrumentos", href: "/servicios/instrumentos" },
+      { label: "Instrumentos", href: "/servicios#instrumentos" },
     ],
   },
   {

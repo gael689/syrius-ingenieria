@@ -29,7 +29,7 @@ function Bloque({
  */
 export function MisionVision() {
   return (
-    <Section variant="subtle">
+    <Section>
       <div className="grid gap-6 md:grid-cols-2">
         <Bloque icon="target" label="Misión" texto={empresaPagina.mision} />
         <Bloque icon="eye" label="Visión" texto={empresaPagina.vision} />

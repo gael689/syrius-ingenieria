@@ -1,29 +1,30 @@
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { PhotoCard } from "@/components/common/PhotoCard";
 import { marcasEmerson } from "@/content/emerson-pagina";
 
 /**
- * Grilla sobria con las marcas del grupo Emerson que Syrius ofrece (docs/05).
- * Sin logos por ahora (no hotlinkear assets de Emerson): nombre + rubro.
+ * Grilla de marcas del grupo Emerson que Syrius ofrece (docs/05), con foto
+ * representativa por marca en vez de ícono genérico.
  */
 export function Marcas() {
   return (
-    <Section variant="subtle">
+    <Section>
       <SectionHeading
         eyebrow="Nuestro portafolio"
         title="Marcas del grupo Emerson"
       />
-      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {marcasEmerson.map((m) => (
-          <li
-            key={m.nombre}
-            className="rounded-md border border-border bg-surface p-5"
-          >
-            <p className="text-body font-semibold text-text">{m.nombre}</p>
-            <p className="text-small text-text-muted">{m.descripcion}</p>
-          </li>
+          <PhotoCard
+            key={m.slug}
+            src={m.image}
+            alt={`Producto ${m.nombre}`}
+            title={m.nombre}
+            text={m.descripcion}
+          />
         ))}
-      </ul>
+      </div>
     </Section>
   );
 }

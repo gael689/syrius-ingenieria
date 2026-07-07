@@ -5,11 +5,12 @@ import { Icon } from "@/components/ui/Icon";
 import { serviciosCards } from "@/content/servicios-pagina";
 
 /**
- * Overview de Servicios: 3 tarjetas que enlazan a cada subpágina (docs/06).
+ * Índice de salto rápido de Servicios: 3 tarjetas que llevan a cada sección
+ * de la misma página por ancla (docs/06).
  */
 export function ServiciosGrid() {
   return (
-    <Section>
+    <Section variant="subtle">
       <div className="grid gap-6 md:grid-cols-3">
         {serviciosCards.map((s) => (
           <Card
@@ -27,7 +28,7 @@ export function ServiciosGrid() {
               <p className="text-small text-text-muted">{s.resumen}</p>
             </div>
             <span className="mt-auto inline-flex items-center gap-2 text-small font-medium text-primary">
-              Ver servicio
+              Ir a la sección
               <Icon name="arrowRight" size={16} />
             </span>
           </Card>

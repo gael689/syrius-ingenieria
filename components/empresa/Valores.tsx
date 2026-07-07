@@ -8,7 +8,7 @@ import { valoresEmpresa } from "@/content/empresa-pagina";
  */
 export function Valores() {
   return (
-    <Section>
+    <Section variant="subtle">
       <SectionHeading eyebrow="Cómo trabajamos" title="Nuestros valores" />
       <ul className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3">
         {valoresEmpresa.map((v) => (

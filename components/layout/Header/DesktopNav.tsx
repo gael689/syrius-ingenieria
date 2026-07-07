@@ -32,53 +32,45 @@ function Chevron() {
   );
 }
 
-/** Panel de un submenú simple (columna de links). */
+/**
+ * Panel de submenú, siempre vertical (una sola columna), soporte para un
+ * nivel extra de anidamiento: las categorías con hijos se muestran como
+ * agrupador (no-link) con sus hijos indentados debajo.
+ */
 function SimpleDropdown({ items }: { items: NavItem[] }) {
   return (
-    <ul className="flex min-w-[240px] flex-col gap-0.5 p-2">
-      {items.map((child) => (
-        <li key={child.href}>
-          <Link
-            href={child.href}
-            className="block rounded-sm px-3 py-2 text-small text-text-muted transition-colors hover:bg-primary-50 hover:text-primary"
-          >
-            {child.label}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** Panel tipo mega-menú (columnas cuando hay sub-subcategorías). */
-function MegaMenu({ items }: { items: NavItem[] }) {
-  return (
-    <div className="grid grid-cols-3 gap-6 p-6">
-      {items.map((col) => (
-        <div key={col.href} className="flex flex-col gap-2">
-          <Link
-            href={col.href}
-            className="text-eyebrow uppercase text-primary transition-colors hover:text-primary-600"
-          >
-            {col.label}
-          </Link>
-          {col.children ? (
+    <ul className="flex w-full min-w-[260px] max-w-[300px] flex-col gap-1 p-2">
+      {items.map((item) =>
+        item.children?.length ? (
+          <li key={item.href} className="flex flex-col gap-0.5 py-1">
+            <span className="block px-3 pb-1 text-eyebrow uppercase text-primary/80">
+              {item.label}
+            </span>
             <ul className="flex flex-col gap-0.5">
-              {col.children.map((sub) => (
+              {item.children.map((sub) => (
                 <li key={sub.href}>
                   <Link
                     href={sub.href}
-                    className="block rounded-sm px-2 py-1.5 text-small text-text-muted transition-colors hover:bg-primary-50 hover:text-primary"
+                    className="block rounded-sm px-3 py-2 pl-6 text-small text-text-muted transition-colors hover:bg-primary-50 hover:text-primary"
                   >
                     {sub.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          ) : null}
-        </div>
-      ))}
-    </div>
+          </li>
+        ) : (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              className="block rounded-sm px-3 py-2 text-small text-text-muted transition-colors hover:bg-primary-50 hover:text-primary"
+            >
+              {item.label}
+            </Link>
+          </li>
+        )
+      )}
+    </ul>
   );
 }
 
@@ -92,10 +84,10 @@ export function DesktopNav() {
   return (
     <nav aria-label="Principal" className="hidden lg:block">
       <ul className="flex items-center gap-1">
-        {navegacion.map((item) => {
+        {navegacion.map((item, index) => {
           const active = isActive(pathname, item.href);
           const hasChildren = !!item.children?.length;
-          const isMega = item.children?.some((c) => c.children?.length);
+          const alignRight = index >= navegacion.length / 2;
 
           if (!hasChildren) {
             return (
@@ -126,16 +118,12 @@ export function DesktopNav() {
                 <Chevron />
               </Link>
               <div
-                className={`invisible absolute left-0 top-full z-40 pt-2 opacity-0 transition-[opacity,visibility] duration-150 group-hover/item:visible group-hover/item:opacity-100 group-focus-within/item:visible group-focus-within/item:opacity-100 ${
-                  isMega ? "w-[560px]" : ""
+                className={`invisible absolute top-full z-40 pt-2 opacity-0 transition-[opacity,visibility] duration-150 group-hover/item:visible group-hover/item:opacity-100 group-focus-within/item:visible group-focus-within/item:opacity-100 ${
+                  alignRight ? "right-0" : "left-0"
                 }`}
               >
                 <div className="overflow-hidden rounded-md border border-border bg-surface shadow-md">
-                  {isMega ? (
-                    <MegaMenu items={item.children!} />
-                  ) : (
-                    <SimpleDropdown items={item.children!} />
-                  )}
+                  <SimpleDropdown items={item.children!} />
                 </div>
               </div>
             </li>

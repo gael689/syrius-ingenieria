@@ -26,7 +26,7 @@ export const serviciosCards: ServicioCard[] = [
     resumen:
       "Proyectos de automatización, control e instrumentación, de la ingeniería conceptual a la puesta en marcha.",
     icon: "cpu",
-    href: "/servicios/ingenieria",
+    href: "#ingenieria",
   },
   {
     slug: "mantenimiento-valvulas",
@@ -34,7 +34,7 @@ export const serviciosCards: ServicioCard[] = [
     resumen:
       "Diagnóstico, reparación, calibración y certificación para válvulas, actuadores y accesorios.",
     icon: "valve",
-    href: "/servicios/mantenimiento-valvulas",
+    href: "#mantenimiento-valvulas",
   },
   {
     slug: "instrumentos",
@@ -42,7 +42,7 @@ export const serviciosCards: ServicioCard[] = [
     resumen:
       "Instalación, configuración, calibración y mantenimiento de instrumentos de proceso.",
     icon: "gauge",
-    href: "/servicios/instrumentos",
+    href: "#instrumentos",
   },
 ];
 
