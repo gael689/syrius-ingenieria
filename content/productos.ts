@@ -36,7 +36,7 @@ export const categoriasProductos: CategoriaCard[] = [
 export const valvulasOverview = {
   title: "Válvulas industriales Emerson",
   lead: "Las válvulas industriales controlan, regulan y protegen los procesos productivos. En Syrius Ingeniería ofrecemos soluciones Emerson diseñadas para brindar la máxima confiabilidad, incluso en las aplicaciones más exigentes.",
-  image: "/images/home/solutions-valvulas.jpg",
+  image: "/images/productos/valvulas-control.jpg",
 } as const;
 
 export const valvulasCategorias: CategoriaCard[] = [

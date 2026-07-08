@@ -17,7 +17,12 @@ export const metadata: Metadata = {
 export default function ContactoPage() {
   return (
     <>
-      <PageHeader title={contactoPagina.title} lead={contactoPagina.lead} />
+      <PageHeader
+        title={contactoPagina.title}
+        lead={contactoPagina.lead}
+        image="/images/contacto/contacto.jpg"
+        imageAlt="Contacto Syrius Ingeniería"
+      />
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-2">

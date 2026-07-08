@@ -88,7 +88,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    scrollbar-color: var(--color-slate-300) var(--color-bg-subtle);
+    scrollbar-color: var(--color-primary) var(--color-bg-subtle);
   }
 
   body {
@@ -150,12 +150,12 @@
     background: var(--color-bg-subtle);
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--color-slate-300);
+    background: var(--color-primary);
     border-radius: 8px;
     border: 3px solid var(--color-bg-subtle);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-slate);
+    background: var(--color-primary-600);
   }
 }
 
