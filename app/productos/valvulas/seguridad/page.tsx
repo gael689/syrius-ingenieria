@@ -3,10 +3,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { CategoriaDetalle } from "@/components/products/CategoriaDetalle";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
-import {
-  valvulasSeguridadPagina,
-  valvulasSeguridadDetalle,
-} from "@/content/productos";
+import { valvulasSeguridad } from "@/content/productos";
 
 export const metadata: Metadata = {
   title: "Válvulas de Seguridad",
@@ -18,12 +15,13 @@ export default function ValvulasSeguridadPage() {
   return (
     <>
       <PageHeader
-        eyebrow={valvulasSeguridadPagina.eyebrow}
-        title={valvulasSeguridadPagina.title}
-        lead={valvulasSeguridadPagina.lead}
+        title={valvulasSeguridad.title}
+        lead={valvulasSeguridad.lead}
+        image={valvulasSeguridad.image}
+        imageAlt={valvulasSeguridad.title}
       />
 
-      <CategoriaDetalle data={valvulasSeguridadDetalle} />
+      <CategoriaDetalle data={valvulasSeguridad} />
 
       <Reveal>
         <CTABand

@@ -1,7 +1,6 @@
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PhotoCard } from "@/components/common/PhotoCard";
-import { Button } from "@/components/ui/Button";
 import { soluciones } from "@/content/home";
 
 /**
@@ -12,7 +11,6 @@ export function SolutionsPreview() {
   return (
     <Section>
       <SectionHeading
-        eyebrow="Soluciones"
         title="Tecnología Emerson para cada etapa del proceso"
         subtitle="Válvulas, automatización e instrumentación de medición, seleccionadas y soportadas para las aplicaciones más exigentes."
       />
@@ -27,11 +25,6 @@ export function SolutionsPreview() {
             href={s.href}
           />
         ))}
-      </div>
-      <div className="mt-10">
-        <Button href="/productos" variant="secondary" size="lg">
-          Ver todos los productos
-        </Button>
       </div>
     </Section>
   );

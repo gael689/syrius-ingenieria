@@ -10,7 +10,7 @@ import { valoresEmpresa } from "@/content/empresa-pagina";
 export function Valores() {
   return (
     <Section variant="subtle">
-      <SectionHeading eyebrow="Cómo trabajamos" title="Nuestros valores" />
+      <SectionHeading title="Nuestros valores" />
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {valoresEmpresa.map((v, i) => (
           <Reveal key={v.titulo} delayMs={i * 60}>

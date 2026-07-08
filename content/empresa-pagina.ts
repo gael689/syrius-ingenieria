@@ -3,7 +3,6 @@ import type { IconName } from "@/components/ui/Icon";
 /** Contenido de la página Empresa (docs/04). Textos separados de la UI. */
 
 export const empresaPagina = {
-  eyebrow: "Empresa",
   title: "Conocé Syrius Ingeniería",
   lead: "Syrius Ingeniería S.R.L. es una empresa especializada en automatización industrial, válvulas de control, instrumentación y soluciones para el control de procesos.",
   parrafos: [

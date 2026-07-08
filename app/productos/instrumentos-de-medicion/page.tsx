@@ -15,9 +15,10 @@ export default function InstrumentosDeMedicionPage() {
   return (
     <>
       <PageHeader
-        eyebrow={instrumentosOverview.eyebrow}
         title={instrumentosOverview.title}
         lead={instrumentosOverview.lead}
+        image={instrumentosOverview.image}
+        imageAlt="Instrumentos de medición Emerson"
       />
 
       <CategoriaGrid categorias={instrumentosCategorias} />

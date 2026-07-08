@@ -2,8 +2,7 @@ import { Hero } from "@/components/home/Hero";
 import { ValueCards } from "@/components/home/ValueCards";
 import { EmersonStrip } from "@/components/home/EmersonStrip";
 import { SolutionsPreview } from "@/components/home/SolutionsPreview";
-import { SectorsStrip } from "@/components/home/SectorsStrip";
-import { ClosingCTA } from "@/components/home/ClosingCTA";
+import { LinkedInFeed } from "@/components/home/LinkedInFeed";
 import { Reveal } from "@/components/common/Reveal";
 
 /**
@@ -21,12 +20,7 @@ export default function Home() {
       <Reveal>
         <SolutionsPreview />
       </Reveal>
-      <Reveal>
-        <SectorsStrip />
-      </Reveal>
-      <Reveal>
-        <ClosingCTA />
-      </Reveal>
+      <LinkedInFeed />
     </>
   );
 }

@@ -2,7 +2,6 @@ import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 
 type PageHeaderProps = {
-  eyebrow: string;
   title: string;
   /** Bajada opcional: uno o varios párrafos. */
   lead?: string | string[];
@@ -13,16 +12,10 @@ type PageHeaderProps = {
 
 /**
  * Encabezado de página reutilizable (Empresa, Emerson, Servicios, Productos,
- * Contacto): eyebrow + título grande + bajada. Sin `image`, fondo claro con
- * tinte radial; con `image`, portada foto a página completa con degradado navy.
+ * Contacto): título grande + bajada. Sin `image`, fondo claro con tinte
+ * radial; con `image`, portada foto a página completa con degradado navy.
  */
-export function PageHeader({
-  eyebrow,
-  title,
-  lead,
-  image,
-  imageAlt = "",
-}: PageHeaderProps) {
+export function PageHeader({ title, lead, image, imageAlt = "" }: PageHeaderProps) {
   const parrafos = lead ? (Array.isArray(lead) ? lead : [lead]) : [];
 
   if (image) {
@@ -44,7 +37,6 @@ export function PageHeader({
         </div>
         <Container className="relative py-16 md:py-24">
           <div className="animate-fade-in-up flex max-w-3xl flex-col gap-4">
-            <p className="text-eyebrow uppercase text-slate-300">{eyebrow}</p>
             <h1 className="text-h1 font-bold text-text-invert md:text-display">
               {title}
             </h1>
@@ -67,7 +59,6 @@ export function PageHeader({
       />
       <Container className="relative py-16 md:py-20">
         <div className="animate-fade-in-up flex max-w-3xl flex-col gap-4">
-          <p className="text-eyebrow uppercase text-primary">{eyebrow}</p>
           <h1 className="text-h1 font-bold text-text md:text-display">
             {title}
           </h1>

@@ -45,7 +45,6 @@ export function ServicioSeccion({
 
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-3">
-              <p className="text-eyebrow uppercase text-primary">{data.eyebrow}</p>
               <h2 className="text-h2 font-semibold text-text md:text-h1">
                 {data.title}
               </h2>

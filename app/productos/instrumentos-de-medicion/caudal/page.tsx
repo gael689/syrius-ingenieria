@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { CategoriaDetalle } from "@/components/products/CategoriaDetalle";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
-import { caudalPagina, caudalDetalle } from "@/content/productos";
+import { caudal } from "@/content/productos";
 
 export const metadata: Metadata = {
   title: "Instrumentos de Caudal",
@@ -15,12 +15,13 @@ export default function CaudalPage() {
   return (
     <>
       <PageHeader
-        eyebrow={caudalPagina.eyebrow}
-        title={caudalPagina.title}
-        lead={caudalPagina.lead}
+        title={caudal.title}
+        lead={caudal.lead}
+        image={caudal.image}
+        imageAlt={caudal.title}
       />
 
-      <CategoriaDetalle data={caudalDetalle} />
+      <CategoriaDetalle data={caudal} />
 
       <Reveal>
         <CTABand

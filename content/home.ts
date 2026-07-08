@@ -3,7 +3,6 @@ import type { IconName } from "@/components/ui/Icon";
 /** Textos del Inicio (docs/04). Separados de la UI para editarlos sin tocar componentes. */
 
 export const hero = {
-  eyebrow: "Automatización · Instrumentación · Control de procesos",
   title: "Soluciones de automatización e instrumentación para la industria",
   bajada:
     "En Syrius Ingeniería acompañamos a la industria con soluciones de automatización, instrumentación y control de procesos, ayudando a que las plantas operen de forma más segura, eficiente y confiable.",
@@ -72,15 +71,19 @@ export const soluciones: SolucionItem[] = [
   },
 ];
 
-export const rubros = [
-  "Oil & Gas",
-  "Petroquímica",
-  "Química",
-  "Energía",
-  "Alimentos",
-  "Tratamiento de agua",
-];
-
-/** Texto de compromiso, usado en el CTA de cierre (docs/04). */
-export const compromiso =
-  "Brindamos asesoramiento técnico, ingeniería, provisión de equipos y soporte especializado para cada proyecto, desde su planificación hasta la puesta en marcha.";
+/** Feed de LinkedIn del cierre del Inicio (docs/07). */
+export const linkedin = {
+  companyUrl: "https://www.linkedin.com/company/syrius-ingenieria-srl/posts/?feedView=all",
+  posts: [
+    {
+      embedUrl:
+        "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7472637529163354112",
+      title: "Publicación de LinkedIn de Syrius Ingeniería",
+    },
+    {
+      embedUrl:
+        "https://www.linkedin.com/embed/feed/update/urn:li:share:7471203637755703296",
+      title: "Publicación de LinkedIn de Syrius Ingeniería",
+    },
+  ],
+} as const;

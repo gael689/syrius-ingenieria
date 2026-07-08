@@ -1,7 +1,6 @@
 /** Contenido de la página Emerson (docs/04, docs/05). Textos separados de la UI. */
 
 export const emersonPagina = {
-  eyebrow: "Nuestra representación",
   title: "Tecnología líder para la industria mundial",
   parrafos: [
     "Emerson Electric es una compañía global con más de un siglo de experiencia desarrollando tecnologías para la automatización industrial, la medición de procesos y el control de plantas industriales.",

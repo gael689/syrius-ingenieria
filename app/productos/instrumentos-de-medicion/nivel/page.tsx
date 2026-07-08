@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { CategoriaDetalle } from "@/components/products/CategoriaDetalle";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
-import { nivelPagina, nivelDetalle } from "@/content/productos";
+import { nivel } from "@/content/productos";
 
 export const metadata: Metadata = {
   title: "Instrumentos de Nivel",
@@ -15,12 +15,13 @@ export default function NivelPage() {
   return (
     <>
       <PageHeader
-        eyebrow={nivelPagina.eyebrow}
-        title={nivelPagina.title}
-        lead={nivelPagina.lead}
+        title={nivel.title}
+        lead={nivel.lead}
+        image={nivel.image}
+        imageAlt={nivel.title}
       />
 
-      <CategoriaDetalle data={nivelDetalle} />
+      <CategoriaDetalle data={nivel} />
 
       <Reveal>
         <CTABand

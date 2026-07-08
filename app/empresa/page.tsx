@@ -3,7 +3,6 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/layout/Section";
 import { MisionVision } from "@/components/empresa/MisionVision";
 import { Valores } from "@/components/empresa/Valores";
-import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
 import { empresaPagina } from "@/content/empresa-pagina";
 
@@ -17,7 +16,6 @@ export default function EmpresaPage() {
   return (
     <>
       <PageHeader
-        eyebrow={empresaPagina.eyebrow}
         title={empresaPagina.title}
         lead={empresaPagina.lead}
         image="/images/empresa/intro.jpg"
@@ -40,15 +38,6 @@ export default function EmpresaPage() {
         <MisionVision />
       </Reveal>
       <Valores />
-
-      <Reveal>
-        <CTABand
-          title="¿Trabajamos juntos en tu próximo proyecto?"
-          text="Contanos qué necesitás y un especialista te asesora."
-          buttonLabel="Contactanos"
-          buttonHref="/contacto"
-        />
-      </Reveal>
     </>
   );
 }

@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Container } from "@/components/layout/Container";
-import { Button } from "@/components/ui/Button";
 import { Logo } from "./Logo";
 import { DesktopNav } from "./DesktopNav";
 import { MobileNav } from "./MobileNav";
@@ -60,9 +59,6 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <DesktopNav />
-          <Button href="/contacto" className="hidden lg:inline-flex">
-            Contactanos
-          </Button>
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}

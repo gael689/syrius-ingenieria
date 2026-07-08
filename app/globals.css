@@ -10,33 +10,33 @@
   --font-sans: var(--font-plex), "IBM Plex Sans", system-ui, -apple-system,
     sans-serif;
 
-  /* Marca — navy del logo */
-  --color-primary: #29176d;
-  --color-primary-600: #221461; /* hover */
-  --color-primary-700: #1b1050; /* pressed / bloques oscuros */
-  --color-primary-900: #120a34; /* footer / secciones oscuras */
-  --color-primary-50: #eeebf5; /* tinte suave para bloques */
+  /* Marca — azul corporativo, alineado a la identidad de Emerson */
+  --color-primary: #123863;
+  --color-primary-600: #0f2f52; /* hover */
+  --color-primary-700: #0c2743; /* pressed / bloques oscuros */
+  --color-primary-900: #081a2d; /* footer / secciones oscuras */
+  --color-primary-50: #e8edf3; /* tinte suave para bloques */
 
-  /* Secundario — gris pizarra del logo */
-  --color-slate: #89939d;
-  --color-slate-600: #6b747d;
-  --color-slate-300: #c3c9cf;
+  /* Secundario — gris pizarra, más frío */
+  --color-slate: #7c8996;
+  --color-slate-600: #5f6b76;
+  --color-slate-300: #bcc4cc;
 
   /* Neutros / superficies */
   --color-bg: #ffffff;
-  --color-bg-subtle: #f6f7f9;
+  --color-bg-subtle: #eef1f4;
   --color-surface: #ffffff;
-  --color-border: #e4e7ec;
+  --color-border: #dbe1e7;
 
   /* Texto */
-  --color-text: #1a1b2e;
-  --color-text-muted: #5b6470;
+  --color-text: #182430;
+  --color-text-muted: #56626d;
   --color-text-invert: #ffffff;
 
   /* Estado (con moderación) */
   --color-success: #1e874b;
   --color-error: #c0392b;
-  --color-focus: #4c3e9e;
+  --color-focus: #0f2f52;
 
   /* Escala tipográfica (docs/03) */
   --text-eyebrow: 0.8125rem;
@@ -64,8 +64,8 @@
   --radius-lg: 16px;
 
   /* Sombras */
-  --shadow-sm: 0 1px 2px rgba(18, 10, 52, 0.06);
-  --shadow-md: 0 6px 20px rgba(18, 10, 52, 0.08);
+  --shadow-sm: 0 1px 2px rgba(8, 26, 45, 0.07);
+  --shadow-md: 0 6px 20px rgba(8, 26, 45, 0.1);
 
   /* Contenedor */
   --container-site: 1200px;

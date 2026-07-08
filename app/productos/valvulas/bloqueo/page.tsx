@@ -3,10 +3,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { CategoriaDetalle } from "@/components/products/CategoriaDetalle";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
-import {
-  valvulasBloqueoPagina,
-  valvulasBloqueoDetalle,
-} from "@/content/productos";
+import { valvulasBloqueo } from "@/content/productos";
 
 export const metadata: Metadata = {
   title: "Válvulas de Bloqueo",
@@ -18,12 +15,13 @@ export default function ValvulasBloqueoPage() {
   return (
     <>
       <PageHeader
-        eyebrow={valvulasBloqueoPagina.eyebrow}
-        title={valvulasBloqueoPagina.title}
-        lead={valvulasBloqueoPagina.lead}
+        title={valvulasBloqueo.title}
+        lead={valvulasBloqueo.lead}
+        image={valvulasBloqueo.image}
+        imageAlt={valvulasBloqueo.title}
       />
 
-      <CategoriaDetalle data={valvulasBloqueoDetalle} />
+      <CategoriaDetalle data={valvulasBloqueo} />
 
       <Reveal>
         <CTABand

@@ -15,9 +15,10 @@ export default function ValvulasPage() {
   return (
     <>
       <PageHeader
-        eyebrow={valvulasOverview.eyebrow}
         title={valvulasOverview.title}
         lead={valvulasOverview.lead}
+        image={valvulasOverview.image}
+        imageAlt="Válvulas industriales Emerson"
       />
 
       <CategoriaGrid categorias={valvulasCategorias} />

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { NavItem } from "@/lib/types";
 import { navegacion } from "@/content/navegacion";
-import { Button } from "@/components/ui/Button";
 
 type MobileNavProps = {
   open: boolean;
@@ -123,9 +122,6 @@ export function MobileNav({ open, onNavigate }: MobileNavProps) {
             />
           ))}
         </ul>
-        <Button href="/contacto" size="lg" className="mt-6 w-full" onClick={onNavigate}>
-          Contactanos
-        </Button>
       </nav>
     </div>
   );

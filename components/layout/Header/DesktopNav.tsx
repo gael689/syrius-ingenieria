@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 import type { NavItem } from "@/lib/types";
 import { navegacion } from "@/content/navegacion";
 
@@ -34,42 +35,36 @@ function Chevron() {
 
 /**
  * Panel de submenú, siempre vertical (una sola columna), soporte para un
- * nivel extra de anidamiento: las categorías con hijos se muestran como
- * agrupador (no-link) con sus hijos indentados debajo.
+ * nivel extra de anidamiento: cada ítem (con o sin hijos) es un link con el
+ * mismo peso visual; los hijos, si existen, van indentados debajo.
  */
 function SimpleDropdown({ items }: { items: NavItem[] }) {
   return (
     <ul className="flex w-full min-w-[260px] max-w-[300px] flex-col gap-1 p-2">
-      {items.map((item) =>
-        item.children?.length ? (
-          <li key={item.href} className="flex flex-col gap-0.5 py-1">
-            <span className="block px-3 pb-1 text-eyebrow uppercase text-primary/80">
-              {item.label}
-            </span>
-            <ul className="flex flex-col gap-0.5">
+      {items.map((item) => (
+        <li key={item.href} className="flex flex-col gap-0.5">
+          <Link
+            href={item.href}
+            className="block rounded-sm px-3 py-2 text-small font-medium text-text transition-colors hover:bg-primary-50 hover:text-primary"
+          >
+            {item.label}
+          </Link>
+          {item.children?.length ? (
+            <ul className="flex flex-col gap-0.5 pb-1">
               {item.children.map((sub) => (
                 <li key={sub.href}>
                   <Link
                     href={sub.href}
-                    className="block rounded-sm px-3 py-2 pl-6 text-small text-text-muted transition-colors hover:bg-primary-50 hover:text-primary"
+                    className="block rounded-sm px-3 py-1.5 pl-6 text-small text-text-muted transition-colors hover:bg-primary-50 hover:text-primary"
                   >
                     {sub.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </li>
-        ) : (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              className="block rounded-sm px-3 py-2 text-small text-text-muted transition-colors hover:bg-primary-50 hover:text-primary"
-            >
-              {item.label}
-            </Link>
-          </li>
-        )
-      )}
+          ) : null}
+        </li>
+      ))}
     </ul>
   );
 }
@@ -80,6 +75,15 @@ function SimpleDropdown({ items }: { items: NavItem[] }) {
  */
 export function DesktopNav() {
   const pathname = usePathname();
+
+  // Al navegar (ej. clickear un link dentro del desplegable), sacar el foco
+  // para que el panel abierto por :focus-within se cierre — si no, queda
+  // visible sobre la página nueva porque el link clickeado retiene el foco.
+  useEffect(() => {
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  }, [pathname]);
 
   return (
     <nav aria-label="Principal" className="hidden lg:block">

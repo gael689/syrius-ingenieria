@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { CategoriaDetalle } from "@/components/products/CategoriaDetalle";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
-import { temperaturaPagina, temperaturaDetalle } from "@/content/productos";
+import { temperatura } from "@/content/productos";
 
 export const metadata: Metadata = {
   title: "Instrumentos de Temperatura",
@@ -15,12 +15,13 @@ export default function TemperaturaPage() {
   return (
     <>
       <PageHeader
-        eyebrow={temperaturaPagina.eyebrow}
-        title={temperaturaPagina.title}
-        lead={temperaturaPagina.lead}
+        title={temperatura.title}
+        lead={temperatura.lead}
+        image={temperatura.image}
+        imageAlt={temperatura.title}
       />
 
-      <CategoriaDetalle data={temperaturaDetalle} />
+      <CategoriaDetalle data={temperatura} />
 
       <Reveal>
         <CTABand

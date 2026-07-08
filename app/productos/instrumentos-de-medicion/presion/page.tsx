@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { CategoriaDetalle } from "@/components/products/CategoriaDetalle";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
-import { presionPagina, presionDetalle } from "@/content/productos";
+import { presion } from "@/content/productos";
 
 export const metadata: Metadata = {
   title: "Instrumentos de Presión",
@@ -15,12 +15,13 @@ export default function PresionPage() {
   return (
     <>
       <PageHeader
-        eyebrow={presionPagina.eyebrow}
-        title={presionPagina.title}
-        lead={presionPagina.lead}
+        title={presion.title}
+        lead={presion.lead}
+        image={presion.image}
+        imageAlt={presion.title}
       />
 
-      <CategoriaDetalle data={presionDetalle} />
+      <CategoriaDetalle data={presion} />
 
       <Reveal>
         <CTABand

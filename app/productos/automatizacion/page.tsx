@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { CategoriaDetalle } from "@/components/products/CategoriaDetalle";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
-import { automatizacionPagina, automatizacionDetalle } from "@/content/productos";
+import { automatizacion } from "@/content/productos";
 
 export const metadata: Metadata = {
   title: "Automatización",
@@ -15,12 +15,13 @@ export default function AutomatizacionPage() {
   return (
     <>
       <PageHeader
-        eyebrow={automatizacionPagina.eyebrow}
-        title={automatizacionPagina.title}
-        lead={automatizacionPagina.lead}
+        title={automatizacion.title}
+        lead={automatizacion.lead}
+        image={automatizacion.image}
+        imageAlt={automatizacion.title}
       />
 
-      <CategoriaDetalle data={automatizacionDetalle} />
+      <CategoriaDetalle data={automatizacion} />
 
       <Reveal>
         <CTABand

@@ -15,7 +15,6 @@ export default function ProductosPage() {
   return (
     <>
       <PageHeader
-        eyebrow={productosOverview.eyebrow}
         title={productosOverview.title}
         lead={productosOverview.lead}
         image="/images/productos/productos.jpg"

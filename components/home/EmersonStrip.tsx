@@ -9,9 +9,6 @@ export function EmersonStrip() {
     <section className="bg-primary-900 text-text-invert">
       <Container className="flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between md:py-16">
         <div className="flex max-w-2xl flex-col gap-3">
-          <p className="text-eyebrow uppercase text-slate-300">
-            Nuestra representación
-          </p>
           <h2 className="text-h2 font-semibold text-text-invert md:text-h1">
             Representantes oficiales de Emerson
           </h2>

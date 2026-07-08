@@ -18,7 +18,6 @@ export default function EmersonPage() {
   return (
     <>
       <PageHeader
-        eyebrow={emersonPagina.eyebrow}
         title={emersonPagina.title}
         image="/images/emerson/emerson.jpg"
         imageAlt="Tecnología Emerson en plantas industriales"

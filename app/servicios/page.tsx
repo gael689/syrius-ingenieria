@@ -20,7 +20,6 @@ export default function ServiciosPage() {
   return (
     <>
       <PageHeader
-        eyebrow={serviciosOverview.eyebrow}
         title={serviciosOverview.title}
         lead={serviciosOverview.lead}
         image="/images/servicios/servicios.jpg"

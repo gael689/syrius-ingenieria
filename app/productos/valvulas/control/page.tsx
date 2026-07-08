@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { CategoriaDetalle } from "@/components/products/CategoriaDetalle";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
-import { valvulasControlPagina, valvulasControlDetalle } from "@/content/productos";
+import { valvulasControl } from "@/content/productos";
 
 export const metadata: Metadata = {
   title: "Válvulas de Control",
@@ -15,12 +15,13 @@ export default function ValvulasControlPage() {
   return (
     <>
       <PageHeader
-        eyebrow={valvulasControlPagina.eyebrow}
-        title={valvulasControlPagina.title}
-        lead={valvulasControlPagina.lead}
+        title={valvulasControl.title}
+        lead={valvulasControl.lead}
+        image={valvulasControl.image}
+        imageAlt={valvulasControl.title}
       />
 
-      <CategoriaDetalle data={valvulasControlDetalle} />
+      <CategoriaDetalle data={valvulasControl} />
 
       <Reveal>
         <CTABand
