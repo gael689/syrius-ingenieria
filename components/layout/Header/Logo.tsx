@@ -2,10 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { empresa } from "@/content/empresa";
 
+type LogoProps = {
+  className?: string;
+  /** Clases para el tamaño de la imagen (alto fijo, ancho automático). */
+  imgClassName?: string;
+};
+
 /**
  * Isotipo + wordmark de Syrius, enlazado al Inicio.
  */
-export function Logo({ className = "" }: { className?: string }) {
+export function Logo({ className = "", imgClassName = "h-11 w-auto" }: LogoProps) {
   return (
     <Link
       href="/"
@@ -15,10 +21,10 @@ export function Logo({ className = "" }: { className?: string }) {
       <Image
         src="/logo/syrius-logo.png"
         alt={empresa.nombre}
-        width={168}
-        height={45}
+        width={302}
+        height={111}
         priority
-        className="h-9 w-auto"
+        className={imgClassName}
       />
     </Link>
   );

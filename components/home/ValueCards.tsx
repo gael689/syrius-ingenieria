@@ -33,14 +33,12 @@ export function ValueCards() {
           />
         </div>
       </div>
-      <div className="mt-10 grid grid-cols-2 gap-6">
+      <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-6">
         {valores.map((v, i) => (
           <Reveal key={v.titulo} delayMs={i * 60}>
-            <div className="flex h-full flex-col gap-3 border border-border bg-surface p-6">
-              <div className="flex items-center gap-2.5">
-                <Icon name={v.icon} size={20} className="shrink-0 text-primary" />
-                <h3 className="text-h3 font-semibold">{v.titulo}</h3>
-              </div>
+            <div className="flex h-full flex-col gap-2.5 border border-border bg-surface p-4 sm:gap-3 sm:p-6">
+              <Icon name={v.icon} size={20} className="shrink-0 text-primary" />
+              <h3 className="text-small font-semibold sm:text-h3">{v.titulo}</h3>
               <p className="text-small text-text-muted">{v.texto}</p>
             </div>
           </Reveal>

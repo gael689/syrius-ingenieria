@@ -41,7 +41,7 @@ function validate(values: FormValues): FormErrors {
 }
 
 const inputClass =
-  "w-full rounded-sm border border-border bg-surface px-4 py-2.5 text-body text-text transition-colors focus:border-primary focus:outline-none";
+  "w-full rounded-sm border border-primary/40 bg-surface px-4 py-2.5 text-body text-text transition-colors focus:border-primary focus:outline-none";
 
 function Field({
   label,
@@ -92,7 +92,7 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="flex flex-col items-start gap-3 border-t-4 border-primary bg-primary-50 p-8 md:p-10">
+      <div className="flex flex-col items-start gap-3 border-2 border-primary bg-primary-50 p-8 md:p-10">
         <Icon name="check" size={28} className="text-primary" />
         <p className="text-h3 font-semibold text-text">¡Gracias por escribirnos!</p>
         <p className="text-body text-text-muted">
@@ -117,7 +117,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-5 border-t-4 border-primary bg-surface p-6 shadow-sm md:p-8"
+      className="flex flex-col gap-5 border-2 border-primary bg-surface p-6 shadow-sm md:p-8"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Nombre *" htmlFor="nombre" error={errors.nombre}>

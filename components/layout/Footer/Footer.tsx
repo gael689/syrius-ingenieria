@@ -53,8 +53,8 @@ export function Footer() {
       <Container className="py-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
           <div className="flex flex-col gap-4">
-            <span className="rounded-md bg-white/95 px-3 py-2 w-fit">
-              <Logo />
+            <span className="rounded-md bg-white/95 px-4 py-3 w-fit">
+              <Logo imgClassName="h-12 w-auto" />
             </span>
             <p className="max-w-xs text-small text-slate-300">
               {empresa.descripcionBreve} {empresa.tagline}

@@ -3,6 +3,7 @@ import { IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header/Header";
 import { Footer } from "@/components/layout/Footer/Footer";
+import { ScrollToTop } from "@/components/common/ScrollToTop";
 import { empresa } from "@/content/empresa";
 
 const plexSans = IBM_Plex_Sans({
@@ -29,6 +30,7 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${plexSans.variable} h-full`}>
       <body className="flex min-h-full flex-col">
+        <ScrollToTop />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
