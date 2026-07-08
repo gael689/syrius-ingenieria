@@ -13,9 +13,8 @@ export const empresa = {
     "Soluciones de automatización, instrumentación y control de procesos para la industria.",
   ciudad: "Bahía Blanca, Buenos Aires, Argentina",
   direccion: "Chile 542, B8000DQL Bahía Blanca, Provincia de Buenos Aires",
-  // TODO: completar con los datos reales (docs/07 los deja pendientes).
-  telefono: "",
-  email: "",
+  telefono: "+54 291 456 0934",
+  email: "ordenes@syriusingenieria.com.ar",
   whatsapp: "", // solo dígitos, formato internacional (ej. 5492911234567)
   linkedin: "https://www.linkedin.com/company/syrius-ingenieria-srl/posts/?feedView=all",
   mapaUrl: "https://maps.app.goo.gl/qgpJWdqHkuttvbRa6",

@@ -15,6 +15,9 @@ import {
   SparklesIcon,
   UserGroupIcon,
   ArrowPathIcon,
+  MapPinIcon,
+  EnvelopeIcon,
+  PhoneIcon,
 } from "@heroicons/react/24/outline";
 
 /**
@@ -37,7 +40,10 @@ export type IconName =
   | "award"
   | "spark"
   | "users"
-  | "refresh";
+  | "refresh"
+  | "mapPin"
+  | "mail"
+  | "phone";
 
 const iconMap: Record<IconName, ComponentType<SVGProps<SVGSVGElement>>> = {
   shield: ShieldCheckIcon,
@@ -55,6 +61,9 @@ const iconMap: Record<IconName, ComponentType<SVGProps<SVGSVGElement>>> = {
   spark: SparklesIcon,
   users: UserGroupIcon,
   refresh: ArrowPathIcon,
+  mapPin: MapPinIcon,
+  mail: EnvelopeIcon,
+  phone: PhoneIcon,
 };
 
 type IconProps = SVGProps<SVGSVGElement> & {

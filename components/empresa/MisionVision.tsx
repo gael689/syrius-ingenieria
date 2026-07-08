@@ -13,7 +13,7 @@ function Bloque({
   texto: string;
 }) {
   return (
-    <div className="flex flex-col gap-4 bg-primary/85 p-8 text-text-invert md:p-10">
+    <div className="flex flex-col gap-4 bg-primary-700 p-8 text-text-invert md:p-10">
       <div className="flex items-center gap-3">
         <Icon name={icon} size={26} className="shrink-0 text-slate-300" />
         <p className="text-h2 font-bold uppercase tracking-wide text-text-invert md:text-h1">
@@ -26,8 +26,8 @@ function Bloque({
 }
 
 /**
- * Misión y Visión, en dos bloques navy lado a lado (docs/04) — semitransparentes
- * (no un azul plano) y con el título grande como elemento dominante.
+ * Misión y Visión, en dos bloques navy sólido lado a lado (docs/04),
+ * con el título grande como elemento dominante.
  */
 export function MisionVision() {
   return (
