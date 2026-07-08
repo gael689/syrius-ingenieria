@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Nested worktree + local Claude Code settings (not part of this checkout's lint scope).
+    ".claude/**",
   ]),
 ]);
 
