@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { CategoriaDetalle } from "@/components/products/CategoriaDetalle";
+import { CTABand } from "@/components/common/CTABand";
+import { Reveal } from "@/components/common/Reveal";
+import { nivel } from "@/content/productos";
+
+export const metadata: Metadata = {
+  title: "Instrumentos de Nivel",
+  description:
+    "Transmisores de nivel Rosemount para tanques, recipientes y silos.",
+};
+
+export default function NivelPage() {
+  return (
+    <>
+      <PageHeader
+        title={nivel.title}
+        lead={nivel.lead}
+        image={nivel.image}
+        imageAlt={nivel.title}
+      />
+
+      <CategoriaDetalle data={nivel} />
+
+      <Reveal>
+        <CTABand
+          title="¿Necesitás asesoramiento para elegir el instrumento adecuado?"
+          text="Contanos tu aplicación y te asesoramos sin compromiso."
+          buttonLabel="Contactanos"
+          buttonHref="/contacto"
+        />
+      </Reveal>
+    </>
+  );
+}
