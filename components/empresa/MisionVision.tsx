@@ -13,19 +13,21 @@ function Bloque({
   texto: string;
 }) {
   return (
-    <div className="flex flex-col gap-4 bg-primary p-8 text-text-invert">
-      <span className="grid h-11 w-11 place-items-center rounded-md bg-white/10 text-text-invert">
-        <Icon name={icon} size={22} />
-      </span>
-      <p className="text-eyebrow uppercase text-slate-300">{label}</p>
-      <p className="text-body text-slate-200">{texto}</p>
+    <div className="flex flex-col gap-4 bg-primary/85 p-8 text-text-invert md:p-10">
+      <div className="flex items-center gap-3">
+        <Icon name={icon} size={26} className="shrink-0 text-slate-300" />
+        <p className="text-h2 font-bold uppercase tracking-wide text-text-invert md:text-h1">
+          {label}
+        </p>
+      </div>
+      <p className="text-body text-slate-200 md:text-lg">{texto}</p>
     </div>
   );
 }
 
 /**
- * Misión y Visión, en dos bloques navy lado a lado (docs/04) — contrastan
- * contra el fondo claro de la sección en vez de ser cards blancas.
+ * Misión y Visión, en dos bloques navy lado a lado (docs/04) — semitransparentes
+ * (no un azul plano) y con el título grande como elemento dominante.
  */
 export function MisionVision() {
   return (

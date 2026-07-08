@@ -22,8 +22,10 @@ type PhotoCardProps = {
 };
 
 /**
- * Card con foto (en vez de ícono): imagen con degradado navy + título
- * superpuesto, texto de apoyo debajo. Enlaza a `href` si se pasa.
+ * Card con foto a pantalla completa: título y texto de apoyo integrados
+ * sobre la propia imagen (degradado navy), en vez de un panel blanco
+ * separado debajo — para que se sienta parte de la página y no un
+ * componente genérico. Enlaza a `href` si se pasa.
  */
 export function PhotoCard({
   src,
@@ -41,27 +43,23 @@ export function PhotoCard({
   return (
     <Wrapper
       {...wrapperProps}
-      className={`group flex flex-col overflow-hidden rounded-md border border-border bg-surface shadow-sm transition-shadow duration-150 hover:shadow-md ${className}`}
+      className={`group relative block overflow-hidden rounded-md shadow-sm transition-shadow duration-150 hover:shadow-md ${aspectClass[aspect]} ${className}`}
     >
-      <div className={`relative ${aspectClass[aspect]} w-full overflow-hidden`}>
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes={sizes}
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-primary-900/75 via-primary-900/10 to-transparent"
-        />
-        <h3 className="absolute inset-x-0 bottom-0 p-4 text-h3 font-semibold text-text-invert">
-          {title}
-        </h3>
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes={sizes}
+        className="object-cover transition-transform duration-300 group-hover:scale-105"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-primary-900/95 via-primary-900/45 to-primary-900/5 transition-colors duration-300 group-hover:from-primary-900"
+      />
+      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 p-5">
+        <h3 className="text-h3 font-semibold text-text-invert">{title}</h3>
+        {text ? <p className="text-small text-slate-200">{text}</p> : null}
       </div>
-      {text ? (
-        <p className="p-4 text-small text-text-muted">{text}</p>
-      ) : null}
     </Wrapper>
   );
 }
