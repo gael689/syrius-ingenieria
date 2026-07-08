@@ -20,9 +20,7 @@ export default function ValvulasPage() {
         lead={valvulasOverview.lead}
       />
 
-      <Reveal>
-        <CategoriaGrid categorias={valvulasCategorias} />
-      </Reveal>
+      <CategoriaGrid categorias={valvulasCategorias} />
 
       <Reveal>
         <CTABand

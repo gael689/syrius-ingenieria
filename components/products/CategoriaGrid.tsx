@@ -1,5 +1,6 @@
 import { Section } from "@/components/layout/Section";
 import { PhotoCard } from "@/components/common/PhotoCard";
+import { Reveal } from "@/components/common/Reveal";
 import type { CategoriaCard } from "@/content/productos";
 
 type CategoriaGridProps = {
@@ -16,15 +17,16 @@ export function CategoriaGrid({ categorias, variant = "default" }: CategoriaGrid
           categorias.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
         }`}
       >
-        {categorias.map((c) => (
-          <PhotoCard
-            key={c.href}
-            src={c.image}
-            alt={c.titulo}
-            title={c.titulo}
-            text={c.texto}
-            href={c.href}
-          />
+        {categorias.map((c, i) => (
+          <Reveal key={c.href} delayMs={i * 60}>
+            <PhotoCard
+              src={c.image}
+              alt={c.titulo}
+              title={c.titulo}
+              text={c.texto}
+              href={c.href}
+            />
+          </Reveal>
         ))}
       </div>
     </Section>

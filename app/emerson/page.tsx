@@ -17,7 +17,12 @@ export const metadata: Metadata = {
 export default function EmersonPage() {
   return (
     <>
-      <PageHeader eyebrow={emersonPagina.eyebrow} title={emersonPagina.title} />
+      <PageHeader
+        eyebrow={emersonPagina.eyebrow}
+        title={emersonPagina.title}
+        image="/images/emerson/emerson.jpg"
+        imageAlt="Tecnología Emerson en plantas industriales"
+      />
 
       <Reveal>
         <Section variant="subtle">
@@ -42,9 +47,7 @@ export default function EmersonPage() {
         </Section>
       </Reveal>
 
-      <Reveal>
-        <Marcas />
-      </Reveal>
+      <Marcas />
 
       <Reveal>
         <CTABand

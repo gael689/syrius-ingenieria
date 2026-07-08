@@ -20,9 +20,7 @@ export default function InstrumentosDeMedicionPage() {
         lead={instrumentosOverview.lead}
       />
 
-      <Reveal>
-        <CategoriaGrid categorias={instrumentosCategorias} />
-      </Reveal>
+      <CategoriaGrid categorias={instrumentosCategorias} />
 
       <Reveal>
         <CTABand

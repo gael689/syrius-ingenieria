@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { ProductGrid } from "@/components/products/ProductGrid";
+import { CategoriaDetalle } from "@/components/products/CategoriaDetalle";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
-import { caudalPagina, productosCaudal } from "@/content/productos";
+import { caudalPagina, caudalDetalle } from "@/content/productos";
 
 export const metadata: Metadata = {
   title: "Instrumentos de Caudal",
@@ -20,9 +20,7 @@ export default function CaudalPage() {
         lead={caudalPagina.lead}
       />
 
-      <Reveal>
-        <ProductGrid productos={productosCaudal} />
-      </Reveal>
+      <CategoriaDetalle data={caudalDetalle} />
 
       <Reveal>
         <CTABand

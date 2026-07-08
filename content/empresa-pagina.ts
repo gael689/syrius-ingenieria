@@ -16,13 +16,32 @@ export const empresaPagina = {
     "Ser una empresa referente en automatización e instrumentación industrial, reconocida por la calidad de sus soluciones, el compromiso con sus clientes y la excelencia técnica.",
 } as const;
 
-export type Valor = { icon: IconName; titulo: string };
+export type Valor = { icon: IconName; titulo: string; texto: string };
 
 export const valoresEmpresa: Valor[] = [
-  { icon: "target", titulo: "Compromiso con el cliente" },
-  { icon: "award", titulo: "Calidad técnica" },
-  { icon: "shield", titulo: "Seguridad" },
-  { icon: "spark", titulo: "Innovación" },
-  { icon: "users", titulo: "Trabajo en equipo" },
-  { icon: "refresh", titulo: "Mejora continua" },
+  {
+    icon: "target",
+    titulo: "Compromiso con el cliente",
+    texto: "Acompañamos cada proyecto entendiendo la necesidad real de la planta.",
+  },
+  {
+    icon: "award",
+    titulo: "Calidad técnica",
+    texto: "Soluciones seleccionadas con el mismo rigor con el que se instalan.",
+  },
+  {
+    icon: "spark",
+    titulo: "Innovación",
+    texto: "Incorporamos tecnología de punta para procesos más eficientes.",
+  },
+  {
+    icon: "users",
+    titulo: "Trabajo en equipo",
+    texto: "Un equipo técnico coordinado en cada etapa del proyecto.",
+  },
+  {
+    icon: "refresh",
+    titulo: "Mejora continua",
+    texto: "Revisamos y optimizamos nuestros procesos de forma constante.",
+  },
 ];

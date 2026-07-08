@@ -18,11 +18,11 @@ export default function ProductosPage() {
         eyebrow={productosOverview.eyebrow}
         title={productosOverview.title}
         lead={productosOverview.lead}
+        image="/images/productos/productos.jpg"
+        imageAlt="Catálogo de productos Emerson"
       />
 
-      <Reveal>
-        <CategoriaGrid categorias={categoriasProductos} />
-      </Reveal>
+      <CategoriaGrid categorias={categoriasProductos} />
 
       <Reveal>
         <CTABand

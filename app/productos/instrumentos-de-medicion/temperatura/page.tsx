@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { ProductGrid } from "@/components/products/ProductGrid";
+import { CategoriaDetalle } from "@/components/products/CategoriaDetalle";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
-import { temperaturaPagina, productosTemperatura } from "@/content/productos";
+import { temperaturaPagina, temperaturaDetalle } from "@/content/productos";
 
 export const metadata: Metadata = {
   title: "Instrumentos de Temperatura",
@@ -20,9 +20,7 @@ export default function TemperaturaPage() {
         lead={temperaturaPagina.lead}
       />
 
-      <Reveal>
-        <ProductGrid productos={productosTemperatura} />
-      </Reveal>
+      <CategoriaDetalle data={temperaturaDetalle} />
 
       <Reveal>
         <CTABand

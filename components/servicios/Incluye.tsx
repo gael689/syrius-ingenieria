@@ -11,13 +11,8 @@ export function Incluye({ bullets }: IncluyeProps) {
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
       {bullets.map((b) => (
-        <li
-          key={b}
-          className="flex items-center gap-3 rounded-md border border-border bg-surface p-4"
-        >
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary-50 text-primary">
-            <Icon name="check" size={16} />
-          </span>
+        <li key={b} className="flex items-center gap-2.5">
+          <Icon name="check" size={18} className="shrink-0 text-primary" />
           <span className="text-body text-text">{b}</span>
         </li>
       ))}

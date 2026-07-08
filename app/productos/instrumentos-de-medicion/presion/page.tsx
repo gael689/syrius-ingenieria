@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { ProductGrid } from "@/components/products/ProductGrid";
+import { CategoriaDetalle } from "@/components/products/CategoriaDetalle";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
-import { presionPagina, productosPresion } from "@/content/productos";
+import { presionPagina, presionDetalle } from "@/content/productos";
 
 export const metadata: Metadata = {
   title: "Instrumentos de Presión",
@@ -20,9 +20,7 @@ export default function PresionPage() {
         lead={presionPagina.lead}
       />
 
-      <Reveal>
-        <ProductGrid productos={productosPresion} />
-      </Reveal>
+      <CategoriaDetalle data={presionDetalle} />
 
       <Reveal>
         <CTABand

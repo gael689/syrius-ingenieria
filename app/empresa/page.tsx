@@ -4,7 +4,6 @@ import { Section } from "@/components/layout/Section";
 import { MisionVision } from "@/components/empresa/MisionVision";
 import { Valores } from "@/components/empresa/Valores";
 import { CTABand } from "@/components/common/CTABand";
-import { SupportPhoto } from "@/components/common/SupportPhoto";
 import { Reveal } from "@/components/common/Reveal";
 import { empresaPagina } from "@/content/empresa-pagina";
 
@@ -21,6 +20,8 @@ export default function EmpresaPage() {
         eyebrow={empresaPagina.eyebrow}
         title={empresaPagina.title}
         lead={empresaPagina.lead}
+        image="/images/empresa/intro.jpg"
+        imageAlt="Equipo de ingeniería trabajando en planta industrial"
       />
 
       <Reveal>
@@ -32,20 +33,13 @@ export default function EmpresaPage() {
               </p>
             ))}
           </div>
-          <SupportPhoto
-            src="/images/empresa/intro.jpeg"
-            alt="Equipo de ingeniería trabajando en planta industrial"
-            className="mt-10"
-          />
         </Section>
       </Reveal>
 
       <Reveal>
         <MisionVision />
       </Reveal>
-      <Reveal>
-        <Valores />
-      </Reveal>
+      <Valores />
 
       <Reveal>
         <CTABand

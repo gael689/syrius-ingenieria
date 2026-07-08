@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { ServiciosGrid } from "@/components/servicios/ServiciosGrid";
 import { ServicioSeccion } from "@/components/servicios/ServicioSeccion";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
@@ -24,30 +23,28 @@ export default function ServiciosPage() {
         eyebrow={serviciosOverview.eyebrow}
         title={serviciosOverview.title}
         lead={serviciosOverview.lead}
+        image="/images/servicios/servicios.jpg"
+        imageAlt="Técnicos trabajando en servicios de ingeniería industrial"
       />
-
-      <Reveal>
-        <ServiciosGrid />
-      </Reveal>
 
       <ServicioSeccion
         id="ingenieria"
         data={ingenieria}
-        image="/images/servicios/ingenieria.jpeg"
+        image="/images/servicios/ingenieria.jpg"
         imageSide="left"
         variant="default"
       />
       <ServicioSeccion
         id="mantenimiento-valvulas"
         data={mantenimientoValvulas}
-        image="/images/servicios/mantenimiento-valvulas.jpeg"
+        image="/images/servicios/mantenimiento-valvulas.jpg"
         imageSide="right"
         variant="subtle"
       />
       <ServicioSeccion
         id="instrumentos"
         data={instrumentos}
-        image="/images/servicios/instrumentos.jpeg"
+        image="/images/servicios/instrumentos.jpg"
         imageSide="left"
         variant="default"
       />

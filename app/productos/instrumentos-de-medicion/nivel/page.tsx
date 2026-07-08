@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { ProductGrid } from "@/components/products/ProductGrid";
+import { CategoriaDetalle } from "@/components/products/CategoriaDetalle";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
-import { nivelPagina, productosNivel } from "@/content/productos";
+import { nivelPagina, nivelDetalle } from "@/content/productos";
 
 export const metadata: Metadata = {
   title: "Instrumentos de Nivel",
@@ -20,9 +20,7 @@ export default function NivelPage() {
         lead={nivelPagina.lead}
       />
 
-      <Reveal>
-        <ProductGrid productos={productosNivel} />
-      </Reveal>
+      <CategoriaDetalle data={nivelDetalle} />
 
       <Reveal>
         <CTABand

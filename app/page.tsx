@@ -14,9 +14,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Reveal>
-        <ValueCards />
-      </Reveal>
+      <ValueCards />
       <Reveal>
         <EmersonStrip />
       </Reveal>

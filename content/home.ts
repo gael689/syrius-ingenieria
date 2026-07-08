@@ -55,20 +55,20 @@ export const soluciones: SolucionItem[] = [
     titulo: "Válvulas",
     texto: "Control, seguridad y bloqueo para los procesos más exigentes.",
     href: "/productos/valvulas",
-    image: "/images/home/solutions-valvulas.jpeg",
+    image: "/images/home/solutions-valvulas.jpg",
   },
   {
     titulo: "Automatización",
     texto:
       "Actuadores, posicionadores digitales y control en tiempo real.",
     href: "/productos/automatizacion",
-    image: "/images/home/solutions-automatizacion.jpeg",
+    image: "/images/home/automatizacion.jpg",
   },
   {
     titulo: "Instrumentos de Medición",
     texto: "Caudal, temperatura, presión y nivel con alta precisión.",
     href: "/productos/instrumentos-de-medicion",
-    image: "/images/home/solutions-instrumentos.jpeg",
+    image: "/images/home/instrumentos.jpg",
   },
 ];
 

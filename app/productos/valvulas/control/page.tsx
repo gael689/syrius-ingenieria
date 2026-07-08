@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { ProductGrid } from "@/components/products/ProductGrid";
+import { CategoriaDetalle } from "@/components/products/CategoriaDetalle";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
-import {
-  valvulasControlPagina,
-  productosValvulasControl,
-} from "@/content/productos";
+import { valvulasControlPagina, valvulasControlDetalle } from "@/content/productos";
 
 export const metadata: Metadata = {
   title: "Válvulas de Control",
@@ -23,9 +20,7 @@ export default function ValvulasControlPage() {
         lead={valvulasControlPagina.lead}
       />
 
-      <Reveal>
-        <ProductGrid productos={productosValvulasControl} />
-      </Reveal>
+      <CategoriaDetalle data={valvulasControlDetalle} />
 
       <Reveal>
         <CTABand

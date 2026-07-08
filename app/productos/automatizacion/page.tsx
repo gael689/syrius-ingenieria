@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { ProductGrid } from "@/components/products/ProductGrid";
+import { CategoriaDetalle } from "@/components/products/CategoriaDetalle";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
-import { automatizacionPagina, productosAutomatizacion } from "@/content/productos";
+import { automatizacionPagina, automatizacionDetalle } from "@/content/productos";
 
 export const metadata: Metadata = {
   title: "Automatización",
@@ -20,9 +20,7 @@ export default function AutomatizacionPage() {
         lead={automatizacionPagina.lead}
       />
 
-      <Reveal>
-        <ProductGrid productos={productosAutomatizacion} />
-      </Reveal>
+      <CategoriaDetalle data={automatizacionDetalle} />
 
       <Reveal>
         <CTABand

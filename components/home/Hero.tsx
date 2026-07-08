@@ -27,7 +27,7 @@ export function Hero() {
       </div>
 
       <Container className="relative py-24 md:py-32">
-        <div className="flex max-w-3xl flex-col gap-6">
+        <div className="animate-fade-in-up flex max-w-3xl flex-col gap-6">
           <Badge tone="invert">Representantes oficiales de Emerson</Badge>
           <p className="text-eyebrow uppercase text-slate-300">{hero.eyebrow}</p>
           <h1 className="text-display font-bold text-text-invert md:text-[3.4rem]">

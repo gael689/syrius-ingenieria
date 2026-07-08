@@ -29,7 +29,7 @@ export function ServicioSeccion({
     <Section id={id} variant={variant}>
       <Reveal>
         <div className="grid items-center gap-10 md:grid-cols-2">
-          <div className={`relative aspect-[4/3] overflow-hidden rounded-lg ${imageOrder}`}>
+          <div className={`relative aspect-[4/3] overflow-hidden ${imageOrder}`}>
             <Image
               src={image}
               alt={data.title}
