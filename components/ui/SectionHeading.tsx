@@ -39,7 +39,7 @@ export function SectionHeading({
         </span>
       ) : null}
       <h2
-        className={`text-h2 font-semibold md:text-h1 ${
+        className={`text-h2 font-semibold md:text-display ${
           isInvert ? "text-text-invert" : "text-text"
         }`}
       >

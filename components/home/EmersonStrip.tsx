@@ -1,15 +1,17 @@
-import { Container } from "@/components/layout/Container";
+import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 
 /**
  * Franja navy a lo ancho: representación oficial de Emerson + CTA a /emerson.
+ * Usa `Section` (variant dark) para compartir el mismo ritmo vertical que el
+ * resto de las franjas del Inicio.
  */
 export function EmersonStrip() {
   return (
-    <section className="bg-primary-900 text-text-invert">
-      <Container className="flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between md:py-16">
+    <Section variant="dark">
+      <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div className="flex max-w-2xl flex-col gap-3">
-          <h2 className="text-h2 font-semibold text-text-invert md:text-h1">
+          <h2 className="text-h2 font-semibold text-text-invert md:text-display">
             Representantes oficiales de Emerson
           </h2>
           <p className="text-body text-slate-300">
@@ -23,7 +25,7 @@ export function EmersonStrip() {
             Conocé Emerson
           </Button>
         </div>
-      </Container>
-    </section>
+      </div>
+    </Section>
   );
 }

@@ -88,6 +88,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    scrollbar-color: var(--color-slate-300) var(--color-bg-subtle);
   }
 
   body {
@@ -138,6 +139,23 @@
   ::selection {
     background: var(--color-primary);
     color: var(--color-text-invert);
+  }
+
+  /* Scrollbar en los colores de la página en vez del gris del sistema (Chrome/Edge/Safari) */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg-subtle);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-slate-300);
+    border-radius: 8px;
+    border: 3px solid var(--color-bg-subtle);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-slate);
   }
 }
 
