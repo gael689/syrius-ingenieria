@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Contexto — Sitio web Syrius Ingeniería
 
-## Getting Started
+Paquete de contexto para arrancar el proyecto con **Claude Code**.
 
-First, run the development server:
+## Cómo usarlo
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Copiá esta carpeta a la raíz de tu proyecto Next.js (o al menos `CLAUDE.md` y
+   `docs/`). Poné el logo en `public/logo/`.
+2. Abrí Claude Code en el repo.
+3. Pegá el contenido de **`PROMPT.md`** como primer mensaje.
+4. Claude Code va a leer `CLAUDE.md` (convenciones) y los `docs/` (contexto) y
+   arrancar por la Fase 1.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Archivos
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Archivo | Para qué sirve |
+|---|---|
+| `PROMPT.md` | Prompt de arranque para pegar en Claude Code |
+| `CLAUDE.md` | Convenciones: stack, estructura de carpetas, reglas de componentes |
+| `docs/01-proyecto-y-marca.md` | Qué es Syrius, objetivos, tono, nota de stock |
+| `docs/02-estructura-y-navegacion.md` | Mapa del sitio + menú con desplegables |
+| `docs/03-sistema-de-diseno.md` | Paleta (del logo), tipografía, tokens, layout |
+| `docs/04-contenido-institucional.md` | Textos de Inicio, Empresa, Emerson |
+| `docs/05-productos-emerson.md` | Catálogo real de Emerson: fichas + links |
+| `docs/06-servicios.md` | Servicios (incluye texto obligatorio no modificable) |
+| `docs/07-contacto-e-integraciones.md` | Formulario (ES), mapa, feed de LinkedIn |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Datos de marca (rápido)
 
-## Learn More
+- **Navy (primario):** `#29176D`
+- **Gris pizarra (secundario):** `#89939D`
+- Idioma: español · Estética: institucional, sobria, con aire, sin efectos wow
+- Referencia de rubro: `valsys.com.ar`
 
-To learn more about Next.js, take a look at the following resources:
+## Pendientes que dependen de Syrius (completar)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Datos de contacto reales (dirección, teléfono, email, WhatsApp) → `docs/07`.
+- `src` del iframe de Google Maps (Compartir → Insertar) → `docs/07`.
+- Imágenes oficiales de producto (descargar de cada página de Emerson) → `docs/05`.
+- Definir feed de LinkedIn (Elfsight u otro) o arrancar con CTA → `docs/07`.
