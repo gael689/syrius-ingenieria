@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { Section } from "@/components/layout/Section";
+import { StatementPanel } from "@/components/common/StatementPanel";
 import { MisionVision } from "@/components/empresa/MisionVision";
-import { Valores } from "@/components/empresa/Valores";
-import { Reveal } from "@/components/common/Reveal";
 import { empresaPagina } from "@/content/empresa-pagina";
 
 export const metadata: Metadata = {
@@ -22,22 +20,9 @@ export default function EmpresaPage() {
         imageAlt="Equipo de ingeniería trabajando en planta industrial"
       />
 
-      <Reveal>
-        <Section variant="subtle">
-          <div className="prose-measure flex flex-col gap-5">
-            {empresaPagina.parrafos.map((p, i) => (
-              <p key={i} className="text-body text-text-muted">
-                {p}
-              </p>
-            ))}
-          </div>
-        </Section>
-      </Reveal>
+      <StatementPanel parrafos={[...empresaPagina.parrafos]} />
 
-      <Reveal>
-        <MisionVision />
-      </Reveal>
-      <Valores />
+      <MisionVision />
     </>
   );
 }

@@ -1,41 +1,57 @@
 import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { hero } from "@/content/home";
 
 /**
- * Hero del Inicio: foto de planta industrial a página completa con degradado
- * navy oscuro→transparente detrás del texto (título + bajada + CTA).
+ * Hero del Inicio: foto de planta a pantalla completa (100dvh), con el
+ * Header transparente flotando encima (ver Header.tsx). `-mt-20` compensa
+ * el alto del header para que la imagen arranque en el borde superior real
+ * de la ventana.
+ *
+ * La foto original es muy clara (nave industrial con luz blanca), así que
+ * el overlay va parejo en toda la imagen (no solo en los bordes) para que
+ * no compita en brillo con el texto ni con el header. Título y bajada
+ * comparten el mismo ancho de columna (mismo `max-w`), así no quedan
+ * disparejos; mismo peso tipográfico en las dos partes del título, solo
+ * cambia el color.
  */
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-border">
-      <div className="absolute inset-0">
-        <Image
-          src="/images/home/hero.jpg"
-          alt="Planta industrial con instrumentación de control de procesos"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-primary-900/95 via-primary-900/80 to-primary-900/40"
-        />
-      </div>
+    <section className="relative -mt-20 min-h-dvh overflow-hidden">
+      <Image
+        src="/images/home/hero.jpg"
+        alt="Planta industrial con instrumentación de control de procesos"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
+      />
+      <div aria-hidden="true" className="absolute inset-0 bg-primary-900/70" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-primary-900/55 via-transparent to-primary-900/70"
+      />
 
-      <Container className="relative py-24 md:py-32">
-        <div className="animate-fade-in-up flex max-w-3xl flex-col gap-6">
-          <h1 className="text-display font-bold text-text-invert md:text-[3.4rem]">
-            {hero.title}
+      <Container className="relative flex min-h-dvh flex-col items-center justify-center py-28 text-center">
+        <div className="animate-fade-in-up flex max-w-3xl flex-col items-center gap-7">
+          <h1 className="text-h1 font-bold tracking-tight md:text-[3.25rem] lg:text-[3.75rem]">
+            <span className="text-text-invert">{hero.tituloFuerte}</span>{" "}
+            <span className="text-slate-300">{hero.tituloSuave}</span>
           </h1>
-          <p className="max-w-2xl text-body text-slate-200 md:text-lg">
+          <p className="text-[1.25rem] leading-[1.6] text-slate-200 md:text-[1.5rem]">
             {hero.bajada}
           </p>
-          <div className="mt-2 flex flex-wrap gap-3">
-            <Button href="/productos" size="lg" variant="inverse">
-              Ver productos
+          <div className="mt-2">
+            <Button
+              href="#por-que-syrius"
+              size="lg"
+              variant="inverse"
+              className="shadow-lg shadow-black/30 transition-transform duration-200 hover:-translate-y-0.5"
+            >
+              Conocé Syrius
+              <Icon name="arrowRight" size={18} />
             </Button>
           </div>
         </div>

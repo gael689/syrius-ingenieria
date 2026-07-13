@@ -14,13 +14,18 @@ type PageHeaderProps = {
  * Encabezado de página reutilizable (Empresa, Emerson, Servicios, Productos,
  * Contacto): título grande + bajada. Sin `image`, fondo claro con tinte
  * radial; con `image`, portada foto a página completa con degradado navy.
+ *
+ * Con `image`, `-mt-20` compensa el alto del Header para que la foto
+ * arranque en el borde superior real de la ventana (el Header flota
+ * transparente encima hasta que se hace scroll — ver Header.tsx), con
+ * padding extra arriba para que el título no quede tapado.
  */
 export function PageHeader({ title, lead, image, imageAlt = "" }: PageHeaderProps) {
   const parrafos = lead ? (Array.isArray(lead) ? lead : [lead]) : [];
 
   if (image) {
     return (
-      <section className="relative overflow-hidden border-b border-border">
+      <section className="relative -mt-20 overflow-hidden border-b border-border">
         <div className="absolute inset-0">
           <Image
             src={image}
@@ -35,7 +40,7 @@ export function PageHeader({ title, lead, image, imageAlt = "" }: PageHeaderProp
             className="absolute inset-0 bg-gradient-to-r from-primary-900/95 via-primary-900/80 to-primary-900/40"
           />
         </div>
-        <Container className="relative py-16 md:py-24">
+        <Container className="relative pb-16 pt-32 md:pb-24 md:pt-40">
           <div className="animate-fade-in-up flex max-w-3xl flex-col gap-4">
             <h1 className="text-h1 font-bold text-text-invert md:text-display">
               {title}

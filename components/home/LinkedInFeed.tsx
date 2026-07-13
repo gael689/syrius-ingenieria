@@ -20,8 +20,12 @@ function LinkedInGlyph() {
  */
 export function LinkedInFeed() {
   return (
-    <Section variant="subtle">
-      <div className="flex flex-col items-center gap-3 text-center">
+    <Section className="relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="bg-tint-panel pointer-events-none absolute inset-0"
+      />
+      <div className="relative flex flex-col items-center gap-3 text-center">
         <LinkedInGlyph />
         <h2 className="text-h1 font-bold text-text md:text-display">
           Novedades en LinkedIn
@@ -30,7 +34,7 @@ export function LinkedInFeed() {
           Seguí nuestra actividad y las últimas novedades de Syrius Ingeniería.
         </p>
       </div>
-      <div className="mt-10 flex flex-wrap justify-center gap-6">
+      <div className="relative mt-10 flex flex-wrap justify-center gap-6">
         {linkedin.posts.map((post) => (
           <iframe
             key={post.embedUrl}
@@ -43,7 +47,7 @@ export function LinkedInFeed() {
           />
         ))}
       </div>
-      <div className="mt-10 flex justify-center">
+      <div className="relative mt-10 flex justify-center">
         <Button
           href={linkedin.companyUrl}
           target="_blank"

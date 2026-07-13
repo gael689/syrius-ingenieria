@@ -34,9 +34,15 @@ function MenuIcon({ open }: { open: boolean }) {
  * Header institucional sticky: logo a la izquierda, navegación y CTA a la
  * derecha. Orquesta el estado del menú mobile; los submenús de escritorio
  * son CSS puro (ver DesktopNav).
+ *
+ * Arranca transparente sobre la foto del Hero/PageHeader de cualquier
+ * página (todas empiezan con una franja de foto) y pasa a sólido al bajar
+ * o al abrir el menú mobile. El estado "sólido" usa el mismo tinte navy
+ * del resto del sitio, no blanco.
  */
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
   // Cerrar el menú mobile al cambiar de ruta.
@@ -52,20 +58,44 @@ export function Header() {
     };
   }, [mobileOpen]);
 
+  // Al cambiar de ruta, volver a medir el scroll (algunas navegaciones
+  // mantienen la posición previa por una fracción de segundo).
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
+
+  const transparent = !scrolled && !mobileOpen;
+
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-surface/90 backdrop-blur">
-      <Container className="flex h-16 items-center justify-between gap-4">
-        <Logo />
+    <header
+      className={`sticky top-0 z-50 border-b transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        transparent
+          ? "border-transparent bg-transparent"
+          : "border-border bg-primary-50/95 backdrop-blur"
+      }`}
+    >
+      <Container className="flex h-20 items-center justify-between gap-4">
+        <Logo
+          imgClassName={`w-auto ${transparent ? "h-16" : "h-14"}`}
+          invert={transparent}
+        />
 
         <div className="flex items-center gap-2">
-          <DesktopNav />
+          <DesktopNav invert={transparent} />
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
             aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
-            className="grid h-10 w-10 place-items-center rounded-sm text-text transition-colors hover:bg-bg-subtle lg:hidden"
+            className={`grid h-10 w-10 place-items-center rounded-sm transition-colors duration-300 lg:hidden ${
+              transparent
+                ? "text-white hover:bg-white/10"
+                : "text-text hover:bg-bg-subtle"
+            }`}
           >
             <MenuIcon open={mobileOpen} />
           </button>

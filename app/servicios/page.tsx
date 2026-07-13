@@ -26,27 +26,13 @@ export default function ServiciosPage() {
         imageAlt="Técnicos trabajando en servicios de ingeniería industrial"
       />
 
-      <ServicioSeccion
-        id="ingenieria"
-        data={ingenieria}
-        image="/images/servicios/ingenieria.jpg"
-        imageSide="left"
-        variant="default"
-      />
+      <ServicioSeccion id="ingenieria" data={ingenieria} variant="default" />
       <ServicioSeccion
         id="mantenimiento-valvulas"
         data={mantenimientoValvulas}
-        image="/images/servicios/mantenimiento-valvulas.jpg"
-        imageSide="right"
         variant="subtle"
       />
-      <ServicioSeccion
-        id="instrumentos"
-        data={instrumentos}
-        image="/images/servicios/instrumentos.jpg"
-        imageSide="left"
-        variant="default"
-      />
+      <ServicioSeccion id="instrumentos" data={instrumentos} variant="default" />
 
       <Reveal>
         <CTABand

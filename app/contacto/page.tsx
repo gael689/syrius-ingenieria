@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { Section } from "@/components/layout/Section";
+import { Container } from "@/components/layout/Container";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactInfo } from "@/components/contact/ContactInfo";
 import { ContactMap } from "@/components/contact/ContactMap";
@@ -22,18 +22,20 @@ export default function ContactoPage() {
         imageAlt="Contacto Syrius Ingeniería"
       />
 
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-2">
-          <div className="order-1 lg:order-2">
-            <ContactForm />
-          </div>
+      <section className="bg-tint-panel py-14 md:py-20">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-2">
+            <div className="order-1 lg:order-2">
+              <ContactForm />
+            </div>
 
-          <div className="order-2 flex flex-col gap-8 lg:order-1">
-            <ContactInfo />
-            <ContactMap />
+            <div className="order-2 flex flex-col gap-8 lg:order-1">
+              <ContactInfo />
+              <ContactMap />
+            </div>
           </div>
-        </div>
-      </Section>
+        </Container>
+      </section>
     </>
   );
 }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "ghost" | "inverse";
+type Variant = "primary" | "secondary" | "ghost" | "inverse" | "outline-inverse";
 type Size = "md" | "lg";
 
 const base =
@@ -14,6 +14,9 @@ const variants: Record<Variant, string> = {
   ghost: "text-primary bg-transparent hover:bg-primary-50",
   // Para CTAs sobre fondos navy: pill blanca con texto navy.
   inverse: "bg-white text-primary hover:bg-slate-300",
+  // Secundario sobre fondos navy: contorno blanco, se rellena al hover.
+  "outline-inverse":
+    "border border-white/60 text-text-invert bg-transparent hover:border-white hover:bg-white/10",
 };
 
 const sizes: Record<Size, string> = {

@@ -47,13 +47,22 @@ function MobileRow({
 }) {
   const [expanded, setExpanded] = useState(false);
   const hasChildren = !!item.children?.length;
+  const pathname = usePathname();
 
   return (
     <li className="border-b border-border/60 last:border-b-0">
       <div className="flex items-center justify-between">
         <Link
           href={item.href}
-          onClick={onNavigate}
+          onClick={(e) => {
+            // Clickear el link de la página en la que ya estás no navega:
+            // forzamos volver arriba, al Hero/PageHeader de esa página.
+            if (pathname === item.href) {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+            onNavigate();
+          }}
           className="flex-1 py-3 text-body text-text transition-colors hover:text-primary"
         >
           {item.label}

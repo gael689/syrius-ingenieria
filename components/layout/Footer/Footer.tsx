@@ -53,9 +53,7 @@ export function Footer() {
       <Container className="py-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
           <div className="flex flex-col gap-4">
-            <span className="rounded-md bg-white/95 px-4 py-3 w-fit">
-              <Logo imgClassName="h-12 w-auto" />
-            </span>
+            <Logo imgClassName="h-12 w-auto" invert />
             <p className="max-w-xs text-small text-slate-300">
               {empresa.descripcionBreve} {empresa.tagline}
             </p>
@@ -104,11 +102,24 @@ export function Footer() {
       </Container>
 
       <div className="border-t border-white/10">
-        <Container className="flex flex-col gap-2 py-6 text-small text-slate-300 md:flex-row md:items-center md:justify-between">
-          <p>
-            © {anio} {empresa.nombre}
-          </p>
-          <p>Representantes de Emerson en Bahía Blanca.</p>
+        <Container className="flex flex-col gap-3 py-6 text-small text-slate-300 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-4">
+            <p>
+              © {anio} {empresa.nombre}
+            </p>
+            <p>Representantes de Emerson en Bahía Blanca.</p>
+          </div>
+          <a
+            href="https://gaelgonzalez.com.ar"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-fit text-small text-slate-300 transition-colors hover:text-text-invert"
+          >
+            Desarrollado por{" "}
+            <span className="border-b border-white/30 pb-0.5 font-medium transition-colors hover:border-white">
+              Gael Gonzalez
+            </span>
+          </a>
         </Container>
       </div>
     </footer>

@@ -8,6 +8,7 @@ type RevealProps = {
   as?: ElementType;
   className?: string;
   delayMs?: number;
+  id?: string;
 };
 
 /**
@@ -20,6 +21,7 @@ export function Reveal({
   as: Tag = "div",
   className = "",
   delayMs = 0,
+  id,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
@@ -58,6 +60,7 @@ export function Reveal({
   return (
     <Tag
       ref={ref}
+      id={id}
       style={{ transitionDelay: visible ? `${delayMs}ms` : "0ms" }}
       className={`transition-[opacity,transform] duration-[600ms] ease-out ${
         visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"

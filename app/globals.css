@@ -22,11 +22,13 @@
   --color-slate-600: #5f6b76;
   --color-slate-300: #bcc4cc;
 
-  /* Neutros / superficies */
-  --color-bg: #ffffff;
-  --color-bg-subtle: #eef1f4;
+  /* Neutros / superficies — nada de blanco puro estático en secciones:
+     un tinte gris-azulado bien sutil, las tarjetas (`--color-surface`)
+     quedan blancas para que resalten sobre ese fondo. */
+  --color-bg: #eef2f6;
+  --color-bg-subtle: #e2e8ef;
   --color-surface: #ffffff;
-  --color-border: #dbe1e7;
+  --color-border: #cdd7e1;
 
   /* Texto */
   --color-text: #182430;
@@ -35,6 +37,7 @@
 
   /* Estado (con moderación) */
   --color-success: #1e874b;
+  --color-success-50: #e8f5ed; /* tinte suave — franja de stock disponible */
   --color-error: #c0392b;
   --color-focus: #0f2f52;
 
@@ -162,6 +165,17 @@
 /* Ancho de lectura cómodo para bloques de texto largo */
 .prose-measure {
   max-width: 68ch;
+}
+
+/* Panel con tinte navy (degradé liso, sin grilla) para fondos
+   institucionales que quedan muy blancos con `bg-bg-subtle` solo. */
+.bg-tint-panel {
+  background-color: #dfe6ee;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(18, 56, 99, 0.12),
+    rgba(18, 56, 99, 0.03) 70%
+  );
 }
 
 /* Aparición sutil del título al montar una página (sin JS) */

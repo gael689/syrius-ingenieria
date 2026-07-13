@@ -1,41 +1,30 @@
-import { Section } from "@/components/layout/Section";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { Reveal } from "@/components/common/Reveal";
+import { StatementPanel } from "@/components/common/StatementPanel";
 import type { CategoriaDetalle as CategoriaDetalleData } from "@/content/productos";
 
 type CategoriaDetalleProps = {
   data: CategoriaDetalleData;
-  variant?: "default" | "subtle";
 };
 
 /**
  * Descripción combinada de marca(s) + link externo al catálogo Emerson, sin
- * repetir la foto/título que ya muestra el `PageHeader` de la página.
+ * repetir la foto/título que ya muestra el `PageHeader` de la página. Mismo
+ * panel centrado que el resto del sitio (`StatementPanel`, autocontenido);
+ * la marca va como pre-título, no como badge suelto.
  */
-export function CategoriaDetalle({ data, variant = "default" }: CategoriaDetalleProps) {
+export function CategoriaDetalle({ data }: CategoriaDetalleProps) {
   return (
-    <Section variant={variant}>
-      <Reveal>
-        <div className="prose-measure flex flex-col gap-5">
-          <Badge tone="neutral" className="w-fit">
-            {data.marca}
-          </Badge>
-          <p className="text-body text-text-muted">{data.descripcion}</p>
-          <div>
-            <Button
-              href={data.catalogoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="secondary"
-            >
-              Ver catálogo en Emerson
-              <Icon name="arrowRight" size={18} />
-            </Button>
-          </div>
-        </div>
-      </Reveal>
-    </Section>
+    <StatementPanel eyebrow={data.marca} parrafos={[data.descripcion]}>
+      <Button
+        href={data.catalogoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        variant="secondary"
+      >
+        Ver catálogo en Emerson
+        <Icon name="arrowRight" size={18} />
+      </Button>
+    </StatementPanel>
   );
 }

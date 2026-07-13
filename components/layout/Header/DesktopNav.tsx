@@ -69,11 +69,16 @@ function SimpleDropdown({ items }: { items: NavItem[] }) {
   );
 }
 
+type DesktopNavProps = {
+  /** Header transparente sobre el Hero: texto blanco en vez de navy. */
+  invert?: boolean;
+};
+
 /**
  * Navegación de escritorio. Los submenús se abren con hover y con foco de
  * teclado (group-focus-within), sin JS de apertura: CSS puro.
  */
-export function DesktopNav() {
+export function DesktopNav({ invert = false }: DesktopNavProps) {
   const pathname = usePathname();
 
   // Al navegar (ej. clickear un link dentro del desplegable), sacar el foco
@@ -84,6 +89,24 @@ export function DesktopNav() {
       document.activeElement.blur();
     }
   }, [pathname]);
+
+  // Clickear el link de la página en la que ya estás no navega (mismo
+  // href): forzamos volver arriba, al Hero/PageHeader de esa página.
+  const handleClick = (href: string) => (e: React.MouseEvent) => {
+    if (pathname === href) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const linkColor = (active: boolean) =>
+    invert
+      ? active
+        ? "text-white"
+        : "text-white/85 hover:text-white"
+      : active
+        ? "text-primary"
+        : "text-text hover:text-primary";
 
   return (
     <nav aria-label="Principal" className="hidden lg:block">
@@ -98,10 +121,9 @@ export function DesktopNav() {
               <li key={item.href}>
                 <Link
                   href={item.href}
+                  onClick={handleClick(item.href)}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-sm px-3 py-2 text-small font-medium transition-colors hover:text-primary ${
-                    active ? "text-primary" : "text-text"
-                  }`}
+                  className={`rounded-sm px-3 py-2 text-body font-bold transition-colors duration-300 ${linkColor(active)}`}
                 >
                   {item.label}
                 </Link>
@@ -113,10 +135,9 @@ export function DesktopNav() {
             <li key={item.href} className="group/item relative">
               <Link
                 href={item.href}
+                onClick={handleClick(item.href)}
                 aria-current={active ? "page" : undefined}
-                className={`inline-flex items-center gap-1 rounded-sm px-3 py-2 text-small font-medium transition-colors hover:text-primary ${
-                  active ? "text-primary" : "text-text"
-                }`}
+                className={`inline-flex items-center gap-1 rounded-sm px-3 py-2 text-body font-bold transition-colors duration-300 ${linkColor(active)}`}
               >
                 {item.label}
                 <Chevron />

@@ -1,46 +1,22 @@
-import type { IconName } from "@/components/ui/Icon";
-
 /** Textos del Inicio (docs/04). Separados de la UI para editarlos sin tocar componentes. */
 
 export const hero = {
-  title: "Soluciones de automatización e instrumentación para la industria",
+  tituloFuerte: "Soluciones de automatización",
+  tituloSuave: "e instrumentación para la industria",
   bajada:
     "En Syrius Ingeniería acompañamos a la industria con soluciones de automatización, instrumentación y control de procesos, ayudando a que las plantas operen de forma más segura, eficiente y confiable.",
 } as const;
 
-export type ValorItem = {
-  icon: IconName;
-  titulo: string;
-  texto: string;
-};
-
-export const valores: ValorItem[] = [
-  {
-    icon: "shield",
-    titulo: "Representantes de Emerson",
-    texto: "Tecnología de clase mundial con respaldo local.",
-  },
-  {
-    icon: "chat",
-    titulo: "Asesoramiento técnico",
-    texto: "Selección de equipos y soporte para cada aplicación.",
-  },
-  {
-    icon: "wrench",
-    titulo: "Ingeniería y puesta en marcha",
-    texto: "Acompañamiento de punta a punta del proyecto.",
-  },
-  {
-    icon: "package",
-    titulo: "Stock disponible",
-    texto:
-      "Disponibilidad inmediata de diversos productos para reducir tiempos de entrega.",
-  },
-];
-
-/** Párrafo de apoyo que introduce los bloques de valor (docs/04). */
-export const valoresIntro =
-  "Somos representantes de Emerson en Bahía Blanca, acercando tecnologías de clase mundial para industrias como Oil & Gas, petroquímica, química, energía, alimentos, tratamiento de agua y otras aplicaciones industriales.";
+/** Bloque institucional "Por qué Syrius": texto corrido, sin eyebrow ni íconos. */
+export const porQueSyrius = {
+  titulo: "Respaldo técnico de punta a punta",
+  parrafos: [
+    "En Syrius Ingeniería construimos cada relación con nuestros clientes sobre la base de la **profesionalidad** para interpretar y resolver sus necesidades.",
+    "De esa manera desarrollamos propuestas de valor que consideran la cultura propia de cada planta, pensadas para concretarse en el presente y **anticipar las necesidades futuras** y la dinámica de los cambios tecnológicos.",
+    "Tenemos como eje la atención y la satisfacción del cliente, construyendo **relaciones de largo alcance** dentro de un marco de transparencia en cada negocio.",
+    "Por eso, junto al respaldo de Emerson, en Syrius Ingeniería somos **el socio indicado** para acompañar la automatización de sus procesos industriales.",
+  ],
+} as const;
 
 export type SolucionItem = {
   titulo: string;
@@ -70,6 +46,19 @@ export const soluciones: SolucionItem[] = [
     image: "/images/home/instrumentos.jpg",
   },
 ];
+
+/**
+ * Franja "stock disponible" (docs/01: mensaje clave, no aclarar de qué
+ * productos). Distinta de las demás franjas del Inicio por color, no por
+ * un eyebrow o chip de estado.
+ */
+export const stock = {
+  titulo: "Contamos con stock de diversos productos",
+  texto:
+    "No todo se pide a fábrica: tenemos **disponibilidad inmediata** de varios productos, listos para reducir los tiempos de entrega en tu proyecto.",
+  ctaLabel: "Consultar disponibilidad",
+  ctaHref: "/contacto",
+} as const;
 
 /** Feed de LinkedIn del cierre del Inicio (docs/07). */
 export const linkedin = {
