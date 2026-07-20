@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header/Header";
 import { Footer } from "@/components/layout/Footer/Footer";
 import { ScrollToTop } from "@/components/common/ScrollToTop";
+import { MotionProvider } from "@/components/common/MotionProvider";
 import { empresa } from "@/content/empresa";
 
 const plexSans = IBM_Plex_Sans({
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     template: `%s · ${empresa.nombreCorto}`,
   },
   description:
-    "Representantes de Emerson en Bahía Blanca y la zona. Soluciones de automatización, instrumentación y control de procesos para la industria.",
+    "Representantes de Emerson Automation Solutions en Bahía Blanca y la zona. Soluciones de automatización, instrumentación y control de procesos para la industria.",
 };
 
 export default function RootLayout({
@@ -32,7 +33,9 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col">
         <ScrollToTop />
         <Header />
-        <main className="flex-1">{children}</main>
+        <MotionProvider>
+          <main className="flex-1">{children}</main>
+        </MotionProvider>
         <Footer />
       </body>
     </html>

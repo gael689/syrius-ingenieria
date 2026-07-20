@@ -18,7 +18,7 @@ export default function ActuadoresPage() {
         title={actuadoresOverview.title}
         lead={actuadoresOverview.lead}
         image={actuadoresOverview.image}
-        imageAlt="Actuadores Emerson"
+        imageAlt="Actuadores Emerson Automation Solutions"
       />
 
       <CategoriaGrid categorias={actuadoresCategorias} />

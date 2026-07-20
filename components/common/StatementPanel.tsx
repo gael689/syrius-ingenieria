@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/common/Reveal";
+import { Badge } from "@/components/ui/Badge";
 import { conEnfasis } from "@/lib/textEmphasis";
 
 type StatementPanelProps = {
@@ -42,9 +43,9 @@ export function StatementPanel({
           className={`mx-auto max-w-4xl text-center ${className}`}
         >
           {eyebrow ? (
-            <span className="text-eyebrow mb-3 block uppercase tracking-[0.14em] text-primary">
+            <Badge tone="neutral" className="mb-3">
               {eyebrow}
-            </span>
+            </Badge>
           ) : null}
           {titulo ? (
             <h2 className="text-h1 font-bold tracking-tight text-primary md:text-display lg:text-[3.25rem]">

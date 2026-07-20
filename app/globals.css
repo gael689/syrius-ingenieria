@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+
 /* ============================================================
    Sistema de diseño Syrius — tokens (docs/03) mapeados a @theme.
    Se consumen como utilidades Tailwind (bg-primary, text-text-muted…)
@@ -178,22 +179,8 @@
   );
 }
 
-/* Aparición sutil del título al montar una página (sin JS) */
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.animate-fade-in-up {
-  animation: fade-in-up 0.6s ease-out both;
-}
-
 /* Franja continua de logos de marca (carrusel /emerson) */
+
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -211,20 +198,5 @@
 @media (hover: hover) and (pointer: fine) {
   .animate-marquee:hover {
     animation-play-state: paused;
-  }
-}
-
-/* Movimiento: respetar preferencia del usuario */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }

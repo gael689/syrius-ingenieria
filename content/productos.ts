@@ -225,7 +225,7 @@ export const valvulasControl: CategoriaDetalle = {
   title: "Válvulas de Control",
   lead: "Regulan automáticamente variables como caudal, presión, temperatura o nivel, manteniendo estable el proceso y mejorando la eficiencia operativa.",
   descripcion:
-    "Trabajamos con la línea Fisher™ de Emerson: válvulas globo, rotativas y sistemas compactos de válvula y actuador, con trims intercambiables y diagnóstico inteligente para maximizar el rendimiento de la planta.",
+    "Trabajamos con la línea **Fisher™** de Emerson: válvulas globo, rotativas y sistemas compactos de válvula y actuador, con trims intercambiables y diagnóstico inteligente para maximizar el rendimiento de la planta.",
   marca: "Fisher",
   image: "/images/productos/valvulas-control.jpg",
   catalogoUrl: "https://www.emerson.com/en/final-control/brands/fisher",
@@ -235,7 +235,7 @@ export const valvulasAislacion: CategoriaDetalle = {
   title: "Válvulas de Aislación",
   lead: "Permiten aislar sectores del proceso para tareas de mantenimiento o garantizar un cierre seguro del flujo.",
   descripcion:
-    "Trabajamos con las líneas Keystone™ (válvulas mariposa) y Vanessa™ (válvulas triple excéntrica) de Emerson, reconocidas por su hermeticidad, robustez y larga vida útil en servicio industrial exigente, con opción de automatización mediante actuadores.",
+    "Trabajamos con las líneas **Keystone™** (válvulas mariposa) y Vanessa™ (válvulas triple excéntrica) de Emerson, reconocidas por su hermeticidad, robustez y larga vida útil en servicio industrial exigente, con opción de automatización mediante actuadores.",
   marca: "Keystone / Vanessa",
   image: "/images/productos/valvulas-aislacion.jpg",
   catalogoUrl: "https://www.emerson.com/en/final-control/brands/keystone",
@@ -245,7 +245,7 @@ export const valvulasSeguridadAlivio: CategoriaDetalle = {
   title: "Válvulas de Seguridad/Alivio",
   lead: "Protegen equipos y procesos frente a condiciones de sobrepresión, un componente esencial para la integridad de las instalaciones.",
   descripcion:
-    "Ofrecemos las marcas Crosby™ (línea J-Series, de resorte directo) y Anderson Greenwood™ (operadas por piloto) de Emerson, con más de un siglo de liderazgo en aplicaciones críticas de alivio y seguridad.",
+    "Ofrecemos las marcas **Crosby™** (línea J-Series, de resorte directo) y Anderson Greenwood™ (operadas por piloto) de Emerson, con más de un siglo de liderazgo en aplicaciones críticas de alivio y seguridad.",
   marca: "Crosby / Anderson Greenwood",
   image: "/images/productos/valvulas-seguridad.jpg",
   catalogoUrl: "https://www.emerson.com/en-us/catalog/crosby-j-series",
@@ -255,7 +255,7 @@ export const actuadoresElectricos: CategoriaDetalle = {
   title: "Actuadores Eléctricos",
   lead: "Automatizan válvulas de cuarto de vuelta mediante motores eléctricos, con operación remota y funciones de seguridad.",
   descripcion:
-    "Trabajamos con actuadores eléctricos Bettis™ (RTS y XTE3000, con retorno por resorte fail-safe), EIM™ y Fisher™ easy-Drive™, que permiten monitoreo de posición y comunicación digital sin necesidad de aire comprimido.",
+    "Trabajamos con actuadores eléctricos **Bettis™** (RTS y XTE3000, con retorno por resorte fail-safe), EIM™ y Fisher™ easy-Drive™, que permiten monitoreo de posición y comunicación digital sin necesidad de aire comprimido.",
   marca: "Bettis / EIM / Fisher",
   image: "/images/productos/actuadores-electricos.jpg",
   catalogoUrl: "https://www.emerson.com/en-us/catalog/bettis-sku-xte3000",
@@ -265,7 +265,7 @@ export const actuadoresNeumaticos: CategoriaDetalle = {
   title: "Actuadores Neumáticos",
   lead: "Automatizan válvulas de cuarto de vuelta con aire comprimido, mediante un diseño modular tipo yugo escocés.",
   descripcion:
-    "Los actuadores neumáticos Bettis™ (Serie G y GS) utilizan un diseño scotch yoke modular que simplifica el mantenimiento y garantiza el torque requerido, incluso en aplicaciones de seguridad instrumentada (SIL).",
+    "Los actuadores neumáticos **Bettis™** (Serie G y GS) utilizan un diseño scotch yoke modular que simplifica el mantenimiento y garantiza el torque requerido, incluso en aplicaciones de seguridad instrumentada (SIL).",
   marca: "Bettis",
   image: "/images/productos/actuadores-neumaticos.jpg",
   catalogoUrl: "https://www.emerson.com/en/final-control/products/bettis-g-series-pneumatic",
@@ -275,7 +275,7 @@ export const actuadoresHidraulicos: CategoriaDetalle = {
   title: "Actuadores Hidráulicos",
   lead: "Entregan alto torque en espacios compactos, ideales para válvulas de gran diámetro o paradas de emergencia.",
   descripcion:
-    "Los actuadores hidráulicos Bettis™ (Serie G Hydraulic, GVO y EHO electro-hidráulico) ofrecen fuerza de cierre confiable y respuesta rápida, especialmente en sistemas de parada de seguridad (ESD).",
+    "Los actuadores hidráulicos **Bettis™** (Serie G Hydraulic, GVO y EHO electro-hidráulico) ofrecen fuerza de cierre confiable y respuesta rápida, especialmente en sistemas de parada de seguridad (ESD).",
   marca: "Bettis",
   image: "/images/productos/actuadores-hidraulicos.jpg",
   catalogoUrl: "https://www.emerson.com/en/final-control/products/bettis-g-series-hydraulic",
@@ -285,7 +285,7 @@ export const reguladoresPresion: CategoriaDetalle = {
   title: "Reguladores de Presión",
   lead: "Mantienen automáticamente una presión de salida estable, independientemente de las variaciones de caudal o presión de entrada.",
   descripcion:
-    "Trabajamos con reguladores Fisher™ EZR (pilotados, para servicios exigentes) y 67C/67CFR (suministro de instrumentos), esenciales para alimentar instrumentos neumáticos o controlar presión en procesos de gas y líquido.",
+    "Trabajamos con reguladores **Fisher™ EZR** (pilotados, para servicios exigentes) y 67C/67CFR (suministro de instrumentos), esenciales para alimentar instrumentos neumáticos o controlar presión en procesos de gas y líquido.",
   marca: "Fisher",
   image: "/images/productos/reguladores-presion.jpg",
   catalogoUrl: "https://www.emerson.com/en-us/catalog/fisher-ezr",
@@ -295,7 +295,7 @@ export const reguladoresContrapresion: CategoriaDetalle = {
   title: "Reguladores de Contra-Presión",
   lead: "Mantienen una presión mínima aguas arriba del equipo, protegiendo el sistema frente a variaciones aguas abajo.",
   descripcion:
-    "Los reguladores de contra-presión Fisher™ MR98 y MR108 protegen separadores, tanques y sistemas de distribución de gas frente a variaciones de presión, con alta capacidad de alivio.",
+    "Los reguladores de contra-presión **Fisher™ MR98 y MR108** protegen separadores, tanques y sistemas de distribución de gas frente a variaciones de presión, con alta capacidad de alivio.",
   marca: "Fisher",
   image: "/images/productos/reguladores-contrapresion.jpg",
   catalogoUrl: "https://www.emerson.com/en-us/catalog/fisher-mr98",
@@ -305,7 +305,7 @@ export const traductoresIP: CategoriaDetalle = {
   title: "Traductores I/P",
   lead: "Convierten una señal eléctrica de control en una señal neumática proporcional.",
   descripcion:
-    "El traductor Fisher™ 846 convierte una señal de 4-20 mA en una señal neumática proporcional, permitiendo operar actuadores y posicionadores neumáticos desde sistemas de control electrónicos.",
+    "El traductor **Fisher™ 846** convierte una señal de 4-20 mA en una señal neumática proporcional, permitiendo operar actuadores y posicionadores neumáticos desde sistemas de control electrónicos.",
   marca: "Fisher",
   image: "/images/productos/traductores-ip.jpg",
   catalogoUrl: "https://www.emerson.com/en/final-control/products/fisher-846",
@@ -315,7 +315,7 @@ export const controladoresNeumaticos: CategoriaDetalle = {
   title: "Controladores Neumáticos",
   lead: "Instrumentos autónomos que comparan la variable de proceso con un punto de ajuste, sin necesidad de energía eléctrica.",
   descripcion:
-    "Los controladores neumáticos Fisher™ 4160 y 2500 Series generan una señal de corrección neumática de forma autónoma, ideales para plantas sin infraestructura electrónica o en zonas clasificadas.",
+    "Los controladores neumáticos **Fisher™ 4160 y 2500 Series** generan una señal de corrección neumática de forma autónoma, ideales para plantas sin infraestructura electrónica o en zonas clasificadas.",
   marca: "Fisher",
   image: "/images/productos/controladores-neumaticos.jpg",
   catalogoUrl: "https://www.emerson.com/en-us/catalog/fisher-2500",
@@ -325,7 +325,7 @@ export const posicionadores: CategoriaDetalle = {
   title: "Posicionadores",
   lead: "Controlan con precisión la posición de la válvula y diagnostican su estado en línea, sin necesidad de desmontarla.",
   descripcion:
-    "Los posicionadores digitales FIELDVUE™ (DVC6200, DVC2000 y DVC7K) comunican por HART o Foundation Fieldbus y ofrecen diagnóstico avanzado del estado de la válvula, permitiendo mantenimiento predictivo.",
+    "Los posicionadores digitales **FIELDVUE™** (DVC6200, DVC2000 y DVC7K) comunican por HART o Foundation Fieldbus y ofrecen diagnóstico avanzado del estado de la válvula, permitiendo mantenimiento predictivo.",
   marca: "FIELDVUE (Fisher)",
   image: "/images/productos/posicionadores.jpg",
   catalogoUrl: "https://www.emerson.com/en-us/catalog/fisher-dvc6200",
@@ -335,7 +335,7 @@ export const software: CategoriaDetalle = {
   title: "Software",
   lead: "Configuración, calibración y diagnóstico predictivo de válvulas de control desde una sola plataforma.",
   descripcion:
-    "El software AMS Device Manager, con la aplicación ValveLink™, permite configurar y diagnosticar en línea las válvulas equipadas con posicionadores FIELDVUE™, anticipando fallas y reduciendo paradas no planificadas.",
+    "El software **AMS Device Manager**, con la aplicación ValveLink™, permite configurar y diagnosticar en línea las válvulas equipadas con posicionadores FIELDVUE™, anticipando fallas y reduciendo paradas no planificadas.",
   marca: "AMS Device Manager / ValveLink",
   image: "/images/productos/software-valvelink.jpg",
   catalogoUrl:
@@ -346,7 +346,7 @@ export const caudal: CategoriaDetalle = {
   title: "Instrumentos de Caudal",
   lead: "Conocer con precisión cuánto fluido circula por el proceso es clave para el control operativo y la optimización del consumo.",
   descripcion:
-    "Trabajamos con caudalímetros Coriolis Micro Motion™ y magnéticos Rosemount™, con muy alta exactitud y diagnósticos inteligentes que reducen paradas no planificadas.",
+    "Trabajamos con caudalímetros Coriolis **Micro Motion™** y magnéticos Rosemount™, con muy alta exactitud y diagnósticos inteligentes que reducen paradas no planificadas.",
   marca: "Micro Motion / Rosemount",
   image: "/images/productos/caudal.jpg",
   catalogoUrl:
@@ -357,7 +357,7 @@ export const temperatura: CategoriaDetalle = {
   title: "Instrumentos de Temperatura",
   lead: "La medición precisa de temperatura garantiza la calidad del proceso, protege los equipos y mantiene condiciones operativas seguras.",
   descripcion:
-    "Contamos con transmisores de temperatura Rosemount™, con diagnósticos como Hot Backup™ y alta estabilidad para aplicaciones críticas de control y seguridad.",
+    "Contamos con transmisores de temperatura **Rosemount™**, con diagnósticos como Hot Backup™ y alta estabilidad para aplicaciones críticas de control y seguridad.",
   marca: "Rosemount",
   image: "/images/productos/temperatura.jpg",
   catalogoUrl:
@@ -368,7 +368,7 @@ export const presion: CategoriaDetalle = {
   title: "Instrumentos de Presión",
   lead: "Los transmisores de presión supervisan de forma continua el comportamiento del proceso, mejorando la seguridad y el control operacional.",
   descripcion:
-    "Trabajamos con la familia Rosemount™ 3051, la línea de transmisores de presión más instalada del mundo, con soluciones todo-en-uno para presión, nivel y caudal.",
+    "Trabajamos con la familia **Rosemount™ 3051**, la línea de transmisores de presión más instalada del mundo, con soluciones todo-en-uno para presión, nivel y caudal.",
   marca: "Rosemount",
   image: "/images/productos/presion.jpg",
   catalogoUrl:
@@ -379,7 +379,7 @@ export const nivel: CategoriaDetalle = {
   title: "Instrumentos de Nivel",
   lead: "Los sistemas de medición de nivel monitorean líquidos y sólidos en tanques, recipientes y silos, facilitando el control del proceso.",
   descripcion:
-    "Contamos con transmisores Rosemount™ de nivel por sello remoto y radar sin contacto, ideales para tanques presurizados, ventilados y silos.",
+    "Contamos con transmisores **Rosemount™** de nivel por sello remoto y radar sin contacto, ideales para tanques presurizados, ventilados y silos.",
   marca: "Rosemount",
   image: "/images/productos/nivel.jpg",
   catalogoUrl: "https://www.emerson.com/en/measurement-instrumentation/products",
@@ -389,7 +389,7 @@ export const analiticaGases: CategoriaDetalle = {
   title: "Analítica de Gases",
   lead: "Medición continua de oxígeno y combustibles en gases de combustión, para optimizar la eficiencia y reducir emisiones.",
   descripcion:
-    "Los analizadores Rosemount™ (6888A/6888C in situ y OCX8800) miden de forma continua la composición de gases de combustión en calderas, hornos y calentadores, ayudando a reducir el consumo energético y las emisiones de NOx, CO y CO2.",
+    "Los analizadores **Rosemount™** (6888A/6888C in situ y OCX8800) miden de forma continua la composición de gases de combustión en calderas, hornos y calentadores, ayudando a reducir el consumo energético y las emisiones de NOx, CO y CO2.",
   marca: "Rosemount",
   image: "/images/productos/analitica-gases.jpg",
   catalogoUrl:
@@ -400,7 +400,7 @@ export const analiticaLiquidos: CategoriaDetalle = {
   title: "Analítica de Líquidos",
   lead: "Medición continua de pH, conductividad, oxígeno disuelto y turbidez en procesos líquidos.",
   descripcion:
-    "Los analizadores Rosemount™ (Model 56 y transmisor 1058) miden parámetros críticos de calidad de agua y proceso, utilizados en tratamiento de efluentes, industria química, alimenticia y de ciencias de la vida.",
+    "Los analizadores **Rosemount™** (Model 56 y transmisor 1058) miden parámetros críticos de calidad de agua y proceso, utilizados en tratamiento de efluentes, industria química, alimenticia y de ciencias de la vida.",
   marca: "Rosemount",
   image: "/images/productos/analitica-liquidos.jpg",
   catalogoUrl:

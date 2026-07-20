@@ -36,7 +36,7 @@ export function Hero() {
       />
 
       <Container className="relative flex min-h-dvh flex-col items-center justify-center py-28 text-center">
-        <div className="animate-fade-in-up flex max-w-3xl flex-col items-center gap-7">
+        <div className="flex max-w-3xl flex-col items-center gap-7">
           <h1 className="text-h1 font-bold tracking-tight md:text-[3.25rem] lg:text-[3.75rem]">
             <span className="text-text-invert">{hero.tituloFuerte}</span>{" "}
             <span className="text-slate-300">{hero.tituloSuave}</span>
@@ -51,7 +51,7 @@ export function Hero() {
               variant="inverse"
               className="shadow-lg shadow-black/30 transition-transform duration-200 hover:-translate-y-0.5"
             >
-              Conocé Syrius
+              Conocé Syrius Ingeniería SRL
               <Icon name="arrowRight" size={18} />
             </Button>
           </div>

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { StatementPanel } from "@/components/common/StatementPanel";
+import { AboutStats } from "@/components/empresa/AboutStats";
 import { MisionVision } from "@/components/empresa/MisionVision";
-import { WhatsAppFab } from "@/components/common/WhatsAppFab";
+import { MarcasCarousel } from "@/components/common/MarcasCarousel";
 import { empresaPagina } from "@/content/empresa-pagina";
 
 export const metadata: Metadata = {
@@ -23,8 +24,11 @@ export default function EmpresaPage() {
 
       <StatementPanel parrafos={[...empresaPagina.parrafos]} />
 
+      <AboutStats />
+
       <MisionVision />
-      <WhatsAppFab />
+
+      <MarcasCarousel />
     </>
   );
 }

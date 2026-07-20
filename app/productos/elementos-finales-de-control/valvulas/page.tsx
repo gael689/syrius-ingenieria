@@ -8,7 +8,7 @@ import { valvulasOverview, valvulasCategorias } from "@/content/productos";
 export const metadata: Metadata = {
   title: "Válvulas",
   description:
-    "Válvulas de control, aislación y seguridad/alivio Emerson para procesos industriales.",
+    "Válvulas de control, aislación y seguridad/alivio Emerson Automation Solutions para procesos industriales.",
 };
 
 export default function ValvulasPage() {
@@ -18,7 +18,7 @@ export default function ValvulasPage() {
         title={valvulasOverview.title}
         lead={valvulasOverview.lead}
         image={valvulasOverview.image}
-        imageAlt="Válvulas industriales Emerson"
+        imageAlt="Válvulas industriales Emerson Automation Solutions"
       />
 
       <CategoriaGrid categorias={valvulasCategorias} />

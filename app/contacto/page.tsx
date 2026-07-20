@@ -4,6 +4,7 @@ import { Container } from "@/components/layout/Container";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactInfo } from "@/components/contact/ContactInfo";
 import { ContactMap } from "@/components/contact/ContactMap";
+import { Reveal } from "@/components/common/Reveal";
 import { contactoPagina } from "@/content/contacto";
 
 export const metadata: Metadata = {
@@ -20,11 +21,12 @@ export default function ContactoPage() {
         lead={contactoPagina.lead}
         image="/images/contacto/contacto.jpg"
         imageAlt="Contacto SYRIUS Ingeniería SRL"
+        imagePosition="object-center md:object-[60%_40%]"
       />
 
       <section className="bg-tint-panel py-14 md:py-20">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-2">
+          <Reveal className="grid gap-12 lg:grid-cols-2">
             <div className="order-1 lg:order-2">
               <ContactForm />
             </div>
@@ -33,7 +35,7 @@ export default function ContactoPage() {
               <ContactInfo />
               <ContactMap />
             </div>
-          </div>
+          </Reveal>
         </Container>
       </section>
     </>

@@ -1,9 +1,10 @@
+import type { ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 
 type CTABandProps = {
-  title: string;
-  text?: string;
+  title: ReactNode;
+  text?: ReactNode;
   buttonLabel: string;
   buttonHref: string;
   /** Fondo: `primary` (navy vivo) o `dark` (navy profundo). */

@@ -14,7 +14,7 @@ export const porQueSyrius = {
     "En SYRIUS Ingeniería SRL construimos cada relación con nuestros clientes sobre la base de la **profesionalidad** para interpretar y resolver sus necesidades.",
     "De esa manera desarrollamos propuestas de valor que consideran la cultura propia de cada planta, pensadas para concretarse en el presente y **anticipar las necesidades futuras** y la dinámica de los cambios tecnológicos.",
     "Tenemos como eje la atención y la satisfacción del cliente, construyendo **relaciones de largo alcance** dentro de un marco de transparencia en cada negocio.",
-    "Por eso, junto al respaldo de Emerson, en SYRIUS Ingeniería SRL creemos ser **el socio indicado** para acompañar la automatización de sus procesos industriales.",
+    "Por eso, junto al respaldo de Emerson Automation Solutions, en SYRIUS Ingeniería SRL creemos ser **el socio indicado** para acompañar la automatización de sus procesos industriales.",
   ],
 } as const;
 

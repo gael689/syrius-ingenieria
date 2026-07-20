@@ -17,7 +17,8 @@ type LogoProps = {
  * al hacer scroll) superponemos las dos versiones del logo y hacemos un
  * crossfade por opacidad: un filtro CSS (`brightness-0 invert`) que
  * aparece/desaparece de golpe se siente brusco, la opacidad interpola
- * suave.
+ * suave. El tamaño (`imgClassName`) se mantiene fijo — no transiciona,
+ * porque no cambia con el scroll.
  */
 export function Logo({
   className = "",
@@ -36,7 +37,7 @@ export function Logo({
         width={1080}
         height={298}
         priority
-        className={`${imgClassName} transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`${imgClassName} transition-opacity duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
           invert ? "opacity-0" : "opacity-100"
         }`}
       />
@@ -46,7 +47,7 @@ export function Logo({
         aria-hidden="true"
         width={1080}
         height={298}
-        className={`${imgClassName} absolute left-0 top-0 brightness-0 invert transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`${imgClassName} absolute left-0 top-0 brightness-0 invert transition-opacity duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
           invert ? "opacity-100" : "opacity-0"
         }`}
       />

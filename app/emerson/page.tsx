@@ -3,16 +3,18 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Marcas } from "@/components/emerson/Marcas";
-import { MarcasCarousel } from "@/components/emerson/MarcasCarousel";
+import { ProductosDestacados } from "@/components/emerson/ProductosDestacados";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
 import { StatementPanel } from "@/components/common/StatementPanel";
+import { EmersonBadge } from "@/components/common/EmersonBadge";
 import { emersonPagina } from "@/content/emerson-pagina";
+import { conMarcaEmerson } from "@/lib/textEmphasis";
 
 export const metadata: Metadata = {
-  title: "Emerson",
+  title: "Emerson Automation Solutions",
   description:
-    "SYRIUS Ingeniería SRL es representante de Emerson en Bahía Blanca y la zona: automatización, válvulas e instrumentación de clase mundial.",
+    "SYRIUS Ingeniería SRL es representante de Emerson Automation Solutions en Bahía Blanca y la zona: automatización, válvulas e instrumentación de clase mundial.",
 };
 
 export default function EmersonPage() {
@@ -21,7 +23,8 @@ export default function EmersonPage() {
       <PageHeader
         title={emersonPagina.title}
         image="/images/emerson/emerson.jpg"
-        imageAlt="Tecnología Emerson en plantas industriales"
+        imageAlt="Tecnología Emerson Automation Solutions en plantas industriales"
+        rightSlot={<EmersonBadge variant="white" size="lg" />}
       />
 
       <StatementPanel
@@ -34,18 +37,21 @@ export default function EmersonPage() {
           rel="noopener noreferrer"
           variant="secondary"
         >
-          {emersonPagina.ctaLabel}
+          {conMarcaEmerson(emersonPagina.ctaLabel)}
           <Icon name="arrowRight" size={18} />
         </Button>
       </StatementPanel>
 
-      <Marcas />
+      <ProductosDestacados />
 
-      <MarcasCarousel />
+      <Marcas />
 
       <Reveal>
         <CTABand
-          title="¿Necesitás asesoramiento sobre un equipo Emerson?"
+          title={conMarcaEmerson(
+            "¿Necesitás asesoramiento sobre un equipo Emerson Automation Solutions?",
+            true
+          )}
           text="Contanos tu aplicación y te ayudamos a elegir la solución adecuada."
           buttonLabel="Contactanos"
           buttonHref="/contacto"

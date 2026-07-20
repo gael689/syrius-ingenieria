@@ -15,6 +15,15 @@ export const empresaPagina = {
     "Ser una empresa referente en automatización e instrumentación industrial, reconocida por la calidad de sus soluciones, el compromiso con sus clientes y la excelencia técnica.",
 } as const;
 
+export type Stat = { valor: string; label: string };
+
+/** Cifras institucionales — solo datos verificables (ver docs/07 y contenido ya publicado del sitio). */
+export const statsEmpresa: Stat[] = [
+  { valor: "+20 años", label: "De trayectoria en la industria" },
+  { valor: "+15 marcas", label: "De Emerson Automation Solutions representadas" },
+  { valor: "Bahía Blanca", label: "Sede y cobertura regional" },
+];
+
 export type Valor = { icon: IconName; titulo: string; texto: string };
 
 export const valoresEmpresa: Valor[] = [

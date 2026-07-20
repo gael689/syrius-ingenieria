@@ -49,11 +49,11 @@ export const instrumentos: ServicioDetalle = {
 export const automatizacion: ServicioDetalle = {
   title: "Automatización",
   textoObligatorio:
-    "Integramos actuadores, posicionadores digitales y sistemas de control para supervisar y optimizar los procesos industriales en tiempo real. Contamos con actuadores Bettis™ y posicionadores digitales FIELDVUE™ de Emerson, con calibración automática, diagnóstico en línea y funciones de seguridad (SIS) que permiten anticipar problemas sin desmontar el equipo.",
+    "Integramos actuadores, posicionadores digitales y sistemas de control para supervisar y optimizar los procesos industriales en tiempo real. Trabajamos con las principales marcas del mercado —Bettis™, Fisher™ y EIM™, entre otras— junto con posicionadores digitales FIELDVUE™ de Emerson, con calibración automática, diagnóstico en línea y previsión de mantenimiento que permiten anticipar fallas sin desmontar el equipo, además de funciones de seguridad (SIS).",
   bullets: [
-    "Actuadores Bettis y posicionadores digitales FIELDVUE",
-    "Calibración automática y diagnóstico en línea",
+    "Actuadores de múltiples marcas",
+    "Posicionadores digitales FIELDVUE",
+    "Diagnóstico y prevención de fallas",
     "Funciones de seguridad (SIS)",
-    "Supervisión y optimización de procesos en tiempo real",
   ],
 };

@@ -2,6 +2,8 @@ import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { Reveal } from "@/components/common/Reveal";
+import { conEnfasis } from "@/lib/textEmphasis";
 import type { CategoriaDetalle as CategoriaDetalleData } from "@/content/productos";
 
 type CategoriaDetalleProps = {
@@ -18,20 +20,24 @@ export function CategoriaDetalle({ data }: CategoriaDetalleProps) {
   return (
     <section className="bg-tint-panel py-14 md:py-20">
       <Container>
-        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-14">
+        <Reveal className="grid items-center gap-10 md:grid-cols-2 md:gap-14">
           <div className="flex flex-col gap-5">
             <span className="text-eyebrow uppercase tracking-[0.14em] text-primary">
               {data.marca}
             </span>
-            <p className="text-[1.125rem] leading-[1.7] text-text-muted">
-              {data.descripcion}
+            <p className="text-[1.25rem] font-medium leading-[1.6] text-text md:text-[1.375rem]">
+              {conEnfasis(
+                data.descripcion,
+                "bg-gradient-to-r from-primary to-slate-600 bg-clip-text font-bold text-transparent"
+              )}
             </p>
             <Button
               href={data.catalogoUrl}
               target="_blank"
               rel="noopener noreferrer"
               variant="secondary"
-              className="w-fit"
+              size="lg"
+              className="w-fit text-[1.0625rem] md:text-[1.125rem]"
             >
               Ver catálogo en Emerson
               <Icon name="arrowRight" size={18} />
@@ -46,7 +52,7 @@ export function CategoriaDetalle({ data }: CategoriaDetalleProps) {
               className="object-cover"
             />
           </div>
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

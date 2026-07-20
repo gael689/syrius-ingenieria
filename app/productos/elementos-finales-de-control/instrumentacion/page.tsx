@@ -18,7 +18,7 @@ export default function InstrumentacionPage() {
         title={instrumentacionOverview.title}
         lead={instrumentacionOverview.lead}
         image={instrumentacionOverview.image}
-        imageAlt="Instrumentación Emerson"
+        imageAlt="Instrumentación Emerson Automation Solutions"
       />
 
       <CategoriaGrid categorias={instrumentacionCategorias} />

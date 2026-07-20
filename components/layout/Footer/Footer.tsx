@@ -3,6 +3,7 @@ import { Container } from "@/components/layout/Container";
 import { Logo } from "@/components/layout/Header/Logo";
 import { empresa } from "@/content/empresa";
 import { navegacion } from "@/content/navegacion";
+import { conMarcaEmerson } from "@/lib/textEmphasis";
 
 const anio = 2026;
 
@@ -55,7 +56,7 @@ export function Footer() {
           <div className="flex flex-col gap-4">
             <Logo imgClassName="h-12 w-auto" invert />
             <p className="max-w-xs text-small text-slate-300">
-              {empresa.descripcionBreve} {empresa.tagline}
+              {conMarcaEmerson(empresa.descripcionBreve, true)} {empresa.tagline}
             </p>
           </div>
 
@@ -107,7 +108,7 @@ export function Footer() {
             <p>
               © {anio} {empresa.nombre}
             </p>
-            <p>Representantes de Emerson en Bahía Blanca y la zona.</p>
+            <p>{conMarcaEmerson("Representantes de Emerson Automation Solutions en Bahía Blanca y la zona.", true)}</p>
           </div>
           <a
             href="https://gaelgonzalez.com.ar"

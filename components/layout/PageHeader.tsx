@@ -1,5 +1,8 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { Container } from "@/components/layout/Container";
+import { Reveal } from "@/components/common/Reveal";
+import { conMarcaEmerson } from "@/lib/textEmphasis";
 
 type PageHeaderProps = {
   title: string;
@@ -8,6 +11,10 @@ type PageHeaderProps = {
   /** Foto de portada a página completa (mismo tratamiento que el Hero de Inicio). */
   image?: string;
   imageAlt?: string;
+  /** Contenido opcional a la derecha del título (ej. logo de marca asociada). Solo aplica con `image`. */
+  rightSlot?: ReactNode;
+  /** Clase de `object-position` para reencuadrar la foto (ej. cuando el header/logo tapa lo importante). Por defecto centrada. */
+  imagePosition?: string;
 };
 
 /**
@@ -21,7 +28,14 @@ type PageHeaderProps = {
  * transparente encima hasta que se hace scroll — ver Header.tsx), con
  * padding extra arriba para que el título no quede tapado.
  */
-export function PageHeader({ title, lead, image, imageAlt = "" }: PageHeaderProps) {
+export function PageHeader({
+  title,
+  lead,
+  image,
+  imageAlt = "",
+  rightSlot,
+  imagePosition = "object-center",
+}: PageHeaderProps) {
   const parrafos = lead ? (Array.isArray(lead) ? lead : [lead]) : [];
 
   if (image) {
@@ -34,24 +48,25 @@ export function PageHeader({ title, lead, image, imageAlt = "" }: PageHeaderProp
             fill
             priority
             sizes="100vw"
-            className="object-cover"
+            className={`object-cover ${imagePosition}`}
           />
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-r from-primary-900/95 via-primary-900/80 to-primary-900/40"
           />
         </div>
-        <Container className="relative pb-16 pt-32 md:pb-24 md:pt-40">
-          <div className="animate-fade-in-up flex max-w-3xl flex-col gap-4">
+        <Container className="relative flex flex-col gap-6 pb-16 pt-32 md:flex-row md:items-center md:justify-between md:pb-24 md:pt-40">
+          <Reveal mode="mount" className="flex max-w-3xl flex-col gap-4">
             <h1 className="text-h1 font-bold text-text-invert md:text-display">
               {title}
             </h1>
             {parrafos.map((p, i) => (
               <p key={i} className="text-body text-slate-200 md:text-lg">
-                {p}
+                {conMarcaEmerson(p, true)}
               </p>
             ))}
-          </div>
+          </Reveal>
+          {rightSlot ? <div className="shrink-0">{rightSlot}</div> : null}
         </Container>
       </section>
     );
@@ -64,16 +79,16 @@ export function PageHeader({ title, lead, image, imageAlt = "" }: PageHeaderProp
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_85%_-10%,var(--color-primary-50),transparent_70%)]"
       />
       <Container className="relative py-16 md:py-20">
-        <div className="animate-fade-in-up flex max-w-3xl flex-col gap-4">
+        <Reveal mode="mount" className="flex max-w-3xl flex-col gap-4">
           <h1 className="text-h1 font-bold text-text md:text-display">
             {title}
           </h1>
           {parrafos.map((p, i) => (
             <p key={i} className="text-body text-text-muted md:text-lg">
-              {p}
+              {conMarcaEmerson(p)}
             </p>
           ))}
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

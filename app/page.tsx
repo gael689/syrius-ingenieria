@@ -5,17 +5,26 @@ import { SolutionsPreview } from "@/components/home/SolutionsPreview";
 import { StockBanner } from "@/components/home/StockBanner";
 import { LinkedInFeed } from "@/components/home/LinkedInFeed";
 import { Reveal } from "@/components/common/Reveal";
-import { WhatsAppFab } from "@/components/common/WhatsAppFab";
+import { MarcasCarousel } from "@/components/common/MarcasCarousel";
 
 /**
  * Inicio (Fase 2). Ritmo alternado default / subtle / dark para que las
  * secciones respiren, con el mensaje de stock y la representación de Emerson.
+ *
+ * Solo el Hero (lo único realmente visible sin scrollear al cargar) anima
+ * al montar (`mode="mount"`). Todo el resto —incluida ValueCards, que ya
+ * está debajo del fold— anima recién al entrar en el viewport: tiene que
+ * animar justo cuando el usuario llega a leerla, no antes.
  */
 export default function Home() {
   return (
     <>
-      <Hero />
-      <ValueCards />
+      <Reveal mode="mount">
+        <Hero />
+      </Reveal>
+      <Reveal>
+        <ValueCards />
+      </Reveal>
       <Reveal>
         <EmersonStrip />
       </Reveal>
@@ -25,8 +34,10 @@ export default function Home() {
       <Reveal>
         <StockBanner />
       </Reveal>
-      <LinkedInFeed />
-      <WhatsAppFab />
+      <MarcasCarousel />
+      <Reveal>
+        <LinkedInFeed />
+      </Reveal>
     </>
   );
 }

@@ -8,6 +8,8 @@ import {
   PresentationChartLineIcon,
   AdjustmentsHorizontalIcon,
   ArrowRightIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
   CheckIcon,
   EyeIcon,
   ViewfinderCircleIcon,
@@ -34,6 +36,8 @@ export type IconName =
   | "gauge"
   | "valve"
   | "arrowRight"
+  | "chevronLeft"
+  | "chevronRight"
   | "check"
   | "eye"
   | "target"
@@ -54,6 +58,8 @@ const iconMap: Record<IconName, ComponentType<SVGProps<SVGSVGElement>>> = {
   gauge: PresentationChartLineIcon,
   valve: AdjustmentsHorizontalIcon,
   arrowRight: ArrowRightIcon,
+  chevronLeft: ChevronLeftIcon,
+  chevronRight: ChevronRightIcon,
   check: CheckIcon,
   eye: EyeIcon,
   target: ViewfinderCircleIcon,

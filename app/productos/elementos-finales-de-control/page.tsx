@@ -14,7 +14,7 @@ const overview = {
 export const metadata: Metadata = {
   title: "Elementos finales de control",
   description:
-    "Válvulas, actuadores, reguladores e instrumentación Emerson para operar y proteger el proceso industrial.",
+    "Válvulas, actuadores, reguladores e instrumentación Emerson Automation Solutions para operar y proteger el proceso industrial.",
 };
 
 export default function ElementosFinalesControlPage() {
@@ -24,10 +24,10 @@ export default function ElementosFinalesControlPage() {
         title={overview.title}
         lead={overview.lead}
         image={overview.image}
-        imageAlt="Elementos finales de control Emerson"
+        imageAlt="Elementos finales de control Emerson Automation Solutions"
       />
 
-      <CategoriaGrid categorias={elementosFinalesControlCategorias} />
+      <CategoriaGrid categorias={elementosFinalesControlCategorias} columns={2} />
 
       <Reveal>
         <CTABand

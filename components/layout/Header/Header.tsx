@@ -36,9 +36,14 @@ function MenuIcon({ open }: { open: boolean }) {
  * son CSS puro (ver DesktopNav).
  *
  * Arranca transparente sobre la foto del Hero/PageHeader de cualquier
- * página (todas empiezan con una franja de foto) y pasa a sólido al bajar
- * o al abrir el menú mobile. El estado "sólido" usa el mismo tinte navy
- * del resto del sitio, no blanco.
+ * página (todas empiezan con una franja de foto) y pasa a sólido al bajar.
+ * El estado "sólido" usa el mismo tinte navy del resto del sitio, no
+ * blanco. El menú mobile no fuerza este estado por sí solo — usa el mismo
+ * fondo opaco propio (ver MobileNav) para leerse bien aunque la barra siga
+ * transparente arriba de todo.
+ *
+ * El tamaño del header y del logo es siempre el mismo (no achica al
+ * scrollear): solo transicionan colores (fondo, borde, logo, texto).
  */
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -62,12 +67,7 @@ export function Header() {
   // mantienen la posición previa por una fracción de segundo).
   //
   // Zona muerta entre 20px y 80px (en vez de un único umbral) para que el
-  // cambio de alto del header (sticky, shrinkea al pasar a "scrolled") no
-  // dispare scroll anchoring del navegador: al achicarse el header, el
-  // contenido de abajo sube unos px y el browser compensa moviendo el
-  // scroll, lo que con un único umbral cruza el límite en sentido contrario
-  // y hace que el estado parpadee sin parar. Con dos umbrales separados esa
-  // compensación automática ya no alcanza a cruzar el límite opuesto.
+  // estado no parpadee si el scroll queda oscilando justo en el límite.
   useEffect(() => {
     const onScroll = () => {
       setScrolled((prev) => {
@@ -81,26 +81,26 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
-  const transparent = !scrolled && !mobileOpen;
+  // El estilo de la barra (transparente/blanco vs. sólido/navy) sigue el
+  // scroll real, no si el menú mobile está abierto.
+  const transparent = !scrolled;
+
+  // El logo sí es un caso aparte: con el menú mobile abierto siempre se
+  // muestra con sus colores originales (nunca la versión blanca), esté o
+  // no scrolleado — así se lee mejor pegado al panel del menú.
+  const logoInvert = transparent && !mobileOpen;
 
   return (
     <header
       style={{ overflowAnchor: "none" }}
-      className={`sticky top-0 z-50 border-b transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`sticky top-0 z-50 border-b transition-colors duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
         transparent
           ? "border-transparent bg-transparent"
           : "border-border bg-primary-50/95 backdrop-blur"
       }`}
     >
-      <Container
-        className={`flex items-center justify-between gap-4 transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          transparent ? "h-16 md:h-24" : "h-14 md:h-16"
-        }`}
-      >
-        <Logo
-          imgClassName={`w-auto ${transparent ? "h-8 md:h-20" : "h-7 md:h-11"}`}
-          invert={transparent}
-        />
+      <Container className="flex h-16 items-center justify-between gap-4 md:h-24">
+        <Logo imgClassName="h-9 w-auto md:h-20" invert={logoInvert} />
 
         <div className="flex items-center gap-2">
           <DesktopNav invert={transparent} />
@@ -110,7 +110,7 @@ export function Header() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
             aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
-            className={`grid h-10 w-10 place-items-center rounded-sm transition-colors duration-300 lg:hidden ${
+            className={`grid h-10 w-10 place-items-center rounded-sm transition-colors duration-[900ms] lg:hidden ${
               transparent
                 ? "text-white hover:bg-white/10"
                 : "text-text hover:bg-bg-subtle"

@@ -4,11 +4,12 @@ import { CategoriaGrid } from "@/components/products/CategoriaGrid";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
 import { productosOverview, categoriasProductos } from "@/content/productos";
+import { conMarcaEmerson } from "@/lib/textEmphasis";
 
 export const metadata: Metadata = {
   title: "Productos",
   description:
-    "Catálogo de productos Emerson: elementos finales de control e instrumentos de medición para la industria.",
+    "Catálogo de productos Emerson Automation Solutions: elementos finales de control e instrumentos de medición para la industria.",
 };
 
 export default function ProductosPage() {
@@ -18,7 +19,7 @@ export default function ProductosPage() {
         title={productosOverview.title}
         lead={productosOverview.lead}
         image="/images/productos/productos.jpg"
-        imageAlt="Catálogo de productos Emerson"
+        imageAlt="Catálogo de productos Emerson Automation Solutions"
       />
 
       <CategoriaGrid categorias={categoriasProductos} />
@@ -26,7 +27,10 @@ export default function ProductosPage() {
       <Reveal>
         <CTABand
           title="¿No encontrás lo que necesitás?"
-          text="Contanos tu aplicación y te ayudamos a encontrar el producto Emerson adecuado."
+          text={conMarcaEmerson(
+            "Contanos tu aplicación y te ayudamos a encontrar el producto Emerson Automation Solutions adecuado.",
+            true
+          )}
           buttonLabel="Contactanos"
           buttonHref="/contacto"
         />

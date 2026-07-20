@@ -1,72 +1,79 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { ElementType, ReactNode } from "react";
+import { motion, type Variants } from "framer-motion";
+import type { ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
-  as?: ElementType;
   className?: string;
   delayMs?: number;
   id?: string;
+  /**
+   * "scroll" (por defecto): anima una sola vez, al entrar en el viewport —
+   * para todo lo que va más abajo en la página, así el efecto se ve justo
+   * cuando el usuario llega a leerlo, no antes. "mount": anima apenas se
+   * monta, sin esperar scroll — solo para lo que ya es visible sin
+   * scrollear al cargar (ej. un Hero).
+   */
+  mode?: "scroll" | "mount";
+  /** "Pop" de escala en vez de slide vertical (para tarjetas/cifras). */
+  pop?: boolean;
 };
 
 /**
- * Envoltorio que hace aparecer su contenido (fade + slide sutil) la primera
- * vez que entra en el viewport. Sin JS o con `prefers-reduced-motion`, el
- * contenido siempre está visible (no depende del efecto para leerse).
+ * Fade + slide (o "pop" de escala) con framer-motion. Anima siempre, en
+ * todos los dispositivos, sin importar "reducir movimiento" del sistema
+ * (`MotionConfig reducedMotion="never"` en el layout raíz vía
+ * `MotionProvider` — decisión explícita del cliente).
  */
 export function Reveal({
   children,
-  as: Tag = "div",
   className = "",
   delayMs = 0,
   id,
+  mode = "scroll",
+  pop = false,
 }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(true);
+  const distance = mode === "mount" ? 48 : 32;
 
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
-      return;
-    }
-
-    const { top } = node.getBoundingClientRect();
-    if (top < window.innerHeight) {
-      return;
-    }
-
-    setVisible(false);
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.unobserve(node);
-        }
+  const variants: Variants = {
+    hidden: pop ? { opacity: 0, scale: 0.9 } : { opacity: 0, y: distance },
+    show: {
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      transition: {
+        duration: mode === "mount" ? 0.9 : 0.7,
+        ease: [0.22, 1, 0.36, 1],
+        delay: delayMs / 1000,
       },
-      { threshold: 0.15, rootMargin: "0px 0px -10% 0px" }
-    );
-    observer.observe(node);
+    },
+  };
 
-    return () => observer.disconnect();
-  }, []);
+  if (mode === "mount") {
+    return (
+      <motion.div
+        id={id}
+        initial="hidden"
+        animate="show"
+        variants={variants}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
+  }
 
   return (
-    <Tag
-      ref={ref}
+    <motion.div
       id={id}
-      style={{ transitionDelay: visible ? `${delayMs}ms` : "0ms" }}
-      className={`transition-[opacity,transform] duration-[600ms] ease-out ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-      } ${className}`}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.2 }}
+      variants={variants}
+      className={className}
     >
       {children}
-    </Tag>
+    </motion.div>
   );
 }
