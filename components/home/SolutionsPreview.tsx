@@ -19,9 +19,9 @@ export function SolutionsPreview() {
       <SectionHeading
         className="relative"
         title="Tecnología Emerson para cada etapa del proceso"
-        subtitle="Válvulas, automatización e instrumentación de medición, seleccionadas y soportadas para las aplicaciones más exigentes."
+        subtitle="Elementos finales de control e instrumentación de medición, seleccionados y soportados para las aplicaciones más exigentes."
       />
-      <div className="relative mt-10 grid gap-6 md:grid-cols-3">
+      <div className="relative mx-auto mt-10 grid max-w-4xl gap-6 md:grid-cols-2">
         {soluciones.map((s, i) => (
           <Reveal key={s.href} delayMs={i * 80}>
             <SolutionCard

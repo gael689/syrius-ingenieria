@@ -1,0 +1,40 @@
+import Image from "next/image";
+import { Container } from "@/components/layout/Container";
+import { marcasCarousel } from "@/content/emerson-pagina";
+
+/**
+ * Franja de logos a todo el ancho, loop infinito en CSS (`.animate-marquee`
+ * en globals.css). Lista duplicada para que el recorrido sea continuo;
+ * se pausa en hover y respeta `prefers-reduced-motion` (regla global).
+ */
+export function MarcasCarousel() {
+  const items = [...marcasCarousel, ...marcasCarousel];
+
+  return (
+    <section className="overflow-hidden border-y border-border bg-surface py-10">
+      <Container>
+        <p className="text-eyebrow mb-6 text-center uppercase text-text-muted">
+          Marcas que representamos
+        </p>
+      </Container>
+      <div className="overflow-hidden">
+        <div className="animate-marquee flex w-max gap-12">
+          {items.map((m, i) => (
+            <div
+              key={`${m.slug}-${i}`}
+              className="flex h-16 w-32 shrink-0 items-center justify-center transition-transform duration-200 hover:scale-110"
+            >
+              <Image
+                src={m.image}
+                alt={m.nombre}
+                width={120}
+                height={48}
+                className="max-h-12 w-auto object-contain"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

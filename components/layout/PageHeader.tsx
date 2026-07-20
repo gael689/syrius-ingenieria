@@ -15,7 +15,8 @@ type PageHeaderProps = {
  * Contacto): título grande + bajada. Sin `image`, fondo claro con tinte
  * radial; con `image`, portada foto a página completa con degradado navy.
  *
- * Con `image`, `-mt-20` compensa el alto del Header para que la foto
+ * Con `image`, `-mt-16 md:-mt-24` compensa el alto del Header en su estado
+ * transparente/inicial (h-16 en mobile, h-24 desde md) para que la foto
  * arranque en el borde superior real de la ventana (el Header flota
  * transparente encima hasta que se hace scroll — ver Header.tsx), con
  * padding extra arriba para que el título no quede tapado.
@@ -25,7 +26,7 @@ export function PageHeader({ title, lead, image, imageAlt = "" }: PageHeaderProp
 
   if (image) {
     return (
-      <section className="relative -mt-20 overflow-hidden border-b border-border">
+      <section className="relative -mt-16 overflow-hidden border-b border-border md:-mt-24">
         <div className="absolute inset-0">
           <Image
             src={image}

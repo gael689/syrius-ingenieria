@@ -60,8 +60,22 @@ export function Header() {
 
   // Al cambiar de ruta, volver a medir el scroll (algunas navegaciones
   // mantienen la posición previa por una fracción de segundo).
+  //
+  // Zona muerta entre 20px y 80px (en vez de un único umbral) para que el
+  // cambio de alto del header (sticky, shrinkea al pasar a "scrolled") no
+  // dispare scroll anchoring del navegador: al achicarse el header, el
+  // contenido de abajo sube unos px y el browser compensa moviendo el
+  // scroll, lo que con un único umbral cruza el límite en sentido contrario
+  // y hace que el estado parpadee sin parar. Con dos umbrales separados esa
+  // compensación automática ya no alcanza a cruzar el límite opuesto.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      setScrolled((prev) => {
+        if (window.scrollY > 80) return true;
+        if (window.scrollY < 20) return false;
+        return prev;
+      });
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -71,15 +85,20 @@ export function Header() {
 
   return (
     <header
+      style={{ overflowAnchor: "none" }}
       className={`sticky top-0 z-50 border-b transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         transparent
           ? "border-transparent bg-transparent"
           : "border-border bg-primary-50/95 backdrop-blur"
       }`}
     >
-      <Container className="flex h-20 items-center justify-between gap-4">
+      <Container
+        className={`flex items-center justify-between gap-4 transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          transparent ? "h-16 md:h-24" : "h-14 md:h-16"
+        }`}
+      >
         <Logo
-          imgClassName={`w-auto ${transparent ? "h-16" : "h-14"}`}
+          imgClassName={`w-auto ${transparent ? "h-8 md:h-20" : "h-7 md:h-11"}`}
           invert={transparent}
         />
 

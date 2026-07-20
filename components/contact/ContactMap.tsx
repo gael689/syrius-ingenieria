@@ -11,7 +11,7 @@ export function ContactMap() {
         style={{ border: 0, display: "block" }}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
-        title="Ubicación de Syrius Ingeniería"
+        title="Ubicación de SYRIUS Ingeniería SRL"
       />
     </div>
   );

@@ -6,9 +6,10 @@ import { hero } from "@/content/home";
 
 /**
  * Hero del Inicio: foto de planta a pantalla completa (100dvh), con el
- * Header transparente flotando encima (ver Header.tsx). `-mt-20` compensa
- * el alto del header para que la imagen arranque en el borde superior real
- * de la ventana.
+ * Header transparente flotando encima (ver Header.tsx). `-mt-16 md:-mt-24`
+ * compensa el alto del header en su estado transparente/inicial (h-16 en
+ * mobile, h-24 desde md) para que la imagen arranque en el borde superior
+ * real de la ventana.
  *
  * La foto original es muy clara (nave industrial con luz blanca), así que
  * el overlay va parejo en toda la imagen (no solo en los bordes) para que
@@ -19,7 +20,7 @@ import { hero } from "@/content/home";
  */
 export function Hero() {
   return (
-    <section className="relative -mt-20 min-h-dvh overflow-hidden">
+    <section className="relative -mt-16 min-h-dvh overflow-hidden md:-mt-24">
       <Image
         src="/images/home/hero.jpg"
         alt="Planta industrial con instrumentación de control de procesos"

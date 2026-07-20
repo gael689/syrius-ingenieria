@@ -16,7 +16,10 @@ export function Marcas() {
   return (
     <section className="bg-primary-50 py-14 md:py-20">
       <Container>
-        <SectionHeading title="Marcas del grupo Emerson" />
+        <SectionHeading
+          title="Marcas del grupo Emerson"
+          subtitle="Estas son algunas de las marcas que representamos; el portafolio de Emerson incluye muchas más."
+        />
         <div className="mt-10 flex flex-wrap justify-center gap-6">
           {marcasEmerson.map((m, i) => (
             <Reveal

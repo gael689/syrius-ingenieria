@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: `%s · ${empresa.nombreCorto}`,
   },
   description:
-    "Representantes de Emerson en Bahía Blanca. Soluciones de automatización, instrumentación y control de procesos para la industria.",
+    "Representantes de Emerson en Bahía Blanca y la zona. Soluciones de automatización, instrumentación y control de procesos para la industria.",
 };
 
 export default function RootLayout({

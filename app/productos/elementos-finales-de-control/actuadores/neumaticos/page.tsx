@@ -3,29 +3,29 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { CategoriaDetalle } from "@/components/products/CategoriaDetalle";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
-import { valvulasSeguridad } from "@/content/productos";
+import { actuadoresNeumaticos } from "@/content/productos";
 
 export const metadata: Metadata = {
-  title: "Válvulas de Seguridad",
+  title: "Actuadores Neumáticos",
   description:
-    "Válvulas de alivio de presión Crosby y Anderson Greenwood para protección de equipos y procesos.",
+    "Actuadores neumáticos Bettis Serie G y GS, diseño scotch yoke modular apto para aplicaciones SIL.",
 };
 
-export default function ValvulasSeguridadPage() {
+export default function ActuadoresNeumaticosPage() {
   return (
     <>
       <PageHeader
-        title={valvulasSeguridad.title}
-        lead={valvulasSeguridad.lead}
-        image={valvulasSeguridad.image}
-        imageAlt={valvulasSeguridad.title}
+        title={actuadoresNeumaticos.title}
+        lead={actuadoresNeumaticos.lead}
+        image={actuadoresNeumaticos.image}
+        imageAlt={actuadoresNeumaticos.title}
       />
 
-      <CategoriaDetalle data={valvulasSeguridad} />
+      <CategoriaDetalle data={actuadoresNeumaticos} />
 
       <Reveal>
         <CTABand
-          title="¿Necesitás asesoramiento para elegir la válvula adecuada?"
+          title="¿Necesitás asesoramiento para elegir el actuador adecuado?"
           text="Contanos tu aplicación y te asesoramos sin compromiso."
           buttonLabel="Contactanos"
           buttonHref="/contacto"

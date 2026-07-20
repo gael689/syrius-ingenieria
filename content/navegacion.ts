@@ -18,6 +18,7 @@ export const navegacion: NavItem[] = [
         href: "/servicios#mantenimiento-valvulas",
       },
       { label: "Instrumentos", href: "/servicios#instrumentos" },
+      { label: "Automatización", href: "/servicios#automatizacion" },
     ],
   },
   {
@@ -25,18 +26,83 @@ export const navegacion: NavItem[] = [
     href: "/productos",
     children: [
       {
-        label: "Válvulas",
-        href: "/productos/valvulas",
+        label: "Elementos finales de control",
+        href: "/productos/elementos-finales-de-control",
         children: [
-          { label: "Válvulas de Control", href: "/productos/valvulas/control" },
           {
-            label: "Válvulas de Seguridad",
-            href: "/productos/valvulas/seguridad",
+            label: "Válvulas",
+            href: "/productos/elementos-finales-de-control/valvulas",
+            children: [
+              {
+                label: "Válvulas de Control",
+                href: "/productos/elementos-finales-de-control/valvulas/control",
+              },
+              {
+                label: "Válvulas de Aislación",
+                href: "/productos/elementos-finales-de-control/valvulas/aislacion",
+              },
+              {
+                label: "Válvulas de Seguridad/Alivio",
+                href: "/productos/elementos-finales-de-control/valvulas/seguridad-alivio",
+              },
+            ],
           },
-          { label: "Válvulas de Bloqueo", href: "/productos/valvulas/bloqueo" },
+          {
+            label: "Actuadores",
+            href: "/productos/elementos-finales-de-control/actuadores",
+            children: [
+              {
+                label: "Eléctricos",
+                href: "/productos/elementos-finales-de-control/actuadores/electricos",
+              },
+              {
+                label: "Neumáticos",
+                href: "/productos/elementos-finales-de-control/actuadores/neumaticos",
+              },
+              {
+                label: "Hidráulicos",
+                href: "/productos/elementos-finales-de-control/actuadores/hidraulicos",
+              },
+            ],
+          },
+          {
+            label: "Reguladores",
+            href: "/productos/elementos-finales-de-control/reguladores",
+            children: [
+              {
+                label: "De Presión",
+                href: "/productos/elementos-finales-de-control/reguladores/presion",
+              },
+              {
+                label: "De Contra-Presión",
+                href: "/productos/elementos-finales-de-control/reguladores/contrapresion",
+              },
+            ],
+          },
+          {
+            label: "Instrumentación",
+            href: "/productos/elementos-finales-de-control/instrumentacion",
+            children: [
+              {
+                label: "Traductores I/P",
+                href: "/productos/elementos-finales-de-control/instrumentacion/traductores-ip",
+              },
+              {
+                label: "Controladores Neumáticos",
+                href: "/productos/elementos-finales-de-control/instrumentacion/controladores-neumaticos",
+              },
+              {
+                label: "Posicionadores",
+                href: "/productos/elementos-finales-de-control/instrumentacion/posicionadores",
+              },
+              {
+                label: "Software",
+                href: "/productos/elementos-finales-de-control/instrumentacion/software",
+              },
+            ],
+          },
         ],
       },
-      { label: "Automatización", href: "/productos/automatizacion" },
       {
         label: "Instrumentos de Medición",
         href: "/productos/instrumentos-de-medicion",
@@ -54,6 +120,14 @@ export const navegacion: NavItem[] = [
             href: "/productos/instrumentos-de-medicion/presion",
           },
           { label: "Nivel", href: "/productos/instrumentos-de-medicion/nivel" },
+          {
+            label: "Analítica de Gases",
+            href: "/productos/instrumentos-de-medicion/analitica-gases",
+          },
+          {
+            label: "Analítica de Líquidos",
+            href: "/productos/instrumentos-de-medicion/analitica-liquidos",
+          },
         ],
       },
     ],

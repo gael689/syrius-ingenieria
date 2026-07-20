@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Marcas } from "@/components/emerson/Marcas";
+import { MarcasCarousel } from "@/components/emerson/MarcasCarousel";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
 import { StatementPanel } from "@/components/common/StatementPanel";
@@ -11,7 +12,7 @@ import { emersonPagina } from "@/content/emerson-pagina";
 export const metadata: Metadata = {
   title: "Emerson",
   description:
-    "Syrius Ingeniería es representante de Emerson en Bahía Blanca: automatización, válvulas e instrumentación de clase mundial.",
+    "SYRIUS Ingeniería SRL es representante de Emerson en Bahía Blanca y la zona: automatización, válvulas e instrumentación de clase mundial.",
 };
 
 export default function EmersonPage() {
@@ -39,6 +40,8 @@ export default function EmersonPage() {
       </StatementPanel>
 
       <Marcas />
+
+      <MarcasCarousel />
 
       <Reveal>
         <CTABand

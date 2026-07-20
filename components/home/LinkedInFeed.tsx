@@ -31,7 +31,7 @@ export function LinkedInFeed() {
           Novedades en LinkedIn
         </h2>
         <p className="max-w-[50ch] text-body text-text-muted">
-          Seguí nuestra actividad y las últimas novedades de Syrius Ingeniería.
+          Seguí nuestra actividad y las últimas novedades de SYRIUS Ingeniería SRL.
         </p>
       </div>
       <div className="relative mt-10 flex flex-wrap justify-center gap-6">

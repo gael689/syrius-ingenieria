@@ -3,15 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import type { NavItem } from "@/lib/types";
 import { navegacion } from "@/content/navegacion";
+import { NavAccordion } from "./NavAccordion";
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Chevron simple (inline SVG, sin dependencias). */
+/** Flechita decorativa junto al label (rota al abrir el panel), no es un botón aparte. */
 function Chevron() {
   return (
     <svg
@@ -33,57 +33,30 @@ function Chevron() {
   );
 }
 
-/**
- * Panel de submenú, siempre vertical (una sola columna), soporte para un
- * nivel extra de anidamiento: cada ítem (con o sin hijos) es un link con el
- * mismo peso visual; los hijos, si existen, van indentados debajo.
- */
-function SimpleDropdown({ items }: { items: NavItem[] }) {
-  return (
-    <ul className="flex w-full min-w-[260px] max-w-[300px] flex-col gap-1 p-2">
-      {items.map((item) => (
-        <li key={item.href} className="flex flex-col gap-0.5">
-          <Link
-            href={item.href}
-            className="block rounded-sm px-3 py-2 text-small font-medium text-text transition-colors hover:bg-primary-50 hover:text-primary"
-          >
-            {item.label}
-          </Link>
-          {item.children?.length ? (
-            <ul className="flex flex-col gap-0.5 pb-1">
-              {item.children.map((sub) => (
-                <li key={sub.href}>
-                  <Link
-                    href={sub.href}
-                    className="block rounded-sm px-3 py-1.5 pl-6 text-small text-text-muted transition-colors hover:bg-primary-50 hover:text-primary"
-                  >
-                    {sub.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 type DesktopNavProps = {
   /** Header transparente sobre el Hero: texto blanco en vez de navy. */
   invert?: boolean;
 };
 
 /**
- * Navegación de escritorio. Los submenús se abren con hover y con foco de
- * teclado (group-focus-within), sin JS de apertura: CSS puro.
+ * Navegación de escritorio.
+ *
+ * Primer nivel (Servicios, Productos): es un link normal — clickear navega
+ * a su overview (/servicios, /productos) — y pasar el mouse por encima abre
+ * el panel con sus hijos directos (CSS puro, `group`/`group-hover`, sin
+ * JS de apertura).
+ *
+ * Dentro de ese panel, los hijos que a su vez tienen hijos (ej. "Elementos
+ * finales de control" → Válvulas/Actuadores/...) NO se abren con hover —
+ * hay que tocar su flechita — para no encadenar paneles hover uno arriba de
+ * otro (ver `NavAccordion`, el mismo acordeón por click que usa el mobile).
  */
 export function DesktopNav({ invert = false }: DesktopNavProps) {
   const pathname = usePathname();
 
-  // Al navegar (ej. clickear un link dentro del desplegable), sacar el foco
-  // para que el panel abierto por :focus-within se cierre — si no, queda
-  // visible sobre la página nueva porque el link clickeado retiene el foco.
+  // Al navegar (ej. clickear un link dentro del panel), sacar el foco para
+  // que el panel abierto por :focus-within se cierre — si no, queda visible
+  // sobre la página nueva porque el link clickeado retiene el foco.
   useEffect(() => {
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
@@ -137,7 +110,7 @@ export function DesktopNav({ invert = false }: DesktopNavProps) {
                 href={item.href}
                 onClick={handleClick(item.href)}
                 aria-current={active ? "page" : undefined}
-                className={`inline-flex items-center gap-1 rounded-sm px-3 py-2 text-body font-bold transition-colors duration-300 ${linkColor(active)}`}
+                className={`inline-flex items-center gap-1.5 rounded-sm px-3 py-2 text-body font-bold transition-colors duration-300 ${linkColor(active)}`}
               >
                 {item.label}
                 <Chevron />
@@ -147,8 +120,8 @@ export function DesktopNav({ invert = false }: DesktopNavProps) {
                   alignRight ? "right-0" : "left-0"
                 }`}
               >
-                <div className="overflow-hidden rounded-md border border-border bg-surface shadow-md">
-                  <SimpleDropdown items={item.children!} />
+                <div className="max-h-[70vh] w-[280px] overflow-y-auto rounded-md border border-border bg-surface p-2 shadow-md">
+                  <NavAccordion items={item.children!} onNavigate={() => {}} compact />
                 </div>
               </div>
             </li>

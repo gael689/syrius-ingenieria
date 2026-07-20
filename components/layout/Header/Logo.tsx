@@ -33,8 +33,8 @@ export function Logo({
       <Image
         src="/logo/syrius-logo.png"
         alt={empresa.nombre}
-        width={302}
-        height={111}
+        width={1080}
+        height={298}
         priority
         className={`${imgClassName} transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           invert ? "opacity-0" : "opacity-100"
@@ -44,8 +44,8 @@ export function Logo({
         src="/logo/syrius-logo.png"
         alt=""
         aria-hidden="true"
-        width={302}
-        height={111}
+        width={1080}
+        height={298}
         className={`${imgClassName} absolute left-0 top-0 brightness-0 invert transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           invert ? "opacity-100" : "opacity-0"
         }`}

@@ -8,6 +8,7 @@ import {
   ingenieria,
   mantenimientoValvulas,
   instrumentos,
+  automatizacion,
 } from "@/content/servicios-pagina";
 
 export const metadata: Metadata = {
@@ -33,6 +34,7 @@ export default function ServiciosPage() {
         variant="subtle"
       />
       <ServicioSeccion id="instrumentos" data={instrumentos} variant="default" />
+      <ServicioSeccion id="automatizacion" data={automatizacion} variant="subtle" />
 
       <Reveal>
         <CTABand

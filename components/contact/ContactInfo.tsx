@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import type { IconName } from "@/components/ui/Icon";
+import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { empresa } from "@/content/empresa";
 
 function InfoItem({
@@ -50,16 +52,30 @@ export function ContactInfo() {
         </InfoItem>
       </div>
 
-      <Button
-        href={empresa.linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        variant="secondary"
-        className="w-fit"
-      >
-        Seguinos en LinkedIn
-        <Icon name="arrowRight" size={18} />
-      </Button>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button
+          href={empresa.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          variant="secondary"
+          className="w-fit"
+        >
+          Seguinos en LinkedIn
+          <Icon name="arrowRight" size={18} />
+        </Button>
+
+        {empresa.whatsapp ? (
+          <Link
+            href={`https://wa.me/${empresa.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Escribinos por WhatsApp"
+            className="grid h-11 w-11 place-items-center rounded-full bg-[#25D366] text-white transition-colors hover:bg-[#1EBE5D]"
+          >
+            <WhatsAppIcon className="h-6 w-6" />
+          </Link>
+        ) : null}
+      </div>
     </div>
   );
 }

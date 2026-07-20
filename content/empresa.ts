@@ -6,16 +6,16 @@
  * TODO: completar con datos reales de Syrius (docs/07 los deja pendientes).
  */
 export const empresa = {
-  nombre: "Syrius Ingeniería S.R.L.",
-  nombreCorto: "Syrius Ingeniería",
-  descripcionBreve: "Representantes de Emerson en Bahía Blanca.",
+  nombre: "SYRIUS Ingeniería SRL",
+  nombreCorto: "SYRIUS Ingeniería SRL",
+  descripcionBreve: "Representantes de Emerson en Bahía Blanca y la zona.",
   tagline:
     "Soluciones de automatización, instrumentación y control de procesos para la industria.",
   ciudad: "Bahía Blanca, Buenos Aires, Argentina",
   direccion: "Chile 542, B8000DQL Bahía Blanca, Provincia de Buenos Aires",
   telefono: "+54 291 456 0934",
   email: "ordenes@syriusingenieria.com.ar",
-  whatsapp: "", // solo dígitos, formato internacional (ej. 5492911234567)
+  whatsapp: "5492914140832", // solo dígitos, formato internacional (ej. 5492911234567)
   linkedin: "https://www.linkedin.com/company/syrius-ingenieria-srl/posts/?feedView=all",
   mapaUrl: "https://maps.app.goo.gl/qgpJWdqHkuttvbRa6",
   mapaEmbedUrl:

@@ -5,6 +5,7 @@ import { SolutionsPreview } from "@/components/home/SolutionsPreview";
 import { StockBanner } from "@/components/home/StockBanner";
 import { LinkedInFeed } from "@/components/home/LinkedInFeed";
 import { Reveal } from "@/components/common/Reveal";
+import { WhatsAppFab } from "@/components/common/WhatsAppFab";
 
 /**
  * Inicio (Fase 2). Ritmo alternado default / subtle / dark para que las
@@ -25,6 +26,7 @@ export default function Home() {
         <StockBanner />
       </Reveal>
       <LinkedInFeed />
+      <WhatsAppFab />
     </>
   );
 }

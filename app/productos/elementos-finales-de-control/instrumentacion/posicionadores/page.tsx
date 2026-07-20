@@ -3,29 +3,29 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { CategoriaDetalle } from "@/components/products/CategoriaDetalle";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
-import { valvulasBloqueo } from "@/content/productos";
+import { posicionadores } from "@/content/productos";
 
 export const metadata: Metadata = {
-  title: "Válvulas de Bloqueo",
+  title: "Posicionadores",
   description:
-    "Válvulas de bloqueo Emerson para aislar sectores del proceso y garantizar un cierre seguro.",
+    "Posicionadores digitales FIELDVUE DVC6200, DVC2000 y DVC7K con diagnóstico avanzado en línea.",
 };
 
-export default function ValvulasBloqueoPage() {
+export default function PosicionadoresPage() {
   return (
     <>
       <PageHeader
-        title={valvulasBloqueo.title}
-        lead={valvulasBloqueo.lead}
-        image={valvulasBloqueo.image}
-        imageAlt={valvulasBloqueo.title}
+        title={posicionadores.title}
+        lead={posicionadores.lead}
+        image={posicionadores.image}
+        imageAlt={posicionadores.title}
       />
 
-      <CategoriaDetalle data={valvulasBloqueo} />
+      <CategoriaDetalle data={posicionadores} />
 
       <Reveal>
         <CTABand
-          title="¿Necesitás asesoramiento para elegir la válvula adecuada?"
+          title="¿Necesitás asesoramiento para elegir el instrumento adecuado?"
           text="Contanos tu aplicación y te asesoramos sin compromiso."
           buttonLabel="Contactanos"
           buttonHref="/contacto"

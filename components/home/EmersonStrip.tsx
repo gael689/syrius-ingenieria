@@ -12,7 +12,7 @@ export function EmersonStrip() {
       <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div className="flex max-w-2xl flex-col gap-3">
           <h2 className="text-h2 font-semibold text-text-invert md:text-display">
-            Representantes oficiales de Emerson
+            Representantes oficiales de Emerson Automation Solutions
           </h2>
           <p className="text-body text-slate-300">
             Acercamos a la industria de la región tecnología de clase mundial en

@@ -107,7 +107,7 @@ export function Footer() {
             <p>
               © {anio} {empresa.nombre}
             </p>
-            <p>Representantes de Emerson en Bahía Blanca.</p>
+            <p>Representantes de Emerson en Bahía Blanca y la zona.</p>
           </div>
           <a
             href="https://gaelgonzalez.com.ar"

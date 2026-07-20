@@ -8,7 +8,7 @@ import { productosOverview, categoriasProductos } from "@/content/productos";
 export const metadata: Metadata = {
   title: "Productos",
   description:
-    "Catálogo de productos Emerson: válvulas, automatización e instrumentos de medición para la industria.",
+    "Catálogo de productos Emerson: elementos finales de control e instrumentos de medición para la industria.",
 };
 
 export default function ProductosPage() {

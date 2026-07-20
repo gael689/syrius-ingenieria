@@ -9,7 +9,7 @@ import { contactoPagina } from "@/content/contacto";
 export const metadata: Metadata = {
   title: "Contacto",
   description:
-    "Contactate con Syrius Ingeniería: dirección, ubicación y formulario de consulta.",
+    "Contactate con SYRIUS Ingeniería SRL: dirección, ubicación y formulario de consulta.",
 };
 
 export default function ContactoPage() {
@@ -19,7 +19,7 @@ export default function ContactoPage() {
         title={contactoPagina.title}
         lead={contactoPagina.lead}
         image="/images/contacto/contacto.jpg"
-        imageAlt="Contacto Syrius Ingeniería"
+        imageAlt="Contacto SYRIUS Ingeniería SRL"
       />
 
       <section className="bg-tint-panel py-14 md:py-20">

@@ -3,29 +3,29 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { CategoriaDetalle } from "@/components/products/CategoriaDetalle";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
-import { automatizacion } from "@/content/productos";
+import { traductoresIP } from "@/content/productos";
 
 export const metadata: Metadata = {
-  title: "Automatización",
+  title: "Traductores I/P",
   description:
-    "Actuadores Bettis y posicionadores digitales FIELDVUE para automatizar válvulas y optimizar procesos en tiempo real.",
+    "Traductor Fisher 846: convierte una señal eléctrica de control en una señal neumática proporcional.",
 };
 
-export default function AutomatizacionPage() {
+export default function TraductoresIPPage() {
   return (
     <>
       <PageHeader
-        title={automatizacion.title}
-        lead={automatizacion.lead}
-        image={automatizacion.image}
-        imageAlt={automatizacion.title}
+        title={traductoresIP.title}
+        lead={traductoresIP.lead}
+        image={traductoresIP.image}
+        imageAlt={traductoresIP.title}
       />
 
-      <CategoriaDetalle data={automatizacion} />
+      <CategoriaDetalle data={traductoresIP} />
 
       <Reveal>
         <CTABand
-          title="¿Necesitás automatizar una válvula o proceso?"
+          title="¿Necesitás asesoramiento para elegir el instrumento adecuado?"
           text="Contanos tu aplicación y te asesoramos sin compromiso."
           buttonLabel="Contactanos"
           buttonHref="/contacto"

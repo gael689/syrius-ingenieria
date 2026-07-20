@@ -193,6 +193,27 @@
   animation: fade-in-up 0.6s ease-out both;
 }
 
+/* Franja continua de logos de marca (carrusel /emerson) */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+/* Pausa en hover solo en dispositivos con mouse real: en touch, tocar deja
+   el estado :hover "pegado" (no hay mouseleave) y el carrusel no vuelve a
+   arrancar hasta tocar otra cosa. */
+@media (hover: hover) and (pointer: fine) {
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+}
+
 /* Movimiento: respetar preferencia del usuario */
 @media (prefers-reduced-motion: reduce) {
   html {
