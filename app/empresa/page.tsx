@@ -3,6 +3,8 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { StatementPanel } from "@/components/common/StatementPanel";
 import { AboutStats } from "@/components/empresa/AboutStats";
 import { MisionVision } from "@/components/empresa/MisionVision";
+import { Sostenibilidad } from "@/components/empresa/Sostenibilidad";
+import { Clientes } from "@/components/empresa/Clientes";
 import { MarcasCarousel } from "@/components/common/MarcasCarousel";
 import { empresaPagina } from "@/content/empresa-pagina";
 
@@ -22,11 +24,18 @@ export default function EmpresaPage() {
         imageAlt="Equipo de ingeniería trabajando en planta industrial"
       />
 
-      <StatementPanel parrafos={[...empresaPagina.parrafos]} />
+      <StatementPanel
+        titulo={empresaPagina.tituloQuienesSomos}
+        parrafos={[...empresaPagina.parrafos]}
+      />
 
       <AboutStats />
 
       <MisionVision />
+
+      <Sostenibilidad />
+
+      <Clientes />
 
       <MarcasCarousel />
     </>

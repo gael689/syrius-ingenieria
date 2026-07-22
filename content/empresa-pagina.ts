@@ -5,15 +5,59 @@ import type { IconName } from "@/components/ui/Icon";
 export const empresaPagina = {
   title: "Conocé SYRIUS Ingeniería SRL",
   lead: "SYRIUS Ingeniería SRL es una empresa especializada en automatización industrial, válvulas de control, instrumentación y soluciones para el control de procesos.",
+  tituloQuienesSomos: "Quiénes somos",
   parrafos: [
-    "Desde 2002 trabajamos junto a nuestros clientes para desarrollar proyectos que mejoren la seguridad operacional, optimicen la productividad y aumenten la confiabilidad de sus instalaciones.",
-    "Nuestro equipo combina experiencia técnica, atención personalizada y el respaldo de tecnologías líderes a nivel mundial para ofrecer soluciones adaptadas a las necesidades de cada industria.",
+    "Somos un equipo de ingenieros y técnicos especializados que, desde 2002, acompaña a la industria con dedicación y compromiso.",
+    "Combinamos **experiencia técnica**, atención personalizada y el respaldo de tecnologías líderes a nivel mundial para mejorar la seguridad, la productividad y la confiabilidad de cada planta.",
   ],
   mision:
     "Brindar las mejores soluciones tecnológicas a medida, que permitan a nuestros clientes operar sus procesos industriales con mayor seguridad, eficiencia y confiabilidad.",
   vision:
     "Ser una empresa referente en automatización e instrumentación industrial, reconocida por la calidad de sus soluciones, el compromiso con sus clientes y la excelencia técnica.",
 } as const;
+
+/** Bloque "Sustentabilidad y responsabilidad ambiental" — versión resumida (pedido del cliente). */
+export const sostenibilidadEmpresa = {
+  titulo: "Comprometidos con una industria más eficiente y sostenible",
+  subtitle:
+    "Promovemos soluciones tecnológicas que ayudan a nuestros clientes a operar con mayor eficiencia, seguridad y responsabilidad ambiental.",
+  items: [
+    {
+      image: "/images/servicios/ingenieria.jpg",
+      titulo: "Eficiencia energética",
+      texto: "Optimizamos el consumo de energía en cada proceso.",
+    },
+    {
+      image: "/images/home/value-support.jpg",
+      titulo: "Menos emisiones",
+      texto: "Ayudamos a reducir pérdidas y emisiones.",
+    },
+    {
+      image: "/images/servicios/instrumentos.jpg",
+      titulo: "Detección temprana de fugas",
+      texto: "Identificamos fugas antes de que se conviertan en un problema.",
+    },
+    {
+      image: "/images/servicios/mantenimiento-valvulas.jpg",
+      titulo: "Más vida útil y seguridad",
+      texto: "Prolongamos la vida útil de los activos y mejoramos la seguridad operacional.",
+    },
+  ],
+} as const;
+
+/** Empresas con las que trabajamos — solo texto, sin logos (pedido del cliente). */
+export const clientesEmpresa: string[] = [
+  "Dow",
+  "Trafigura",
+  "Compañía MEGA",
+  "OTA América",
+  "Unipar",
+  "TGS",
+  "Profertil",
+  "Pampa Energía",
+  "Air Liquide",
+  "Smurfit Kappa",
+];
 
 export type Stat = { valor: string; label: string };
 

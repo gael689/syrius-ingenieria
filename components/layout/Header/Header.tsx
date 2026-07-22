@@ -100,7 +100,7 @@ export function Header() {
       }`}
     >
       <Container className="flex h-16 items-center justify-between gap-4 md:h-24">
-        <Logo imgClassName="h-9 w-auto md:h-20" invert={logoInvert} />
+        <Logo imgClassName="h-12 w-auto md:h-20" invert={logoInvert} />
 
         <div className="flex items-center gap-2">
           <DesktopNav invert={transparent} />

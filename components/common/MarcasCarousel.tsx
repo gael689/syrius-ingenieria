@@ -21,18 +21,18 @@ export function MarcasCarousel() {
           </p>
         </Container>
         <div className="overflow-hidden">
-          <div className="animate-marquee flex w-max gap-12">
+          <div className="animate-marquee flex w-max gap-14">
             {items.map((m, i) => (
               <div
                 key={`${m.slug}-${i}`}
-                className="flex h-16 w-32 shrink-0 items-center justify-center transition-transform duration-200 hover:scale-110"
+                className="flex h-20 w-40 shrink-0 items-center justify-center transition-transform duration-200 hover:scale-110"
               >
                 <Image
                   src={m.image}
                   alt={m.nombre}
-                  width={120}
-                  height={48}
-                  className="max-h-12 w-auto object-contain"
+                  width={150}
+                  height={60}
+                  className="max-h-16 w-auto object-contain"
                 />
               </div>
             ))}

@@ -80,8 +80,8 @@ export type Marca = {
 };
 
 /**
- * Marcas del grupo Emerson que Syrius ofrece (ver docs/05). Primera fila de
- * 4, segunda de 3 (ver Marcas.tsx) — orden pedido por el cliente.
+ * Marcas del grupo Emerson que Syrius ofrece (ver docs/05). 8 marcas, grilla
+ * pareja de 4 columnas (ver Marcas.tsx) — orden pedido por el cliente.
  */
 export const marcasEmerson: Marca[] = [
   {
@@ -133,12 +133,20 @@ export const marcasEmerson: Marca[] = [
     url: "https://www.emerson.com/es/final-control/brands/bettis",
   },
   {
-    slug: "fieldvue",
-    nombre: "FIELDVUE™",
-    descripcion: "Posicionadores digitales",
-    color: "#0A4788",
-    image: "/images/emerson/marca-fieldvue.jpg",
-    url: "https://www.emerson.com/es/final-control/catalog/products-and-software/valve-actuator-regulator-instrumentation/valve-positioners/fieldvue",
+    slug: "keystone",
+    nombre: "Keystone™",
+    descripcion: "Válvulas de mariposa",
+    image: "/images/emerson/valvulas-mariposa.webp",
+    color: "#1A1B2E",
+    url: "https://www.emerson.com/es/final-control/brands/keystone",
+  },
+  {
+    slug: "biffi",
+    nombre: "Biffi™",
+    descripcion: "Actuadores",
+    image: "/images/emerson/actuadores-biffy.webp",
+    color: "#003068",
+    url: "https://www.emerson.com/en/final-control/catalog/products-and-software/actuators#perPage=15&sortCriteria=relevance",
   },
 ];
 

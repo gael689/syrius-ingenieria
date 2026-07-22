@@ -8,23 +8,22 @@ import { marcasEmerson, type Marca } from "@/content/emerson-pagina";
 import { conMarcaEmerson } from "@/lib/textEmphasis";
 
 /**
- * Una card de marca: foto de producto completa (sin recortar — son fotos
- * aisladas sobre blanco, `object-contain`), fondo blanco liso (mismo que
- * el de la foto — nada de gris detrás, para que no se note la costura
- * entre los dos fondos), + el nombre suelto abajo en el color real de la
- * marca + botón a la página oficial de la marca en emerson.com.
+ * Una card de marca: foto de producto completa, `object-contain`, fondo
+ * blanco liso. Caja `4/3` pareja para las 8 tarjetas (2x2 en mobile, 4x2 en
+ * desktop) — con las 8 usando fotos de producto reales (ya no un logo
+ * suelto para Keystone/Biffi) quedan a un tamaño mucho más parejo entre sí.
  */
 function MarcaCard({ m, delayMs }: { m: Marca; delayMs: number }) {
   return (
     <Reveal delayMs={delayMs} className="w-full">
       <div className="group relative overflow-hidden rounded-md border border-border bg-white shadow-sm transition-shadow duration-200 hover:shadow-md">
-        <div className="relative aspect-[3/4]">
+        <div className="relative aspect-[4/3]">
           <Image
             src={m.image}
             alt={`Producto ${m.nombre}`}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className="object-contain p-3 transition-transform duration-300 group-hover:scale-105"
+            className="object-contain p-4 transition-transform duration-300 group-hover:scale-105"
           />
         </div>
         <div className="flex flex-col items-start gap-3 px-5 py-4">
@@ -55,13 +54,10 @@ function MarcaCard({ m, delayMs }: { m: Marca; delayMs: number }) {
  * producto completas (sin recortar, fondo blanco liso) con el nombre suelto
  * abajo en el color real de cada marca — no un color genérico — para que
  * se reconozca de un vistazo.
- * Primera fila de 4, segunda de 3 (orden pedido por el cliente) — dos
- * grillas separadas en vez de flex-wrap, para controlar el corte exacto.
+ * 8 marcas, grilla pareja de 4 columnas (2 filas en desktop).
  * Fondo propio (un solo color) para no repetir el de la sección anterior.
  */
 export function Marcas() {
-  const [primeraFila, segundaFila] = [marcasEmerson.slice(0, 4), marcasEmerson.slice(4)];
-
   return (
     <section className="bg-primary-50 py-14 md:py-20">
       <Container>
@@ -69,17 +65,10 @@ export function Marcas() {
           title={conMarcaEmerson("Marcas de Emerson Automation Solutions")}
           subtitle="Estas son algunas de las marcas que representamos; el portafolio de Emerson incluye muchas más."
         />
-        <div className="mt-10 flex flex-col gap-6">
-          <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
-            {primeraFila.map((m, i) => (
-              <MarcaCard key={m.slug} m={m} delayMs={i * 60} />
-            ))}
-          </div>
-          <div className="mx-auto grid w-full max-w-3xl grid-cols-1 gap-6 sm:grid-cols-3">
-            {segundaFila.map((m, i) => (
-              <MarcaCard key={m.slug} m={m} delayMs={(primeraFila.length + i) * 60} />
-            ))}
-          </div>
+        <div className="mt-10 grid grid-cols-2 gap-6 lg:grid-cols-4">
+          {marcasEmerson.map((m, i) => (
+            <MarcaCard key={m.slug} m={m} delayMs={i * 60} />
+          ))}
         </div>
       </Container>
     </section>
