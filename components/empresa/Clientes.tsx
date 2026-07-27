@@ -45,7 +45,7 @@ function LogoCard({
 /** Ajustes puntuales de tamaño para logos que se ven chicos frente al resto. */
 const escalasPorLogo: Record<string, number> = {
   "Pampa Energía": 1.8,
-  TGS: 1.5,
+  TGS: 2.25,
 };
 
 /**

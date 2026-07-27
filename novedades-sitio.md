@@ -1,36 +1,29 @@
-# Novedades del sitio — cambios pendientes de publicar
-
-Resumen de los cambios hechos hasta ahora, todavía no publicados en el sitio en vivo.
+# Novedades del sitio
 
 ## Página Empresa
 
+### Quiénes somos
+- Se agregó una presentación institucional: un equipo de ingenieros y técnicos especializados que acompaña a la industria desde 2002, con experiencia técnica, atención personalizada y el respaldo de tecnologías líderes.
+
+### Sustentabilidad y responsabilidad ambiental
+- Nueva sección "Comprometidos con una industria más eficiente y sostenible", con el título destacado en azul institucional. Resume cómo la automatización, la instrumentación de precisión y el mantenimiento especializado contribuyen a operar con mayor eficiencia y responsabilidad ambiental, en cuatro puntos: eficiencia energética, menos emisiones, detección temprana de fugas, y más vida útil y seguridad de los activos.
+
 ### Sección "Empresas que eligen trabajar con nosotros"
-- Antes se mostraban solo los nombres en texto. Ahora se muestran los **logos reales** de cada empresa (DOW, Trafigura, MEGA, Otamerica, Unipar, TGS, Profertil, Pampa Energía, Air Liquide y Smurfit Kappa).
-- Todos los logos quedan sobre una tarjeta blanca del mismo tamaño, para que se vean parejos aunque el archivo original de cada logo tenga fondo distinto (blanco, transparente, etc.).
-- Se sacó el texto pequeño de arriba ("Más de 10 empresas líderes de la industria").
-- Los logos de **TGS** y **Pampa Energía** se agrandaron un poco (se veían chicos frente al resto).
-- El logo de MEGA se actualizó a pedido, la versión final usa el archivo que enviaste como `mega_nuevo.jpg`.
-- El logo de TGS se actualizó a la versión a color que enviaste (`TGS-Logo-Color...png`).
-- Se agregó una animación de aparición: el título y los logos aparecen con un fade + deslizamiento suave a medida que se hace scroll hasta esa sección (misma animación que ya se usa en el resto del sitio), en vez de aparecer todos de golpe.
+- Se muestran los logos de las empresas con las que trabajamos: DOW, Trafigura, MEGA, Otamerica, Unipar, TGS, Profertil, Pampa Energía, Air Liquide y Smurfit Kappa.
+- Todos los logos están presentados en tarjetas blancas parejas, para que la sección se vea prolija y uniforme.
+- Al llegar a esta sección haciendo scroll, el título y los logos aparecen con una animación suave (fade + deslizamiento), en línea con el resto del sitio.
 
-### Sección "Comprometidos con una industria más eficiente y sostenible"
-- El título de la sección ahora se destaca en azul institucional (antes iba en el color de texto normal).
+## Página Emerson
 
-## Favicon (ícono de la pestaña del navegador)
-- Se reemplazó el favicon del sitio por el isotipo que enviaste (`favicon.png`), quitándole el fondo para que quede como un ícono limpio y transparente. Se aplica a todo el sitio.
+### Marcas de Emerson que representamos
+- Grilla pareja de 8 marcas (4 arriba, 4 abajo): Fisher, Rosemount, Micro Motion, Crosby, Anderson Greenwood, Bettis, Keystone y Biffi.
+
+## Favicon
+- El ícono que aparece en la pestaña del navegador (favicon) es el isotipo de Syrius, con fondo transparente, aplicado en todo el sitio.
 
 ## Página de Inicio
+- Logo de Emerson con mejor alineación junto al texto "Representante oficial de".
+- Nueva imagen de portada (Hero).
 
-### Logo de Emerson ("Representante oficial de")
-- Ajuste chico de alineación y espaciado entre el texto "Representante oficial de" y el logo de Emerson.
-
-### Imagen principal (Hero)
-- Se cambió la foto de fondo de la portada por una nueva opción (`hero-op1`). **Pendiente de confirmación** si esta es la imagen definitiva o solo una prueba.
-
-## Otros archivos sumados al proyecto (sin usar todavía en el sitio)
-- `brochure-versiones/`: varias versiones del brochure institucional en PDF (v2 a v9) y sus fuentes HTML — material de referencia, no están linkeadas desde el sitio.
-- `empresa-op1.jpeg`: imagen alternativa para la página Empresa, cargada pero no aplicada aún.
-
----
-
-**Nota técnica:** ninguno de estos cambios está commiteado en git todavía — quedan en el ambiente de trabajo hasta que se confirme y se suban.
+## Brochure institucional
+- Hay varias versiones del brochure (v2 a v9) armadas y listas para revisar. Falta que las validen antes de definir cuál queda como versión final.
