@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Brochure Syrius Ingeniería</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; }
+  body {
+    font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+    color: #123863;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* ---------- PAGE 1 : medium-to-deep blue (white logo reads here) ---------- */
+  .p1 {
+    background: linear-gradient(160deg, #123863 0%, #0f2f52 42%, #0c2743 72%, #081a2d 100%);
+    color: #ffffff;
+  }
+  .p1::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      -35deg,
+      rgba(255,255,255,0.05) 0px,
+      rgba(255,255,255,0.05) 1px,
+      transparent 1px,
+      transparent 34px
+    );
+    pointer-events: none;
+  }
+  .p1 .page-ghost { color: rgba(255,255,255,0.09); }
+
+  /* ---------- PAGE 2 : light blue tint (colored logo reads here) ---------- */
+  .p2 {
+    background: linear-gradient(160deg, #e8edf3 0%, #d2dce7 50%, #b3c2d4 100%);
+    color: #123863;
+  }
+  .p2::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      -35deg,
+      rgba(18,56,99,0.05) 0px,
+      rgba(18,56,99,0.05) 1px,
+      transparent 1px,
+      transparent 34px
+    );
+    pointer-events: none;
+  }
+  .p2 .page-ghost { color: rgba(18,56,99,0.08); }
+
+  .page-ghost {
+    position: absolute;
+    top: -20mm;
+    right: -8mm;
+    font-size: 215pt;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    pointer-events: none;
+  }
+
+  /* ---------- HEADER (both pages) ---------- */
+  .header {
+    position: relative;
+    padding: 12mm 15mm 0 15mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .logo-white { height: 25mm; width: auto; filter: brightness(0) invert(1); }
+  .logo-color { height: 25mm; width: auto; }
+  .header-left { display: flex; flex-direction: column; align-items: flex-start; gap: 3mm; }
+  .tagline { font-size: 11pt; font-weight: 700; color: #ffffff; }
+
+  .header-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 2mm; }
+  .emerson-eyebrow { font-size: 9pt; color: #dce9fa; }
+  .emerson-name { font-size: 11.5pt; font-weight: 700; letter-spacing: 0.06em; color: #ffffff; }
+  .emerson-logo-big { height: 15mm; width: auto; filter: brightness(0) invert(1); margin-top: 1mm; }
+
+  /* ---------- INTRO RIBBON ---------- */
+  .intro-wrap { position: relative; padding: 11mm 0 0 0; }
+  .intro-ribbon {
+    background: linear-gradient(100deg, #0c2743 0%, #081a2d 100%);
+    color: #ffffff;
+    clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%);
+    padding: 9mm 30mm 9mm 15mm;
+  }
+  .intro-ribbon p {
+    font-size: 12pt;
+    line-height: 1.62;
+    max-width: 155mm;
+  }
+  .intro-ribbon b { font-weight: 700; color: #ffffff; }
+
+  /* ---------- DYNAMIC FACTS ROW ---------- */
+  .facts-row {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    margin: 11mm 15mm 0 15mm;
+    border-top: 1px solid rgba(255,255,255,0.3);
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+  }
+  .fact {
+    flex: 1;
+    padding: 6mm 8mm;
+    border-left: 1px solid rgba(255,255,255,0.22);
+  }
+  .fact:first-child { border-left: none; padding-left: 0; }
+  .fact-value { font-weight: 700; color: #ffffff; line-height: 1.1; }
+  .fact.hero .fact-value { font-size: 22pt; }
+  .fact-value { font-size: 18pt; }
+  .fact-label { font-size: 9.3pt; color: #e2edfa; margin-top: 2.5mm; line-height: 1.4; }
+  .fact-label b { color: #ffffff; font-weight: 700; }
+
+  /* ---------- SOLUTIONS ---------- */
+  .solutions {
+    position: relative;
+    padding: 9mm 15mm 0 15mm;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .solutions-heading {
+    text-align: center;
+    font-size: 15pt;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    position: relative;
+    margin-bottom: 10mm;
+  }
+  .solutions-heading::before, .solutions-heading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 28mm;
+    height: 1px;
+    background: rgba(255,255,255,0.4);
+  }
+  .solutions-heading::before { left: 8mm; }
+  .solutions-heading::after { right: 8mm; }
+
+  .solutions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9mm;
+  }
+  .sol-card {
+    background: #f4f8fc;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 3mm 6mm rgba(10,25,45,0.28);
+  }
+  .sol-card-header {
+    display: flex;
+    align-items: center;
+    gap: 4mm;
+    color: #ffffff;
+    font-size: 13pt;
+    font-weight: 700;
+    padding: 5.5mm 6mm;
+  }
+  .sol-card.slate .sol-card-header { background: linear-gradient(100deg, #0c2743 0%, #081a2d 100%); }
+  .sol-card.vivid .sol-card-header { background: linear-gradient(100deg, #123863 0%, #0f2f52 100%); }
+  .sol-badge {
+    width: 7mm;
+    height: 7mm;
+    min-width: 7mm;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.22);
+    color: #ffffff;
+    font-size: 9pt;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sol-card ul { list-style: none; padding: 6mm 6.5mm 7mm 6.5mm; }
+  .sol-card li {
+    font-size: 10.6pt;
+    font-weight: 600;
+    color: #1c3350;
+    line-height: 2;
+    position: relative;
+    padding-left: 5mm;
+  }
+  .sol-card.slate li::before { background: #0c2743; }
+  .sol-card.vivid li::before { background: #123863; }
+  .sol-card li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 2.8mm;
+    width: 2mm;
+    height: 2mm;
+  }
+
+  /* ---------- FOOTER BAND ---------- */
+  .footer-band {
+    position: relative;
+    background: linear-gradient(120deg, #0f2f52 0%, #081a2d 100%);
+    color: #ffffff;
+    padding: 6mm 15mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8.8pt;
+  }
+  .footer-band .footer-brand { font-weight: 700; font-size: 11pt; }
+  .footer-band .footer-tag { color: #d3e4f7; font-size: 8.6pt; margin-top: 1.5mm; }
+  .footer-contact { text-align: right; color: #dcebf9; line-height: 1.75; }
+
+  /* ---------- PAGE 2 BODY ---------- */
+  .p2-body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 6mm 15mm 0 15mm; gap: 9mm; }
+
+  .eyebrow-block { display: flex; align-items: center; gap: 5mm; margin-bottom: 6mm; }
+  .eyebrow-bar { width: 10mm; height: 3.2mm; background: var(--bar, #0c2743); }
+  .eyebrow {
+    font-size: 16pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #123863;
+    text-transform: uppercase;
+  }
+  .quienes-text {
+    font-size: 14.5pt;
+    line-height: 1.62;
+    color: #1c3350;
+    max-width: 178mm;
+  }
+  .quienes-text b { color: #123863; font-weight: 700; background: rgba(18,56,99,0.16); padding: 0 1mm; }
+
+  .p2-divider { height: 1.6mm; background: linear-gradient(90deg, #0c2743 0%, #123863 100%); width: 100%; }
+
+  .marcas-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5mm;
+    margin-top: 2mm;
+  }
+  .marca-item {
+    border: 2px solid #123863;
+    background: #ffffff;
+    height: 25mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4mm 6mm;
+    box-shadow: 0 2mm 4mm rgba(18,56,99,0.14);
+  }
+  .marca-item img { max-width: 100%; max-height: 100%; object-fit: contain; }
+</style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="page p1">
+    <div class="page-ghost">01</div>
+    <div class="header">
+      <div class="header-left">
+        <img class="logo-white" src="file:///C:/Users/gaelr/Desktop/syrius-ingenieria/public/logo/syrius-logo.png" alt="Syrius Ingeniería" />
+        <span class="tagline">Válvulas de control e instrumentación para la industria</span>
+      </div>
+      <div class="header-right">
+        <span class="emerson-eyebrow">Representante en Bahía Blanca y zona de</span>
+        <span class="emerson-name">EMERSON AUTOMATION SOLUTIONS</span>
+        <img class="emerson-logo-big" src="file:///C:/Users/gaelr/Desktop/syrius-ingenieria/public/images/emerson/emerson-logo.png" alt="Emerson Automation Solutions" />
+      </div>
+    </div>
+
+    <div class="intro-wrap">
+      <div class="intro-ribbon">
+        <p>En SYRIUS Ingeniería brindamos <b>soluciones integrales</b> para la automatización y optimización de procesos industriales, combinando <b>ingeniería especializada</b>, productos de primer nivel y soporte técnico de excelencia.</p>
+      </div>
+    </div>
+
+    <div class="facts-row">
+      <div class="fact hero">
+        <div class="fact-value">Desde 2002</div>
+        <div class="fact-label">Acompañando a la industria de Bahía Blanca y la región</div>
+      </div>
+      <div class="fact">
+        <div class="fact-value">+15 marcas</div>
+        <div class="fact-label">De <b>Emerson Automation Solutions</b></div>
+      </div>
+      <div class="fact">
+        <div class="fact-value">Bahía Blanca</div>
+        <div class="fact-label">Sede y cobertura regional</div>
+      </div>
+    </div>
+
+    <div class="solutions">
+      <div class="solutions-heading">Nuestras soluciones</div>
+      <div class="solutions-grid">
+        <div class="sol-card slate">
+          <div class="sol-card-header"><span class="sol-badge">01</span>Válvulas de Control</div>
+          <ul>
+            <li>Ingeniería especializada</li>
+            <li>Válvulas ON-OFF</li>
+            <li>Válvulas de seguridad (PRV)</li>
+            <li>Automatización de válvulas</li>
+            <li>Mantenimientos preventivos, predictivos y correctivos</li>
+            <li>Montajes y puesta en marcha</li>
+          </ul>
+        </div>
+        <div class="sol-card vivid">
+          <div class="sol-card-header"><span class="sol-badge">02</span>Instrumentación Industrial</div>
+          <ul>
+            <li>Instrumentación y automatización de procesos</li>
+            <li>Configuración y calibración de instrumentos</li>
+            <li>Asesoramiento técnico especializado</li>
+            <li>Optimización de la eficiencia operativa</li>
+            <li>Seguridad y confiabilidad industrial</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-band">
+      <div>
+        <div class="footer-brand">SYRIUS Ingeniería SRL</div>
+        <div class="footer-tag">Chile 542, Bahía Blanca</div>
+      </div>
+      <div class="footer-contact">
+        +54 291 456 0934 &nbsp;·&nbsp; www.syriusingenieria.com &nbsp;·&nbsp; in/syrius-ingenieria-srl
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page p2">
+    <div class="header">
+      <div class="header-left">
+        <img class="logo-color" src="file:///C:/Users/gaelr/Desktop/syrius-ingenieria/public/logo/syrius-logo.png" alt="Syrius Ingeniería" />
+      </div>
+    </div>
+
+    <div class="p2-body">
+      <div>
+        <div class="eyebrow-block" style="--bar:#0c2743"><span class="eyebrow-bar"></span><span class="eyebrow">Quiénes somos</span></div>
+        <p class="quienes-text">
+          SYRIUS Ingeniería nace en Bahía Blanca en 2002, de un grupo de ingenieros y técnicos convencidos de que la industria necesita <b>respuestas técnicas, no solo productos</b>. Hoy seguimos cerca de cada planta, con un <b>equipo propio</b> que entiende el proceso tanto como el equipo que lo controla: ingeniería, mantenimiento especializado y representación de marca en un mismo proveedor, para que cada cliente resuelva más con menos intermediarios.
+        </p>
+      </div>
+
+      <div class="p2-divider"></div>
+
+      <div>
+        <div class="eyebrow-block" style="--bar:#123863"><span class="eyebrow-bar"></span><span class="eyebrow">Marcas que representamos</span></div>
+        <div class="marcas-grid">
+          <div class="marca-item"><img src="file:///C:/Users/gaelr/Desktop/syrius-ingenieria/public/images/marcas/fisher.png" alt="Fisher" /></div>
+          <div class="marca-item"><img src="file:///C:/Users/gaelr/Desktop/syrius-ingenieria/public/images/marcas/rosemount.png" alt="Rosemount" /></div>
+          <div class="marca-item"><img src="file:///C:/Users/gaelr/Desktop/syrius-ingenieria/public/images/marcas/micro-motion.png" alt="Micro Motion" /></div>
+          <div class="marca-item"><img src="file:///C:/Users/gaelr/Desktop/syrius-ingenieria/public/images/marcas/crosby.png" alt="Crosby" /></div>
+          <div class="marca-item"><img src="file:///C:/Users/gaelr/Desktop/syrius-ingenieria/public/images/marcas/anderson-greenwood.png" alt="Anderson Greenwood" /></div>
+          <div class="marca-item"><img src="file:///C:/Users/gaelr/Desktop/syrius-ingenieria/public/images/marcas/bettis.png" alt="Bettis" /></div>
+          <div class="marca-item"><img src="file:///C:/Users/gaelr/Desktop/syrius-ingenieria/public/images/marcas/keystone.png" alt="Keystone" /></div>
+          <div class="marca-item"><img src="file:///C:/Users/gaelr/Desktop/syrius-ingenieria/public/images/marcas/biffi.png" alt="Biffi" /></div>
+          <div class="marca-item"><img src="file:///C:/Users/gaelr/Desktop/syrius-ingenieria/public/images/marcas/daniel.png" alt="Daniel" /></div>
+          <div class="marca-item"><img src="file:///C:/Users/gaelr/Desktop/syrius-ingenieria/public/images/marcas/el-o-matic.png" alt="ELO-Matic" /></div>
+          <div class="marca-item"><img src="file:///C:/Users/gaelr/Desktop/syrius-ingenieria/public/images/marcas/ams.png" alt="AMS Suite" /></div>
+          <div class="marca-item"><img src="file:///C:/Users/gaelr/Desktop/syrius-ingenieria/public/images/marcas/ktm.png" alt="KTM" /></div>
+          <div class="marca-item"><img src="file:///C:/Users/gaelr/Desktop/syrius-ingenieria/public/images/marcas/tescom.png" alt="Tescom" /></div>
+          <div class="marca-item"><img src="file:///C:/Users/gaelr/Desktop/syrius-ingenieria/public/images/marcas/vanessa.png" alt="Vanessa" /></div>
+          <div class="marca-item"><img src="file:///C:/Users/gaelr/Desktop/syrius-ingenieria/public/images/marcas/hytork.png" alt="Hytork" /></div>
+          <div class="marca-item"><img src="file:///C:/Users/gaelr/Desktop/syrius-ingenieria/public/images/marcas/yarway.png" alt="Yarway" /></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-band">
+      <div>
+        <div class="footer-brand">SYRIUS Ingeniería SRL</div>
+        <div class="footer-tag">Ingeniería, instrumentación y automatización industrial</div>
+      </div>
+      <div class="footer-contact">
+        Chile 542, Bahía Blanca<br/>
+        +54 291 456 0934 · ordenes@syriusingenieria.com.ar<br/>
+        www.syriusingenieria.com · in/syrius-ingenieria-srl
+      </div>
+    </div>
+    <div class="page-ghost">02</div>
+  </div>
+
+</body>
+</html>

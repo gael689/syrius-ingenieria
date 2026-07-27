@@ -16,7 +16,7 @@ export function Sostenibilidad() {
     <section className="bg-bg-subtle py-14 md:py-20">
       <Container>
         <SectionHeading
-          title={sostenibilidadEmpresa.titulo}
+          title={<span className="text-primary">{sostenibilidadEmpresa.titulo}</span>}
           subtitle={sostenibilidadEmpresa.subtitle}
           align="center"
           className="mx-auto max-w-2xl"

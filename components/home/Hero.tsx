@@ -22,7 +22,7 @@ export function Hero() {
   return (
     <section className="relative -mt-16 min-h-dvh overflow-hidden md:-mt-24">
       <Image
-        src="/images/home/hero.jpg"
+        src="/images/home/hero-op1.jpeg"
         alt="Planta industrial con instrumentación de control de procesos"
         fill
         priority

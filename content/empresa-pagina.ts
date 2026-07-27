@@ -45,18 +45,55 @@ export const sostenibilidadEmpresa = {
   ],
 } as const;
 
-/** Empresas con las que trabajamos — solo texto, sin logos (pedido del cliente). */
-export const clientesEmpresa: string[] = [
-  "Dow",
-  "Trafigura",
-  "Compañía MEGA",
-  "OTA América",
-  "Unipar",
-  "TGS",
-  "Profertil",
-  "Pampa Energía",
-  "Air Liquide",
-  "Smurfit Kappa",
+export type ClienteEmpresa = {
+  nombre: string;
+  logo: string;
+  /** Logo blanco pensado para fondos oscuros: se invierte para que se vea sobre la tarjeta blanca. */
+  invertir?: boolean;
+};
+
+/** Empresas con las que trabajamos, con su logo (carpeta public/images/empresa/empresas). */
+export const clientesEmpresa: ClienteEmpresa[] = [
+  {
+    nombre: "DOW Chemical Company",
+    logo: "/images/empresa/empresas/DOW-logo.svg",
+  },
+  {
+    nombre: "Trafigura",
+    logo: "/images/empresa/empresas/trafigura.png",
+  },
+  {
+    nombre: "Compañía MEGA S.A.",
+    logo: "/images/empresa/empresas/mega_nuevo.jpg",
+  },
+  {
+    nombre: "Otamerica",
+    logo: "/images/empresa/empresas/logo-otamerica-300x76.png",
+  },
+  {
+    nombre: "Unipar Indupa SAIC",
+    logo: "/images/empresa/empresas/logo-unipar.svg",
+  },
+  {
+    nombre: "TGS",
+    logo: "/images/empresa/empresas/TGS-Logo-Color-e1714061465837.png",
+  },
+  {
+    nombre: "Profertil S.A.",
+    logo: "/images/empresa/empresas/logo-profertil-05-1.png",
+  },
+  {
+    nombre: "Pampa Energía",
+    logo: "/images/empresa/empresas/Pampa-Energia.png",
+  },
+  {
+    nombre: "Air Liquide Argentina S.A.",
+    logo: "/images/empresa/empresas/air-liquide_1_1.svg",
+  },
+  {
+    nombre: "Smurfit Kappa S.A.",
+    logo: "/images/empresa/empresas/SW_LOGO_2COL.svg",
+  },
 ];
 
 export type Stat = { valor: string; label: string };

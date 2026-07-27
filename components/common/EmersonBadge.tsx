@@ -65,9 +65,9 @@ export function EmersonBadge({
     <Link
       href="/emerson"
       aria-label="Ir a la página de Emerson"
-      className={`inline-flex items-center gap-3 ${className}`}
+      className={`inline-flex items-center gap-4 ${className}`}
     >
-      <span className="text-eyebrow uppercase text-text-muted">
+      <span className="translate-y-4 text-eyebrow uppercase text-text-muted">
         Representante oficial de
       </span>
       {logo}
