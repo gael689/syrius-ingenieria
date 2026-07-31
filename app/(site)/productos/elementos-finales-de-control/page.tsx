@@ -7,14 +7,14 @@ import { elementosFinalesControlCategorias } from "@/content/productos";
 
 const overview = {
   title: "Elementos finales de control",
-  lead: "Válvulas, actuadores, reguladores e instrumentación Emerson para operar y proteger el proceso industrial.",
+  lead: "Válvulas, actuadores, reguladores e instrumentación EMERSON para operar y proteger el proceso industrial.",
   image: "/images/productos/valvulas-control.jpg",
 } as const;
 
 export const metadata: Metadata = {
   title: "Elementos finales de control",
   description:
-    "Válvulas, actuadores, reguladores e instrumentación Emerson Automation Solutions para operar y proteger el proceso industrial.",
+    "Válvulas, actuadores, reguladores e instrumentación EMERSON Automation Solutions para operar y proteger el proceso industrial.",
 };
 
 export default function ElementosFinalesControlPage() {
@@ -24,7 +24,7 @@ export default function ElementosFinalesControlPage() {
         title={overview.title}
         lead={overview.lead}
         image={overview.image}
-        imageAlt="Elementos finales de control Emerson Automation Solutions"
+        imageAlt="Elementos finales de control EMERSON Automation Solutions"
       />
 
       <CategoriaGrid categorias={elementosFinalesControlCategorias} columns={2} />
@@ -32,7 +32,7 @@ export default function ElementosFinalesControlPage() {
       <Reveal>
         <CTABand
           title="¿No encontrás lo que necesitás?"
-          text="Contanos tu aplicación y te ayudamos a encontrar el producto Emerson adecuado."
+          text="Contanos tu aplicación y te ayudamos a encontrar el producto EMERSON adecuado."
           buttonLabel="Contactanos"
           buttonHref="/contacto"
         />

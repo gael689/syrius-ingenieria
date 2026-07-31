@@ -3,11 +3,11 @@
 export const emersonPagina = {
   title: "Tecnología líder para la industria mundial",
   parrafos: [
-    "Emerson Automation Solutions es una compañía global con **más de un siglo de experiencia** desarrollando tecnologías para la automatización industrial, la medición de procesos y el control de plantas industriales.",
+    "EMERSON Automation Solutions es una compañía global con **más de un siglo de experiencia** desarrollando tecnologías para la automatización industrial, la medición de procesos y el control de plantas industriales.",
     "Su portafolio incluye sistemas de automatización, válvulas, actuadores, instrumentos de medición, software industrial y soluciones digitales que permiten **optimizar el rendimiento**, aumentar la disponibilidad de los activos y mejorar la seguridad operacional.",
-    "Como **representantes de Emerson en Bahía Blanca y la zona**, en SYRIUS Ingeniería SRL acercamos estas tecnologías a nuestros clientes, brindando asesoramiento técnico, selección de equipos y soporte especializado para cada aplicación.",
+    "Como **representantes de EMERSON en Bahía Blanca y la zona**, en SYRIUS Ingeniería SRL acercamos estas tecnologías a nuestros clientes, brindando asesoramiento técnico, selección de equipos y soporte especializado para cada aplicación.",
   ],
-  ctaLabel: "Emerson Automation Solutions",
+  ctaLabel: "EMERSON Automation Solutions",
   ctaHref: "https://www.emerson.com/es/corporate",
 } as const;
 

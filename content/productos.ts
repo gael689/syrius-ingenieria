@@ -1,8 +1,8 @@
 /** Contenido de Productos (docs/05, docs/plan-nueva-estructura-productos.md). Cada categoría es una ruta propia. */
 
 export const productosOverview = {
-  title: "Productos Emerson",
-  lead: "Trabajamos con las principales marcas de Emerson Automation Solutions para ofrecer soluciones de elementos finales de control e instrumentación de medición a la industria.",
+  title: "Productos EMERSON",
+  lead: "Trabajamos con las principales marcas de EMERSON Automation Solutions para ofrecer soluciones de elementos finales de control e instrumentación de medición a la industria.",
 } as const;
 
 export type CategoriaCard = {
@@ -17,7 +17,7 @@ export const categoriasProductos: CategoriaCard[] = [
     titulo: "Elementos finales de control",
     texto: "Válvulas, actuadores, reguladores e instrumentación para operar y proteger el proceso.",
     href: "/productos/elementos-finales-de-control",
-    image: "/images/home/solutions-valvulas.jpg",
+    image: "/images/productos/elementos-finales-control.jpg",
   },
   {
     titulo: "Instrumentos de Medición",
@@ -48,15 +48,15 @@ export const elementosFinalesControlCategorias: CategoriaCard[] = [
   },
   {
     titulo: "Instrumentación",
-    texto: "Traductores, controladores, posicionadores digitales y software de diagnóstico.",
+    texto: "Transductores, controladores, posicionadores digitales y software de diagnóstico.",
     href: "/productos/elementos-finales-de-control/instrumentacion",
     image: "/images/productos/posicionadores.jpg",
   },
 ];
 
 export const valvulasOverview = {
-  title: "Válvulas industriales Emerson",
-  lead: "Las válvulas industriales controlan, regulan y protegen los procesos productivos. En SYRIUS Ingeniería SRL ofrecemos soluciones Emerson diseñadas para brindar la máxima confiabilidad, incluso en las aplicaciones más exigentes.",
+  title: "Válvulas industriales EMERSON",
+  lead: "Las válvulas industriales controlan, regulan y protegen los procesos productivos. En SYRIUS Ingeniería SRL ofrecemos soluciones EMERSON diseñadas para brindar la máxima confiabilidad, incluso en las aplicaciones más exigentes.",
   image: "/images/productos/valvulas-control.jpg",
 } as const;
 
@@ -82,8 +82,8 @@ export const valvulasCategorias: CategoriaCard[] = [
 ];
 
 export const actuadoresOverview = {
-  title: "Actuadores Emerson",
-  lead: "Automatizan válvulas de cuarto de vuelta y lineales, permitiendo operación remota y funciones de seguridad. Trabajamos con las líneas eléctricas, neumáticas e hidráulicas de Emerson.",
+  title: "Actuadores EMERSON",
+  lead: "Automatizan válvulas de cuarto de vuelta y lineales, permitiendo operación remota y funciones de seguridad. Trabajamos con las líneas eléctricas, neumáticas e hidráulicas de EMERSON.",
   image: "/images/productos/actuadores-neumaticos.jpg",
 } as const;
 
@@ -109,7 +109,7 @@ export const actuadoresCategorias: CategoriaCard[] = [
 ];
 
 export const reguladoresOverview = {
-  title: "Reguladores Emerson",
+  title: "Reguladores EMERSON",
   lead: "Mantienen de forma autónoma la presión de un sistema, sin necesidad de energía eléctrica. Trabajamos con la línea Fisher™ de reguladores de presión y contra-presión.",
   image: "/images/productos/reguladores-presion.jpg",
 } as const;
@@ -130,17 +130,17 @@ export const reguladoresCategorias: CategoriaCard[] = [
 ];
 
 export const instrumentacionOverview = {
-  title: "Instrumentación Emerson",
-  lead: "Traductores, controladores neumáticos, posicionadores digitales y software para configurar, operar y diagnosticar válvulas de control.",
+  title: "Instrumentación EMERSON",
+  lead: "Transductores, controladores neumáticos, posicionadores digitales y software para configurar, operar y diagnosticar válvulas de control.",
   image: "/images/productos/posicionadores.jpg",
 } as const;
 
 export const instrumentacionCategorias: CategoriaCard[] = [
   {
-    titulo: "Traductores I/P",
+    titulo: "Transductores I/P",
     texto: "Convierten una señal eléctrica de control en una señal neumática proporcional.",
-    href: "/productos/elementos-finales-de-control/instrumentacion/traductores-ip",
-    image: "/images/productos/traductores-ip.jpg",
+    href: "/productos/elementos-finales-de-control/instrumentacion/transductores-ip",
+    image: "/images/productos/transductores-ip.jpg",
   },
   {
     titulo: "Controladores Neumáticos",
@@ -164,7 +164,7 @@ export const instrumentacionCategorias: CategoriaCard[] = [
 
 export const instrumentosOverview = {
   title: "Instrumentos de Medición",
-  lead: "Medición precisa de las variables de proceso para un mejor control operativo, más seguridad y mayor eficiencia. Contamos con instrumentación Rosemount y Micro Motion de Emerson.",
+  lead: "Medición precisa de las variables de proceso para un mejor control operativo, más seguridad y mayor eficiencia. Contamos con instrumentación Rosemount y Micro Motion de EMERSON.",
   image: "/images/home/instrumentos.jpg",
 } as const;
 
@@ -225,7 +225,7 @@ export const valvulasControl: CategoriaDetalle = {
   title: "Válvulas de Control",
   lead: "Regulan automáticamente variables como caudal, presión, temperatura o nivel, manteniendo estable el proceso y mejorando la eficiencia operativa.",
   descripcion:
-    "Trabajamos con la línea **Fisher™** de Emerson: válvulas globo, rotativas y sistemas compactos de válvula y actuador, con trims intercambiables y diagnóstico inteligente para maximizar el rendimiento de la planta.",
+    "Trabajamos con la línea **Fisher™** de EMERSON: válvulas globo, rotativas y sistemas compactos de válvula y actuador, con trims intercambiables y diagnóstico inteligente para maximizar el rendimiento de la planta.",
   marca: "Fisher",
   image: "/images/productos/valvulas-control.jpg",
   catalogoUrl: "https://www.emerson.com/en/final-control/brands/fisher",
@@ -235,7 +235,7 @@ export const valvulasAislacion: CategoriaDetalle = {
   title: "Válvulas de Aislación",
   lead: "Permiten aislar sectores del proceso para tareas de mantenimiento o garantizar un cierre seguro del flujo.",
   descripcion:
-    "Trabajamos con las líneas **Keystone™** (válvulas mariposa) y Vanessa™ (válvulas triple excéntrica) de Emerson, reconocidas por su hermeticidad, robustez y larga vida útil en servicio industrial exigente, con opción de automatización mediante actuadores.",
+    "Trabajamos con las líneas **Keystone™** (válvulas mariposa) y Vanessa™ (válvulas triple excéntrica) de EMERSON, reconocidas por su hermeticidad, robustez y larga vida útil en servicio industrial exigente, con opción de automatización mediante actuadores.",
   marca: "Keystone / Vanessa",
   image: "/images/productos/valvulas-aislacion.jpg",
   catalogoUrl: "https://www.emerson.com/en/final-control/brands/keystone",
@@ -245,7 +245,7 @@ export const valvulasSeguridadAlivio: CategoriaDetalle = {
   title: "Válvulas de Seguridad/Alivio",
   lead: "Protegen equipos y procesos frente a condiciones de sobrepresión, un componente esencial para la integridad de las instalaciones.",
   descripcion:
-    "Ofrecemos las marcas **Crosby™** (línea J-Series, de resorte directo) y Anderson Greenwood™ (operadas por piloto) de Emerson, con más de un siglo de liderazgo en aplicaciones críticas de alivio y seguridad.",
+    "Ofrecemos las marcas **Crosby™** (línea J-Series, de resorte directo) y Anderson Greenwood™ (operadas por piloto) de EMERSON, con más de un siglo de liderazgo en aplicaciones críticas de alivio y seguridad.",
   marca: "Crosby / Anderson Greenwood",
   image: "/images/productos/valvulas-seguridad.jpg",
   catalogoUrl: "https://www.emerson.com/en-us/catalog/crosby-j-series",
@@ -301,13 +301,13 @@ export const reguladoresContrapresion: CategoriaDetalle = {
   catalogoUrl: "https://www.emerson.com/en-us/catalog/fisher-mr98",
 };
 
-export const traductoresIP: CategoriaDetalle = {
-  title: "Traductores I/P",
+export const transductoresIP: CategoriaDetalle = {
+  title: "Transductores I/P",
   lead: "Convierten una señal eléctrica de control en una señal neumática proporcional.",
   descripcion:
-    "El traductor **Fisher™ 846** convierte una señal de 4-20 mA en una señal neumática proporcional, permitiendo operar actuadores y posicionadores neumáticos desde sistemas de control electrónicos.",
+    "El transductor **Fisher™ 846** convierte una señal de 4-20 mA en una señal neumática proporcional, permitiendo operar actuadores y posicionadores neumáticos desde sistemas de control electrónicos.",
   marca: "Fisher",
-  image: "/images/productos/traductores-ip.jpg",
+  image: "/images/productos/transductores-ip.jpg",
   catalogoUrl: "https://www.emerson.com/en/final-control/products/fisher-846",
 };
 
@@ -325,10 +325,10 @@ export const posicionadores: CategoriaDetalle = {
   title: "Posicionadores",
   lead: "Controlan con precisión la posición de la válvula y diagnostican su estado en línea, sin necesidad de desmontarla.",
   descripcion:
-    "Los posicionadores digitales **FIELDVUE™** (DVC6200, DVC2000 y DVC7K) comunican por HART o Foundation Fieldbus y ofrecen diagnóstico avanzado del estado de la válvula, permitiendo mantenimiento predictivo.",
+    "Los posicionadores digitales **FIELDVUE™** —el nuevo DVC7K, además del DVC6200 y el DVC2000— comunican por HART o Foundation Fieldbus y ofrecen diagnóstico avanzado del estado de la válvula, permitiendo mantenimiento predictivo.",
   marca: "FIELDVUE (Fisher)",
   image: "/images/productos/posicionadores.jpg",
-  catalogoUrl: "https://www.emerson.com/en-us/catalog/fisher-dvc6200",
+  catalogoUrl: "https://www.emerson.com/en-us/catalog/fisher-dvc7k",
 };
 
 export const software: CategoriaDetalle = {
@@ -350,7 +350,7 @@ export const caudal: CategoriaDetalle = {
   marca: "Micro Motion / Rosemount",
   image: "/images/productos/caudal.jpg",
   catalogoUrl:
-    "https://www.emerson.com/en/automation/measurement-instrumentation/flow-measurement",
+    "https://www.emerson.com/en-us/automation/measurement-instrumentation/flow-measurement",
 };
 
 export const temperatura: CategoriaDetalle = {

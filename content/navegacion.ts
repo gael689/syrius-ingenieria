@@ -7,7 +7,7 @@ import type { NavItem } from "@/lib/types";
 export const navegacion: NavItem[] = [
   { label: "Inicio", href: "/" },
   { label: "Empresa", href: "/empresa" },
-  { label: "Emerson", href: "/emerson" },
+  { label: "EMERSON", href: "/emerson" },
   {
     label: "Servicios",
     href: "/servicios",
@@ -84,8 +84,8 @@ export const navegacion: NavItem[] = [
             href: "/productos/elementos-finales-de-control/instrumentacion",
             children: [
               {
-                label: "Traductores I/P",
-                href: "/productos/elementos-finales-de-control/instrumentacion/traductores-ip",
+                label: "Transductores I/P",
+                href: "/productos/elementos-finales-de-control/instrumentacion/transductores-ip",
               },
               {
                 label: "Controladores Neumáticos",

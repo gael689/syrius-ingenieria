@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-const EMERSON_PHRASE = "Emerson Automation Solutions";
+const EMERSON_PHRASE = "EMERSON Automation Solutions";
 
 /**
  * Color sólido de marca para "Emerson Automation Solutions" (no degradé —

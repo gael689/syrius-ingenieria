@@ -11,25 +11,29 @@ import { hero } from "@/content/home";
  * mobile, h-24 desde md) para que la imagen arranque en el borde superior
  * real de la ventana.
  *
- * La foto original es muy clara (nave industrial con luz blanca), así que
- * el overlay va parejo en toda la imagen (no solo en los bordes) para que
- * no compita en brillo con el texto ni con el header. Título y bajada
- * comparten el mismo ancho de columna (mismo `max-w`), así no quedan
- * disparejos; mismo peso tipográfico en las dos partes del título, solo
- * cambia el color.
+ * La foto es la oficina propia de SYRIUS, muy clara (paredes blancas, piso
+ * de madera con luz cálida), así que el overlay va parejo en toda la imagen
+ * (no solo en los bordes) y bien cargado, para que no compita en brillo con
+ * el texto ni con el header. Título y bajada comparten el mismo ancho de
+ * columna (mismo `max-w`), así no quedan disparejos; mismo peso tipográfico
+ * en las dos partes del título, solo cambia el color.
+ *
+ * Las dos partes del título son `block`: el corte de renglón es fijo, así
+ * "e instrumentación…" siempre arranca el segundo renglón (pedido del
+ * cliente) en vez de depender de dónde caiga el wrap.
  */
 export function Hero() {
   return (
     <section className="relative -mt-16 min-h-dvh overflow-hidden md:-mt-24">
       <Image
-        src="/images/home/hero-op1.jpeg"
-        alt="Planta industrial con instrumentación de control de procesos"
+        src="/images/home/hero-oficina.jpg"
+        alt="Oficinas de SYRIUS Ingeniería SRL en Bahía Blanca"
         fill
         priority
         sizes="100vw"
         className="object-cover"
       />
-      <div aria-hidden="true" className="absolute inset-0 bg-primary-900/70" />
+      <div aria-hidden="true" className="absolute inset-0 bg-primary-900/78" />
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-b from-primary-900/55 via-transparent to-primary-900/70"
@@ -38,8 +42,8 @@ export function Hero() {
       <Container className="relative flex min-h-dvh flex-col items-center justify-center py-28 text-center">
         <div className="flex max-w-3xl flex-col items-center gap-7">
           <h1 className="text-h1 font-bold tracking-tight md:text-[3.25rem] lg:text-[3.75rem]">
-            <span className="text-text-invert">{hero.tituloFuerte}</span>{" "}
-            <span className="text-slate-300">{hero.tituloSuave}</span>
+            <span className="block text-text-invert">{hero.tituloFuerte}</span>
+            <span className="block text-slate-300">{hero.tituloSuave}</span>
           </h1>
           <p className="text-[1.25rem] leading-[1.6] text-slate-200 md:text-[1.5rem]">
             {hero.bajada}

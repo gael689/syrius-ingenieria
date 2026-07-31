@@ -38,7 +38,7 @@ export function EmersonBadge({
   const logo = (
     <Image
       src="/images/emerson/emerson-logo.png"
-      alt="Emerson Automation Solutions"
+      alt="EMERSON Automation Solutions"
       width={1280}
       height={540}
       className={
@@ -53,7 +53,7 @@ export function EmersonBadge({
     return (
       <Link
         href="/emerson"
-        aria-label="Ir a la página de Emerson"
+        aria-label="Ir a la página de EMERSON"
         className={`inline-flex w-fit items-center ${className}`}
       >
         {logo}
@@ -64,7 +64,7 @@ export function EmersonBadge({
   return (
     <Link
       href="/emerson"
-      aria-label="Ir a la página de Emerson"
+      aria-label="Ir a la página de EMERSON"
       className={`inline-flex items-center gap-4 ${className}`}
     >
       <span className="translate-y-4 text-eyebrow uppercase text-text-muted">

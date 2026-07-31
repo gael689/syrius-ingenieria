@@ -8,7 +8,7 @@
 export const empresa = {
   nombre: "SYRIUS Ingeniería SRL",
   nombreCorto: "SYRIUS Ingeniería SRL",
-  descripcionBreve: "Representantes de Emerson Automation Solutions en Bahía Blanca y la zona.",
+  descripcionBreve: "Representantes de EMERSON Automation Solutions en Bahía Blanca y la zona.",
   tagline:
     "Soluciones de automatización, instrumentación y control de procesos para la industria.",
   ciudad: "Bahía Blanca, Buenos Aires, Argentina",

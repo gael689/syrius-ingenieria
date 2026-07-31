@@ -8,6 +8,8 @@ import type { CategoriaDetalle as CategoriaDetalleData } from "@/content/product
 
 type CategoriaDetalleProps = {
   data: CategoriaDetalleData;
+  /** true para vista previa con una imagen recién elegida en el panel (URL `blob:` local). */
+  unoptimized?: boolean;
 };
 
 /**
@@ -16,7 +18,7 @@ type CategoriaDetalleProps = {
  * que usa el `PageHeader` de la página como fondo del hero (mismo `data.image`
  * en los dos lugares) — no hay un campo de imagen separado.
  */
-export function CategoriaDetalle({ data }: CategoriaDetalleProps) {
+export function CategoriaDetalle({ data, unoptimized = false }: CategoriaDetalleProps) {
   return (
     <section className="bg-tint-panel py-14 md:py-20">
       <Container>
@@ -39,7 +41,7 @@ export function CategoriaDetalle({ data }: CategoriaDetalleProps) {
               size="lg"
               className="w-fit text-[1.0625rem] md:text-[1.125rem]"
             >
-              Ver catálogo en Emerson
+              Ver catálogo en EMERSON
               <Icon name="arrowRight" size={18} />
             </Button>
           </div>
@@ -48,6 +50,7 @@ export function CategoriaDetalle({ data }: CategoriaDetalleProps) {
               src={data.image}
               alt={data.title}
               fill
+              unoptimized={unoptimized}
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover"
             />

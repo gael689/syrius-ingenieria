@@ -1,5 +1,6 @@
 import { Container } from "@/components/layout/Container";
 import { Incluye } from "@/components/servicios/Incluye";
+import { FotosServicio } from "@/components/servicios/FotosServicio";
 import { Reveal } from "@/components/common/Reveal";
 import type { ServicioDetalle as ServicioDetalleData } from "@/content/servicios-pagina";
 
@@ -10,10 +11,11 @@ type ServicioSeccionProps = {
 };
 
 /**
- * Una de las 3 secciones apiladas de /servicios: centrada, sin foto —
- * título + párrafo obligatorio de docs/06 (sin modificar) + qué incluye.
- * Un solo color de borde a borde por sección; `variant` alterna entre dos
- * tintes navy para que las 3 secciones no se repitan seguidas.
+ * Una de las secciones apiladas de /servicios: centrada — título + párrafo
+ * obligatorio de docs/06 (sin modificar) + qué incluye, y abajo las fotos
+ * propias del taller cuando el servicio tiene. Un solo color de borde a
+ * borde por sección; `variant` alterna entre dos tintes navy para que las
+ * secciones no se repitan seguidas.
  */
 export function ServicioSeccion({
   id,
@@ -38,6 +40,7 @@ export function ServicioSeccion({
           <div className="mx-auto mt-8 max-w-md">
             <Incluye bullets={data.bullets} />
           </div>
+          {data.fotos?.length ? <FotosServicio fotos={data.fotos} /> : null}
         </Reveal>
       </Container>
     </section>

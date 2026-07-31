@@ -62,8 +62,8 @@ export function Marcas() {
     <section className="bg-primary-50 py-14 md:py-20">
       <Container>
         <SectionHeading
-          title={conMarcaEmerson("Marcas de Emerson Automation Solutions")}
-          subtitle="Estas son algunas de las marcas que representamos; el portafolio de Emerson incluye muchas más."
+          title={conMarcaEmerson("Marcas de EMERSON Automation Solutions")}
+          subtitle="Estas son algunas de las marcas que representamos; el portafolio de EMERSON incluye muchas más."
         />
         <div className="mt-10 grid grid-cols-2 gap-6 lg:grid-cols-4">
           {marcasEmerson.map((m, i) => (

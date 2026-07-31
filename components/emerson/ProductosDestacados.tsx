@@ -1,14 +1,12 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/common/Reveal";
-import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
+import { DestacadoCard } from "@/components/emerson/DestacadoCard";
 import { productosDestacados } from "@/content/emerson-pagina";
-import { empresa } from "@/content/empresa";
 import { conMarcaEmerson } from "@/lib/textEmphasis";
 
 /**
@@ -44,7 +42,7 @@ export function ProductosDestacados() {
       <Container>
         <Reveal>
           <SectionHeading
-            title={conMarcaEmerson("Productos destacados de Emerson Automation Solutions")}
+            title={conMarcaEmerson("Productos destacados de EMERSON Automation Solutions")}
             subtitle="Una selección de las categorías más consultadas. Contanos qué necesita tu planta y te asesoramos al instante."
           />
 
@@ -64,42 +62,14 @@ export function ProductosDestacados() {
               onScroll={updateEdges}
               className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-              {productosDestacados.map((p) => {
-                const mensaje = encodeURIComponent(
-                  `Hola, quería consultar sobre ${p.nombre}`
-                );
-                return (
-                  <div
-                    key={p.slug}
-                    data-card
-                    className="flex w-[80%] shrink-0 snap-start flex-col overflow-hidden rounded-md border border-border bg-surface shadow-sm sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
-                  >
-                    <div className="relative aspect-[4/3] bg-white p-4">
-                      <Image
-                        src={p.image}
-                        alt={p.nombre}
-                        fill
-                        sizes="(max-width: 640px) 80vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-contain"
-                      />
-                    </div>
-                    <div className="flex flex-1 flex-col gap-3 p-5">
-                      <h3 className="text-h3 font-semibold text-text">{p.nombre}</h3>
-                      <p className="flex-1 text-small text-text-muted">{p.descripcion}</p>
-                      <a
-                        href={`https://wa.me/${empresa.whatsapp}?text=${mensaje}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Consultar por WhatsApp sobre ${p.nombre}`}
-                        className="mt-1 inline-flex items-center justify-center gap-2 rounded-md bg-[#25D366] px-4 py-2.5 text-small font-semibold text-white transition-colors duration-150 hover:bg-[#1EBE5D]"
-                      >
-                        <WhatsAppIcon className="h-5 w-5" />
-                        Consultar por WhatsApp
-                      </a>
-                    </div>
-                  </div>
-                );
-              })}
+              {productosDestacados.map((p) => (
+                <DestacadoCard
+                  key={p.slug}
+                  nombre={p.nombre}
+                  descripcion={p.descripcion}
+                  image={p.image}
+                />
+              ))}
             </div>
 
             <button

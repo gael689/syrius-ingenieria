@@ -8,7 +8,7 @@ import { instrumentacionOverview, instrumentacionCategorias } from "@/content/pr
 export const metadata: Metadata = {
   title: "Instrumentación",
   description:
-    "Traductores I/P, controladores neumáticos, posicionadores FIELDVUE y software Fisher/AMS.",
+    "Transductores I/P, controladores neumáticos, posicionadores FIELDVUE y software Fisher/AMS.",
 };
 
 export default function InstrumentacionPage() {
@@ -18,7 +18,7 @@ export default function InstrumentacionPage() {
         title={instrumentacionOverview.title}
         lead={instrumentacionOverview.lead}
         image={instrumentacionOverview.image}
-        imageAlt="Instrumentación Emerson Automation Solutions"
+        imageAlt="Instrumentación EMERSON Automation Solutions"
       />
 
       <CategoriaGrid categorias={instrumentacionCategorias} />

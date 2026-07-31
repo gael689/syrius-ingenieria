@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 import { Header } from "@/components/layout/Header/Header";
 import { Footer } from "@/components/layout/Footer/Footer";
 import { ScrollToTop } from "@/components/common/ScrollToTop";
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: `%s · ${empresa.nombreCorto}`,
   },
   description:
-    "Representantes de Emerson Automation Solutions en Bahía Blanca y la zona. Soluciones de automatización, instrumentación y control de procesos para la industria.",
+    "Representantes de EMERSON Automation Solutions en Bahía Blanca y la zona. Soluciones de automatización, instrumentación y control de procesos para la industria.",
 };
 
 export default function RootLayout({

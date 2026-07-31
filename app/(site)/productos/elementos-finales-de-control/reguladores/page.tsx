@@ -18,7 +18,7 @@ export default function ReguladoresPage() {
         title={reguladoresOverview.title}
         lead={reguladoresOverview.lead}
         image={reguladoresOverview.image}
-        imageAlt="Reguladores Emerson Automation Solutions"
+        imageAlt="Reguladores EMERSON Automation Solutions"
       />
 
       <CategoriaGrid categorias={reguladoresCategorias} />

@@ -3,25 +3,25 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { CategoriaDetalle } from "@/components/products/CategoriaDetalle";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
-import { traductoresIP } from "@/content/productos";
+import { transductoresIP } from "@/content/productos";
 
 export const metadata: Metadata = {
-  title: "Traductores I/P",
+  title: "Transductores I/P",
   description:
-    "Traductor Fisher 846: convierte una señal eléctrica de control en una señal neumática proporcional.",
+    "Transductor Fisher 846: convierte una señal eléctrica de control en una señal neumática proporcional.",
 };
 
-export default function TraductoresIPPage() {
+export default function TransductoresIPPage() {
   return (
     <>
       <PageHeader
-        title={traductoresIP.title}
-        lead={traductoresIP.lead}
-        image={traductoresIP.image}
-        imageAlt={traductoresIP.title}
+        title={transductoresIP.title}
+        lead={transductoresIP.lead}
+        image={transductoresIP.image}
+        imageAlt={transductoresIP.title}
       />
 
-      <CategoriaDetalle data={traductoresIP} />
+      <CategoriaDetalle data={transductoresIP} />
 
       <Reveal>
         <CTABand

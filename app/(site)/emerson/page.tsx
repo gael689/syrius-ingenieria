@@ -12,9 +12,9 @@ import { emersonPagina } from "@/content/emerson-pagina";
 import { conMarcaEmerson } from "@/lib/textEmphasis";
 
 export const metadata: Metadata = {
-  title: "Emerson Automation Solutions",
+  title: "EMERSON Automation Solutions",
   description:
-    "SYRIUS Ingeniería SRL es representante de Emerson Automation Solutions en Bahía Blanca y la zona: automatización, válvulas e instrumentación de clase mundial.",
+    "SYRIUS Ingeniería SRL es representante de EMERSON Automation Solutions en Bahía Blanca y la zona: automatización, válvulas e instrumentación de clase mundial.",
 };
 
 export default function EmersonPage() {
@@ -23,7 +23,7 @@ export default function EmersonPage() {
       <PageHeader
         title={emersonPagina.title}
         image="/images/emerson/emerson.jpg"
-        imageAlt="Tecnología Emerson Automation Solutions en plantas industriales"
+        imageAlt="Tecnología EMERSON Automation Solutions en plantas industriales"
         rightSlot={<EmersonBadge variant="white" size="lg" />}
       />
 
@@ -49,7 +49,7 @@ export default function EmersonPage() {
       <Reveal>
         <CTABand
           title={conMarcaEmerson(
-            "¿Necesitás asesoramiento sobre un equipo Emerson Automation Solutions?",
+            "¿Necesitás asesoramiento sobre un equipo EMERSON Automation Solutions?",
             true
           )}
           text="Contanos tu aplicación y te ayudamos a elegir la solución adecuada."

@@ -12,6 +12,8 @@ type SolutionCardProps = {
   /** Aspect ratio de la foto; `3/4` (retrato) por defecto. Usar `4/3` para
    *  fotos de planta apaisadas, para no recortar de más. */
   aspect?: "3/4" | "4/3";
+  /** true para vista previa con una imagen recién elegida en el panel (URL `blob:` local). */
+  unoptimized?: boolean;
 };
 
 /**
@@ -28,6 +30,7 @@ export function SolutionCard({
   href,
   ctaLabel,
   aspect = "3/4",
+  unoptimized = false,
 }: SolutionCardProps) {
   return (
     <Link
@@ -40,6 +43,7 @@ export function SolutionCard({
         src={src}
         alt={alt}
         fill
+        unoptimized={unoptimized}
         sizes="(max-width: 768px) 100vw, 33vw"
         className="object-cover transition-transform duration-300 group-hover:scale-105"
       />

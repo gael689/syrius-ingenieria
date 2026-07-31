@@ -1,6 +1,7 @@
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { LinkedInPostEmbed } from "@/components/home/LinkedInPostEmbed";
 import { linkedin } from "@/content/home";
 
 /** Isotipo de LinkedIn (glifo oficial), en su azul de marca. */
@@ -20,7 +21,7 @@ function LinkedInGlyph() {
  */
 export function LinkedInFeed() {
   return (
-    <Section className="relative overflow-hidden">
+    <Section id="novedades-en-linkedin" className="relative overflow-hidden">
       <div
         aria-hidden="true"
         className="bg-tint-panel pointer-events-none absolute inset-0"
@@ -36,15 +37,7 @@ export function LinkedInFeed() {
       </div>
       <div className="relative mt-10 flex flex-wrap justify-center gap-6">
         {linkedin.posts.map((post) => (
-          <iframe
-            key={post.embedUrl}
-            src={post.embedUrl}
-            title={post.title}
-            height="688"
-            width="504"
-            className="max-w-full border-0"
-            allowFullScreen
-          />
+          <LinkedInPostEmbed key={post.embedUrl} embedUrl={post.embedUrl} titulo={post.title} />
         ))}
       </div>
       <div className="relative mt-10 flex justify-center">

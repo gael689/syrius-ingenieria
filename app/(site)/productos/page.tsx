@@ -9,7 +9,7 @@ import { conMarcaEmerson } from "@/lib/textEmphasis";
 export const metadata: Metadata = {
   title: "Productos",
   description:
-    "Catálogo de productos Emerson Automation Solutions: elementos finales de control e instrumentos de medición para la industria.",
+    "Catálogo de productos EMERSON Automation Solutions: elementos finales de control e instrumentos de medición para la industria.",
 };
 
 export default function ProductosPage() {
@@ -19,7 +19,7 @@ export default function ProductosPage() {
         title={productosOverview.title}
         lead={productosOverview.lead}
         image="/images/productos/productos.jpg"
-        imageAlt="Catálogo de productos Emerson Automation Solutions"
+        imageAlt="Catálogo de productos EMERSON Automation Solutions"
       />
 
       <CategoriaGrid categorias={categoriasProductos} />
@@ -28,7 +28,7 @@ export default function ProductosPage() {
         <CTABand
           title="¿No encontrás lo que necesitás?"
           text={conMarcaEmerson(
-            "Contanos tu aplicación y te ayudamos a encontrar el producto Emerson Automation Solutions adecuado.",
+            "Contanos tu aplicación y te ayudamos a encontrar el producto EMERSON Automation Solutions adecuado.",
             true
           )}
           buttonLabel="Contactanos"

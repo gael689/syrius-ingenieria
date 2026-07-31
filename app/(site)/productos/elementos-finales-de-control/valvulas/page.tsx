@@ -3,29 +3,29 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { CategoriaGrid } from "@/components/products/CategoriaGrid";
 import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
-import { actuadoresOverview, actuadoresCategorias } from "@/content/productos";
+import { valvulasOverview, valvulasCategorias } from "@/content/productos";
 
 export const metadata: Metadata = {
-  title: "Actuadores",
+  title: "Válvulas",
   description:
-    "Actuadores eléctricos, neumáticos e hidráulicos Bettis, EIM y Fisher para automatizar válvulas.",
+    "Válvulas de control, aislación y seguridad/alivio EMERSON Automation Solutions para procesos industriales.",
 };
 
-export default function ActuadoresPage() {
+export default function ValvulasPage() {
   return (
     <>
       <PageHeader
-        title={actuadoresOverview.title}
-        lead={actuadoresOverview.lead}
-        image={actuadoresOverview.image}
-        imageAlt="Actuadores Emerson Automation Solutions"
+        title={valvulasOverview.title}
+        lead={valvulasOverview.lead}
+        image={valvulasOverview.image}
+        imageAlt="Válvulas industriales EMERSON Automation Solutions"
       />
 
-      <CategoriaGrid categorias={actuadoresCategorias} />
+      <CategoriaGrid categorias={valvulasCategorias} />
 
       <Reveal>
         <CTABand
-          title="¿Necesitás asesoramiento para elegir el actuador adecuado?"
+          title="¿Necesitás asesoramiento para elegir la válvula adecuada?"
           text="Contanos tu aplicación y te asesoramos sin compromiso."
           buttonLabel="Contactanos"
           buttonHref="/contacto"

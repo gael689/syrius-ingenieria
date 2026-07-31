@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { StatementPanel } from "@/components/common/StatementPanel";
+import { QuienesSomos } from "@/components/empresa/QuienesSomos";
 import { AboutStats } from "@/components/empresa/AboutStats";
 import { MisionVision } from "@/components/empresa/MisionVision";
 import { Sostenibilidad } from "@/components/empresa/Sostenibilidad";
@@ -20,14 +20,16 @@ export default function EmpresaPage() {
       <PageHeader
         title={empresaPagina.title}
         lead={empresaPagina.lead}
-        image="/images/empresa/intro.jpg"
-        imageAlt="Equipo de ingeniería trabajando en planta industrial"
+        image="/images/empresa/camioneta-portada.jpg"
+        imageAlt="Camioneta de servicio de SYRIUS Ingeniería SRL"
+        // La camioneta está corrida a la derecha del archivo. En desktop la
+        // franja es casi tan apaisada como la foto y esto no cambia nada, pero
+        // en mobile `object-cover` recorta a lo ancho: sin reencuadrar, el
+        // centro caería sobre el fondo navy y no sobre la camioneta.
+        imagePosition="object-[69%_50%]"
       />
 
-      <StatementPanel
-        titulo={empresaPagina.tituloQuienesSomos}
-        parrafos={[...empresaPagina.parrafos]}
-      />
+      <QuienesSomos />
 
       <AboutStats />
 

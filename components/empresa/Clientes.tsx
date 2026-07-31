@@ -1,51 +1,13 @@
-import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/common/Reveal";
+import { LogoCard } from "@/components/empresa/LogoCard";
 import { clientesEmpresa } from "@/content/empresa-pagina";
-
-/**
- * Tarjeta de logo: fondo blanco parejo para todas (algunos logos ya
- * vienen con fondo blanco propio, otros son transparentes o blancos
- * pensados para fondos oscuros — la tarjeta blanca + `invertir` los
- * empareja a todos en el mismo tratamiento visual).
- */
-function LogoCard({
-  nombre,
-  logo,
-  invertir,
-  escala = 1,
-  delayMs,
-}: {
-  nombre: string;
-  logo: string;
-  invertir?: boolean;
-  /** Multiplicador sobre la altura base del logo (la tarjeta no cambia de tamaño). */
-  escala?: number;
-  delayMs: number;
-}) {
-  const alturaBase = 56; /* max-h-14 */
-
-  return (
-    <Reveal delayMs={delayMs}>
-      <div className="flex aspect-[3/2] items-center justify-center rounded-md border border-border bg-white p-6 shadow-sm transition-shadow duration-200 hover:shadow-md">
-        <Image
-          src={logo}
-          alt={nombre}
-          width={160}
-          height={80}
-          style={{ maxHeight: alturaBase * escala }}
-          className={`w-auto object-contain ${invertir ? "invert" : ""}`}
-        />
-      </div>
-    </Reveal>
-  );
-}
 
 /** Ajustes puntuales de tamaño para logos que se ven chicos frente al resto. */
 const escalasPorLogo: Record<string, number> = {
-  "Pampa Energía": 1.8,
-  TGS: 2.25,
+  "Pampa Energía": 1.4,
+  TGS: 1.6,
 };
 
 /**

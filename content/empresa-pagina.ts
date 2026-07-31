@@ -23,22 +23,22 @@ export const sostenibilidadEmpresa = {
     "Promovemos soluciones tecnológicas que ayudan a nuestros clientes a operar con mayor eficiencia, seguridad y responsabilidad ambiental.",
   items: [
     {
-      image: "/images/servicios/ingenieria.jpg",
+      image: "/images/empresa/sostenibilidad/eficiencia-energetica.jpg",
       titulo: "Eficiencia energética",
       texto: "Optimizamos el consumo de energía en cada proceso.",
     },
     {
-      image: "/images/home/value-support.jpg",
+      image: "/images/empresa/sostenibilidad/emisiones.jpg",
       titulo: "Menos emisiones",
       texto: "Ayudamos a reducir pérdidas y emisiones.",
     },
     {
-      image: "/images/servicios/instrumentos.jpg",
+      image: "/images/empresa/sostenibilidad/deteccion-fugas.jpg",
       titulo: "Detección temprana de fugas",
       texto: "Identificamos fugas antes de que se conviertan en un problema.",
     },
     {
-      image: "/images/servicios/mantenimiento-valvulas.jpg",
+      image: "/images/empresa/sostenibilidad/vida-util.jpg",
       titulo: "Más vida útil y seguridad",
       texto: "Prolongamos la vida útil de los activos y mejoramos la seguridad operacional.",
     },
@@ -76,7 +76,7 @@ export const clientesEmpresa: ClienteEmpresa[] = [
   },
   {
     nombre: "TGS",
-    logo: "/images/empresa/empresas/TGS-Logo-Color-e1714061465837.png",
+    logo: "/images/empresa/empresas/tgs.png",
   },
   {
     nombre: "Profertil S.A.",
@@ -101,7 +101,7 @@ export type Stat = { valor: string; label: string };
 /** Cifras institucionales — solo datos verificables (ver docs/07 y contenido ya publicado del sitio). */
 export const statsEmpresa: Stat[] = [
   { valor: "+20 años", label: "De trayectoria en la industria" },
-  { valor: "+15 marcas", label: "De Emerson Automation Solutions representadas" },
+  { valor: "+15 marcas", label: "De EMERSON Automation Solutions representadas" },
   { valor: "Bahía Blanca", label: "Sede y cobertura regional" },
 ];
 

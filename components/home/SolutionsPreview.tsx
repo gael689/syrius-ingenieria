@@ -18,7 +18,7 @@ export function SolutionsPreview() {
       />
       <SectionHeading
         className="relative"
-        title="Tecnología Emerson para cada etapa del proceso"
+        title="Tecnología EMERSON para cada etapa del proceso"
         subtitle="Elementos finales de control e instrumentación de medición, seleccionados y soportados para las aplicaciones más exigentes."
       />
       <div className="relative mx-auto mt-10 grid max-w-4xl gap-6 md:grid-cols-2">
