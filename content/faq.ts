@@ -39,6 +39,16 @@ export const faq: PreguntaFrecuente[] = [
       "Sí. Ofrecemos servicios integrales para instrumentos de proceso: instalación, configuración, calibración, verificación y mantenimiento, para asegurar mediciones precisas y mayor confiabilidad operativa en aplicaciones industriales críticas.",
   },
   {
+    pregunta: "¿A qué zona llegan con sus servicios?",
+    respuesta:
+      "Trabajamos en Bahía Blanca y la zona, acompañando a plantas industriales de la región. Si tu planta está fuera del área, escribinos igual y lo evaluamos.",
+  },
+  {
+    pregunta: "¿Trabajan con marcas que no sean EMERSON?",
+    respuesta:
+      "Nuestra especialidad es el portafolio de EMERSON: Fisher, Rosemount, Micro Motion, Crosby, Anderson Greenwood, Bettis, Keystone y Biffi, entre otras. Si tenés un equipo de otra marca, consultanos y te orientamos sobre cómo podemos ayudarte.",
+  },
+  {
     pregunta: "¿A qué industrias les prestan servicio?",
     respuesta:
       "Acompañamos a plantas de Oil & Gas, petroquímica, química, energía, alimentos y tratamiento de agua, entre otras aplicaciones industriales de la región.",
