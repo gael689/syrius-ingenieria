@@ -6,6 +6,8 @@ import { StockBanner } from "@/components/home/StockBanner";
 import { LinkedInFeed } from "@/components/home/LinkedInFeed";
 import { Reveal } from "@/components/common/Reveal";
 import { MarcasCarousel } from "@/components/common/MarcasCarousel";
+import { getLinkedInPosts } from "@/lib/cms/linkedin";
+import { createStaticClient } from "@/lib/supabase/static";
 
 /**
  * Inicio (Fase 2). Ritmo alternado default / subtle / dark para que las
@@ -16,7 +18,9 @@ import { MarcasCarousel } from "@/components/common/MarcasCarousel";
  * está debajo del fold— anima recién al entrar en el viewport: tiene que
  * animar justo cuando el usuario llega a leerla, no antes.
  */
-export default function Home() {
+export default async function Home() {
+  const posts = await getLinkedInPosts(createStaticClient());
+
   return (
     <>
       <Reveal mode="mount">
@@ -36,7 +40,7 @@ export default function Home() {
       </Reveal>
       <MarcasCarousel />
       <Reveal>
-        <LinkedInFeed />
+        <LinkedInFeed posts={posts} />
       </Reveal>
     </>
   );

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Container } from "@/components/layout/Container";
+import type { NavItem } from "@/lib/types";
 import { Logo } from "./Logo";
 import { DesktopNav } from "./DesktopNav";
 import { MobileNav } from "./MobileNav";
@@ -45,7 +46,7 @@ function MenuIcon({ open }: { open: boolean }) {
  * El tamaño del header y del logo es siempre el mismo (no achica al
  * scrollear): solo transicionan colores (fondo, borde, logo, texto).
  */
-export function Header() {
+export function Header({ navegacion }: { navegacion: NavItem[] }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
@@ -103,7 +104,7 @@ export function Header() {
         <Logo imgClassName="h-12 w-auto md:h-20" invert={logoInvert} />
 
         <div className="flex items-center gap-2">
-          <DesktopNav invert={transparent} />
+          <DesktopNav navegacion={navegacion} invert={transparent} />
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
@@ -121,7 +122,11 @@ export function Header() {
         </div>
       </Container>
 
-      <MobileNav open={mobileOpen} onNavigate={() => setMobileOpen(false)} />
+      <MobileNav
+        navegacion={navegacion}
+        open={mobileOpen}
+        onNavigate={() => setMobileOpen(false)}
+      />
     </header>
   );
 }

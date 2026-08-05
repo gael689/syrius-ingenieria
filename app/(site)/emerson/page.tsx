@@ -10,6 +10,8 @@ import { StatementPanel } from "@/components/common/StatementPanel";
 import { EmersonBadge } from "@/components/common/EmersonBadge";
 import { emersonPagina } from "@/content/emerson-pagina";
 import { conMarcaEmerson } from "@/lib/textEmphasis";
+import { getDestacados } from "@/lib/cms/destacados";
+import { createStaticClient } from "@/lib/supabase/static";
 
 export const metadata: Metadata = {
   title: "EMERSON Automation Solutions",
@@ -17,7 +19,9 @@ export const metadata: Metadata = {
     "SYRIUS Ingeniería SRL es representante de EMERSON Automation Solutions en Bahía Blanca y la zona: automatización, válvulas e instrumentación de clase mundial.",
 };
 
-export default function EmersonPage() {
+export default async function EmersonPage() {
+  const destacados = await getDestacados(createStaticClient());
+
   return (
     <>
       <PageHeader
@@ -42,7 +46,7 @@ export default function EmersonPage() {
         </Button>
       </StatementPanel>
 
-      <ProductosDestacados />
+      <ProductosDestacados destacados={destacados} />
 
       <Marcas />
 

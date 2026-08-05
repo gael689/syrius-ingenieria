@@ -53,19 +53,6 @@ export const stock = {
   ctaHref: "/contacto",
 } as const;
 
-/** Feed de LinkedIn del cierre del Inicio (docs/07). */
-export const linkedin = {
-  companyUrl: "https://www.linkedin.com/company/syrius-ingenieria-srl/posts/?feedView=all",
-  posts: [
-    {
-      embedUrl:
-        "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7472637529163354112",
-      title: "Publicación de LinkedIn de SYRIUS Ingeniería SRL",
-    },
-    {
-      embedUrl:
-        "https://www.linkedin.com/embed/feed/update/urn:li:share:7471203637755703296",
-      title: "Publicación de LinkedIn de SYRIUS Ingeniería SRL",
-    },
-  ],
-} as const;
+/** Link fijo del botón "Seguinos en LinkedIn" del cierre del Inicio (docs/07) — no es contenido editable desde el panel. */
+export const linkedinCompanyUrl =
+  "https://www.linkedin.com/company/syrius-ingenieria-srl/posts/?feedView=all";

@@ -1,7 +1,7 @@
 import { Container } from "@/components/layout/Container";
 import { SolutionCard } from "@/components/home/SolutionCard";
 import { Reveal } from "@/components/common/Reveal";
-import type { CategoriaCard } from "@/content/productos";
+import type { CategoriaCard } from "@/lib/cms/types";
 
 type CategoriaGridProps = {
   categorias: CategoriaCard[];

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/common/Reveal";
 import { conEnfasis } from "@/lib/textEmphasis";
-import type { CategoriaDetalle as CategoriaDetalleData } from "@/content/productos";
+import type { CategoriaDetalleVista as CategoriaDetalleData } from "@/lib/cms/types";
 
 type CategoriaDetalleProps = {
   data: CategoriaDetalleData;

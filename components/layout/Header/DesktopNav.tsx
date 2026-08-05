@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { navegacion } from "@/content/navegacion";
+import type { NavItem } from "@/lib/types";
 import { NavAccordion } from "./NavAccordion";
 
 function isActive(pathname: string, href: string) {
@@ -34,6 +34,7 @@ function Chevron() {
 }
 
 type DesktopNavProps = {
+  navegacion: NavItem[];
   /** Header transparente sobre el Hero: texto blanco en vez de navy. */
   invert?: boolean;
 };
@@ -51,7 +52,7 @@ type DesktopNavProps = {
  * hay que tocar su flechita — para no encadenar paneles hover uno arriba de
  * otro (ver `NavAccordion`, el mismo acordeón por click que usa el mobile).
  */
-export function DesktopNav({ invert = false }: DesktopNavProps) {
+export function DesktopNav({ navegacion, invert = false }: DesktopNavProps) {
   const pathname = usePathname();
 
   // Al navegar (ej. clickear un link dentro del panel), sacar el foco para

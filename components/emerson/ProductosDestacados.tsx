@@ -6,8 +6,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/common/Reveal";
 import { DestacadoCard } from "@/components/emerson/DestacadoCard";
-import { productosDestacados } from "@/content/emerson-pagina";
 import { conMarcaEmerson } from "@/lib/textEmphasis";
+import type { ProductoDestacado } from "@/lib/cms/types";
 
 /**
  * Vidriera de productos Emerson a la entrada de /emerson, antes de "Marcas
@@ -17,7 +17,7 @@ import { conMarcaEmerson } from "@/lib/textEmphasis";
  * el cliente, con foto real de cada uno (aisladas sobre blanco — por eso
  * `object-contain`, no `object-cover`, para no recortar el producto).
  */
-export function ProductosDestacados() {
+export function ProductosDestacados({ destacados }: { destacados: ProductoDestacado[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
@@ -62,12 +62,12 @@ export function ProductosDestacados() {
               onScroll={updateEdges}
               className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-              {productosDestacados.map((p) => (
+              {destacados.map((p) => (
                 <DestacadoCard
                   key={p.slug}
                   nombre={p.nombre}
                   descripcion={p.descripcion}
-                  image={p.image}
+                  image={p.imagen}
                 />
               ))}
             </div>

@@ -7,6 +7,8 @@ import { Sostenibilidad } from "@/components/empresa/Sostenibilidad";
 import { Clientes } from "@/components/empresa/Clientes";
 import { MarcasCarousel } from "@/components/common/MarcasCarousel";
 import { empresaPagina } from "@/content/empresa-pagina";
+import { getClientes } from "@/lib/cms/clientes";
+import { createStaticClient } from "@/lib/supabase/static";
 
 export const metadata: Metadata = {
   title: "Empresa",
@@ -14,7 +16,9 @@ export const metadata: Metadata = {
     "SYRIUS Ingeniería SRL: automatización industrial, válvulas de control e instrumentación. Misión, visión y valores.",
 };
 
-export default function EmpresaPage() {
+export default async function EmpresaPage() {
+  const clientes = await getClientes(createStaticClient());
+
   return (
     <>
       <PageHeader
@@ -37,7 +41,7 @@ export default function EmpresaPage() {
 
       <Sostenibilidad />
 
-      <Clientes />
+      <Clientes clientes={clientes} />
 
       <MarcasCarousel />
     </>

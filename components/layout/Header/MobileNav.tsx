@@ -1,10 +1,11 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { navegacion } from "@/content/navegacion";
+import type { NavItem } from "@/lib/types";
 import { NavAccordion } from "./NavAccordion";
 
 type MobileNavProps = {
+  navegacion: NavItem[];
   open: boolean;
   onNavigate: () => void;
 };
@@ -17,7 +18,7 @@ type MobileNavProps = {
  * necesita su propio scroll interno o el contenido que no entra en pantalla
  * queda inalcanzable al expandir categorías con muchos hijos (Productos).
  */
-export function MobileNav({ open, onNavigate }: MobileNavProps) {
+export function MobileNav({ navegacion, open, onNavigate }: MobileNavProps) {
   const pathname = usePathname();
 
   if (!open) return null;

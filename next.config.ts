@@ -17,10 +17,10 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    // Fotos subidas desde el panel (bucket "media"). Wildcard porque el
-    // subdominio del proyecto de Supabase todavía no existe (no hay cuenta
-    // creada) — cuando se cree, se puede acotar a ese host puntual.
-    remotePatterns: [{ protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" }],
+    // Fotos subidas desde el panel (bucket "media" del proyecto Supabase).
+    remotePatterns: [
+      { protocol: "https", hostname: "jitcmzauxwbqqpmtgqfz.supabase.co", pathname: "/storage/v1/object/public/**" },
+    ],
   },
 };
 export default nextConfig;

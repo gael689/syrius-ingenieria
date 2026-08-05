@@ -2,7 +2,7 @@ import { Container } from "@/components/layout/Container";
 import { Incluye } from "@/components/servicios/Incluye";
 import { FotosServicio } from "@/components/servicios/FotosServicio";
 import { Reveal } from "@/components/common/Reveal";
-import type { ServicioDetalle as ServicioDetalleData } from "@/content/servicios-pagina";
+import type { ServicioVista as ServicioDetalleData } from "@/lib/cms/types";
 
 type ServicioSeccionProps = {
   id: string;

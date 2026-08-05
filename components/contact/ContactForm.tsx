@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { ChangeEvent, FormEvent, ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { enviarConsultaContacto } from "@/lib/mail/contacto";
 
 type FormValues = {
   nombre: string;
@@ -66,14 +67,15 @@ function Field({
 }
 
 /**
- * Formulario de contacto (docs/07). Por ahora es solo frontend: valida en
- * cliente y muestra una confirmación, sin enviar a ningún servicio — la
- * lógica de envío (Route Handler + email) se conecta más adelante.
+ * Formulario de contacto (docs/07). Valida en cliente y envía la consulta
+ * por mail vía el Server Action `enviarConsultaContacto` (Resend).
  */
 export function ContactForm() {
   const [values, setValues] = useState<FormValues>(initialValues);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  const [errorEnvio, setErrorEnvio] = useState<string | null>(null);
 
   function handleChange(field: keyof FormValues) {
     return (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -81,12 +83,21 @@ export function ContactForm() {
     };
   }
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     const nextErrors = validate(values);
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length === 0) {
+    if (Object.keys(nextErrors).length > 0) return;
+
+    setEnviando(true);
+    setErrorEnvio(null);
+    const resultado = await enviarConsultaContacto(values);
+    setEnviando(false);
+
+    if (resultado.ok) {
       setSubmitted(true);
+    } else {
+      setErrorEnvio(resultado.error);
     }
   }
 
@@ -181,9 +192,11 @@ export function ContactForm() {
         />
       </Field>
 
+      {errorEnvio ? <p className="text-small text-error">{errorEnvio}</p> : null}
+
       <div className="flex justify-end">
-        <Button type="submit" size="lg">
-          Enviar
+        <Button type="submit" size="lg" disabled={enviando}>
+          {enviando ? "Enviando..." : "Enviar"}
         </Button>
       </div>
     </form>

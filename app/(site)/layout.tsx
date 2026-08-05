@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer/Footer";
 import { ScrollToTop } from "@/components/common/ScrollToTop";
 import { MotionProvider } from "@/components/common/MotionProvider";
 import { empresa } from "@/content/empresa";
+import { getNavegacionDinamica } from "@/lib/cms/navegacion";
 
 const plexSans = IBM_Plex_Sans({
   variable: "--font-plex",
@@ -13,6 +14,8 @@ const plexSans = IBM_Plex_Sans({
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: {
@@ -23,20 +26,22 @@ export const metadata: Metadata = {
     "Representantes de EMERSON Automation Solutions en Bahía Blanca y la zona. Soluciones de automatización, instrumentación y control de procesos para la industria.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const navegacion = await getNavegacionDinamica();
+
   return (
     <html lang="es" className={`${plexSans.variable} h-full`}>
       <body className="flex min-h-full flex-col">
         <ScrollToTop />
-        <Header />
+        <Header navegacion={navegacion} />
         <MotionProvider>
           <main className="flex-1">{children}</main>
         </MotionProvider>
-        <Footer />
+        <Footer navegacion={navegacion} />
       </body>
     </html>
   );

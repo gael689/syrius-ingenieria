@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Logo } from "@/components/layout/Header/Logo";
 import { empresa } from "@/content/empresa";
-import { navegacion } from "@/content/navegacion";
+import type { NavItem } from "@/lib/types";
 import { conMarcaEmerson } from "@/lib/textEmphasis";
 
 const anio = 2026;
@@ -38,7 +38,7 @@ function LinkColumn({
  * Footer institucional: logo + descripción, columnas de navegación y
  * productos, datos de contacto y franja de copyright.
  */
-export function Footer() {
+export function Footer({ navegacion }: { navegacion: NavItem[] }) {
   const principal = navegacion
     .filter((i) => !["/"].includes(i.href))
     .map((i) => ({ label: i.label, href: i.href }));

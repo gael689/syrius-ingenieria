@@ -2,7 +2,8 @@ import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { LinkedInPostEmbed } from "@/components/home/LinkedInPostEmbed";
-import { linkedin } from "@/content/home";
+import { linkedinCompanyUrl } from "@/content/home";
+import type { LinkedInPost } from "@/lib/cms/types";
 
 /** Isotipo de LinkedIn (glifo oficial), en su azul de marca. */
 function LinkedInGlyph() {
@@ -19,7 +20,7 @@ function LinkedInGlyph() {
  * Cierre del Inicio: últimas publicaciones de LinkedIn embebidas + CTA a la
  * página de la empresa (docs/07).
  */
-export function LinkedInFeed() {
+export function LinkedInFeed({ posts }: { posts: LinkedInPost[] }) {
   return (
     <Section id="novedades-en-linkedin" className="relative overflow-hidden">
       <div
@@ -36,13 +37,13 @@ export function LinkedInFeed() {
         </p>
       </div>
       <div className="relative mt-10 flex flex-wrap justify-center gap-6">
-        {linkedin.posts.map((post) => (
-          <LinkedInPostEmbed key={post.embedUrl} embedUrl={post.embedUrl} titulo={post.title} />
+        {posts.map((post) => (
+          <LinkedInPostEmbed key={post.id} embedUrl={post.embed_url} titulo={post.titulo} />
         ))}
       </div>
       <div className="relative mt-10 flex justify-center">
         <Button
-          href={linkedin.companyUrl}
+          href={linkedinCompanyUrl}
           target="_blank"
           rel="noopener noreferrer"
           variant="secondary"

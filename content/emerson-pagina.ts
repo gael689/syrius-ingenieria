@@ -11,63 +11,6 @@ export const emersonPagina = {
   ctaHref: "https://www.emerson.com/es/corporate",
 } as const;
 
-export type ProductoDestacado = {
-  slug: string;
-  nombre: string;
-  descripcion: string;
-  image: string;
-};
-
-/**
- * Selección de modelos puntuales para destacar a la entrada de /emerson
- * (carrusel) — pedido explícito del cliente. Fotos reales de cada modelo,
- * traídas de emerson.com (ver public/images/emerson/destacados).
- */
-export const productosDestacados: ProductoDestacado[] = [
-  {
-    slug: "dvc7k",
-    nombre: "Fisher™ FIELDVUE™ DVC7K",
-    descripcion: "Controlador digital de válvulas con diagnóstico embebido y feedback sin contacto físico.",
-    image: "/images/emerson/destacados/dvc7k.png",
-  },
-  {
-    slug: "dpc2k",
-    nombre: "Fisher™ FIELDVUE™ DPC2K",
-    descripcion: "Controlador digital de proceso electro-neumático, reemplazo directo de controladores neumáticos.",
-    image: "/images/emerson/destacados/dpc2k.png",
-  },
-  {
-    slug: "rosemount-3144p",
-    nombre: "Rosemount™ 3144P",
-    descripcion: "Transmisor de temperatura de alta exactitud y estabilidad, con carcasa de doble compartimento.",
-    image: "/images/emerson/destacados/rosemount-3144p.webp",
-  },
-  {
-    slug: "rosemount-x-well",
-    nombre: "Rosemount™ X-well™ Technology",
-    descripcion: "Medición de temperatura de proceso sin thermowell ni penetración, hasta 70% menos tiempo de instalación.",
-    image: "/images/emerson/destacados/rosemount-xwell.webp",
-  },
-  {
-    slug: "rosemount-4051slt",
-    nombre: "Rosemount™ 4051SLT",
-    descripcion: "Transmisor de nivel para tanques presurizados y ventilados, con conectividad Bluetooth.",
-    image: "/images/emerson/destacados/rosemount-4051slt.webp",
-  },
-  {
-    slug: "crosby-bellows-leak-detection",
-    nombre: "Crosby™ Bellows Leak Detection",
-    descripcion: "Detección de fugas por fuelle en tiempo real, hasta 90% menos emisiones fugitivas.",
-    image: "/images/emerson/destacados/crosby-j-series.png",
-  },
-  {
-    slug: "flexim-fluxus-f601",
-    nombre: "Flexim™ FLUXUS™ F601",
-    descripcion: "Caudalímetro ultrasónico portátil, no intrusivo (clamp-on), para servicio y mantenimiento.",
-    image: "/images/emerson/destacados/flexim-fluxus-f601.webp",
-  },
-];
-
 export type Marca = {
   slug: string;
   nombre: string;

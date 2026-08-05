@@ -98,6 +98,15 @@ public/
 > Ajustá nombres si hace falta, pero mantené el principio: **una carpeta = una
 > responsabilidad**, y el contenido separado de los componentes.
 
+## Git y deploy (IMPORTANTE)
+
+- **No agregar `Co-Authored-By` a los commits de este repo.** Vercel cuenta a
+  los co-autores como autores del commit y bloquea el deploy con "the commit
+  author does not have contributing access to the project" — `noreply@anthropic.com`
+  no es miembro del proyecto. Ya pasó con `8483b26` y `dd77e0a`.
+- El deploy de producción sale de `main`, así que un commit bloqueado deja el
+  sitio sin actualizar.
+
 ## Reglas de estilo/UX
 
 - Estética institucional, sobria, con mucho aire. Ver `docs/03-sistema-de-diseno.md`.

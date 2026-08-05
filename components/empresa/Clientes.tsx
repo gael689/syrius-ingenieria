@@ -2,13 +2,7 @@ import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/common/Reveal";
 import { LogoCard } from "@/components/empresa/LogoCard";
-import { clientesEmpresa } from "@/content/empresa-pagina";
-
-/** Ajustes puntuales de tamaño para logos que se ven chicos frente al resto. */
-const escalasPorLogo: Record<string, number> = {
-  "Pampa Energía": 1.4,
-  TGS: 1.6,
-};
+import type { Cliente } from "@/lib/cms/types";
 
 /**
  * Sección "Empresas que eligen trabajar con nosotros".
@@ -17,7 +11,7 @@ const escalasPorLogo: Record<string, number> = {
  * para que la sección se vea uniforme sin importar el fondo original de
  * cada logo.
  */
-export function Clientes() {
+export function Clientes({ clientes }: { clientes: Cliente[] }) {
   return (
     <section className="bg-tint-panel py-16 md:py-24">
       <Container>
@@ -35,13 +29,13 @@ export function Clientes() {
         </Reveal>
 
         <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-5">
-          {clientesEmpresa.map((cliente, i) => (
+          {clientes.map((cliente, i) => (
             <LogoCard
               key={cliente.nombre}
               nombre={cliente.nombre}
               logo={cliente.logo}
               invertir={cliente.invertir}
-              escala={escalasPorLogo[cliente.nombre] ?? 1}
+              escala={cliente.escala}
               delayMs={i * 50}
             />
           ))}
