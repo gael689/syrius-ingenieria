@@ -1,19 +1,41 @@
 # Plan — Panel autoadministrable (Supabase)
 
-Estado: **fases 1 a 4 implementadas en código — los 5 módulos del panel están
-construidos.** Sigue sin haber ninguna conexión real a Supabase — no existe la cuenta
-todavía. Todo lo de abajo compila y buildea sin credenciales (`npm run build` y
-`npx tsc --noEmit` verificados de punta a punta, sin errores); `/admin` va a funcionar
-de verdad recién con las variables de entorno de la fase 6. Mientras tanto, si alguien
-entra a `/admin` sin credenciales cargadas, ve un mensaje claro explicando eso — no una
-pantalla en blanco ni un error críptico.
+> **Estado: TERMINADO Y EN PRODUCCIÓN.** Las 6 fases están completas. El proyecto
+> de Supabase existe (`Syrius`, región sa-east-1), las migraciones y el seed están
+> aplicados, el bucket `media` creado, y el sitio público **ya lee de la base**.
+> El dominio `syriusingenieria.com.ar` apunta a Vercel y el formulario de contacto
+> envía por Resend con el dominio verificado.
+>
+> Lo que sigue abajo es el plan original, que se conserva como registro de las
+> decisiones de diseño. Para el estado actual del sitio ver
+> `entregable-cliente/INFORME-WEB.md` y `entregable-cliente/INFORME-SEO-GEO.md`.
 
-**El sitio público no se tocó**: sigue leyendo `content/*.ts` como siempre, es 100%
-estático (verificado en el build: todas sus rutas aparecen `○`), y no depende de
-Supabase para nada. La única reorganización fue de archivos: el sitio se movió a un
-grupo de rutas `app/(site)/` y el panel a `app/(admin)/`, cada uno con su propio layout
-raíz (`<html>/<body>` propio) — es el mecanismo que ofrece Next.js para que `/admin`
-tenga su propia interfaz sin el Header/Footer del sitio. Ninguna URL pública cambió.
+## Cierre: qué cambió respecto del plan
+
+- **El sitio público ya no lee `content/*.ts`** para productos, servicios,
+  destacados, clientes ni LinkedIn: todo sale de Supabase. Se borraron
+  `content/productos.ts`, `content/servicios-pagina.ts` y `content/navegacion.ts`,
+  y las 20 páginas estáticas de productos.
+- **Se construyó el catch-all** `app/(site)/productos/[[...slug]]/page.tsx` (fase 3)
+  y el **menú dinámico** del Header y del Footer.
+- **Hizo falta un cliente de Supabase sin cookies** (`lib/supabase/static.ts`): el
+  cliente con sesión (`server.ts`) llama a `cookies()` y volvía dinámicas las
+  páginas públicas, rompiendo el prerender. Con el cliente estático, las 30 rutas
+  siguen siendo `○`/`●` en el build.
+- **Se sumó SEO/GEO** que no estaba en el plan original: `app/sitemap.ts`,
+  `app/robots.ts`, JSON-LD (`lib/seo/schemas.ts`), canónicas, Open Graph y 404 propia.
+- **Pendiente del plan que NO se hizo**: la vista previa "Nivel 2" (página completa
+  en iframe con selector escritorio/celular). La vista previa Nivel 1 sí está en los
+  5 módulos.
+
+---
+
+**El sitio público conserva su diseño intacto**: los componentes visuales son los
+mismos, solo cambió de dónde vienen los datos. La reorganización de archivos fue el
+grupo de rutas `app/(site)/` para el sitio y `app/(admin)/` para el panel, cada uno
+con su propio layout raíz (`<html>/<body>` propio) — es el mecanismo de Next.js para
+que `/admin` tenga su propia interfaz sin el Header/Footer del sitio. Ninguna URL
+pública cambió.
 
 ## Qué hay construido, módulo por módulo
 
