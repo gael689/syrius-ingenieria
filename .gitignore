@@ -42,3 +42,7 @@ next-env.d.ts
 
 # Claude Code local settings, skills, and nested worktrees
 /.claude/
+
+# Entregables al cliente: el manual del panel incluye las credenciales de
+# acceso a /admin y este repo es público. No se versiona.
+/entregable-cliente/
