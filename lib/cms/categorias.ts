@@ -54,6 +54,17 @@ export async function getRutasPublicadas(supabase?: Cliente): Promise<string[]> 
   return data.map((c) => c.ruta);
 }
 
+/** Rutas + fecha de última edición, para declarar `lastModified` en el sitemap. */
+export async function getRutasParaSitemap(
+  supabase?: Cliente
+): Promise<{ ruta: string; actualizado: string }[]> {
+  const cliente = supabase ?? (await createClient());
+  const { data, error } = await cliente.from("categorias").select("ruta, updated_at");
+
+  if (error) throw new Error(error.message);
+  return data.map((c) => ({ ruta: c.ruta, actualizado: c.updated_at }));
+}
+
 export async function getCategoriaPorId(id: string): Promise<Categoria | null> {
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -126,6 +137,35 @@ export async function getOpcionesDePadre(idAExcluir?: string): Promise<OpcionPad
   return data
     .filter((c) => c.tipo === "rama" && !excluidos.has(c.id))
     .map((c) => ({ id: c.id, etiqueta: `${"— ".repeat(nivelDe(c))}${c.nombre}`, nivel: nivelDe(c) }));
+}
+
+/**
+ * Cadena de ancestros de una categoría, de la raíz hasta ella misma, para
+ * armar la miga de pan (`BreadcrumbList`) de los datos estructurados.
+ */
+export async function getMigas(
+  categoria: Categoria,
+  supabase?: Cliente
+): Promise<{ nombre: string; ruta: string }[]> {
+  const cliente = supabase ?? (await createClient());
+  const { data, error } = await cliente.from("categorias").select("id, parent_id, nombre, ruta");
+
+  if (error) throw new Error(error.message);
+
+  const porId = new Map(data.map((c) => [c.id, c]));
+  const cadena: { nombre: string; ruta: string }[] = [];
+
+  let actual = porId.get(categoria.id);
+  while (actual) {
+    cadena.unshift({ nombre: actual.nombre, ruta: `/productos/${actual.ruta}` });
+    actual = actual.parent_id ? porId.get(actual.parent_id) : undefined;
+  }
+
+  return [
+    { nombre: "Inicio", ruta: "/" },
+    { nombre: "Productos", ruta: "/productos" },
+    ...cadena,
+  ];
 }
 
 export type CtaEfectivo = { titulo: string; texto: string };

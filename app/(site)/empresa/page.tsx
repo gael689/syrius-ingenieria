@@ -14,6 +14,13 @@ export const metadata: Metadata = {
   title: "Empresa",
   description:
     "SYRIUS Ingeniería SRL: automatización industrial, válvulas de control e instrumentación. Misión, visión y valores.",
+  alternates: { canonical: "/empresa" },
+  openGraph: {
+    title: "Empresa · SYRIUS Ingeniería SRL",
+    description:
+      "Equipo de ingenieros y técnicos especializados en automatización, válvulas e instrumentación industrial en Bahía Blanca desde 2002.",
+    url: "/empresa",
+  },
 };
 
 export default async function EmpresaPage() {

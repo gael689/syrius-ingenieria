@@ -46,3 +46,8 @@ next-env.d.ts
 # Entregables al cliente: el manual del panel incluye las credenciales de
 # acceso a /admin y este repo es público. No se versiona.
 /entregable-cliente/
+
+# Material de trabajo: originales sin optimizar que el cliente fue mandando.
+# Lo que se publica vive en /public/images.
+/imagenes-demo/
+/elementos-final-control.jpeg

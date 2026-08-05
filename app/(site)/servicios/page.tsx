@@ -6,11 +6,20 @@ import { Reveal } from "@/components/common/Reveal";
 import { getServicios } from "@/lib/cms/servicios";
 import { createStaticClient } from "@/lib/supabase/static";
 import type { FotoServicio } from "@/components/servicios/FotosServicio";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { schemaServicios, schemaBreadcrumb } from "@/lib/seo/schemas";
 
 export const metadata: Metadata = {
   title: "Servicios",
   description:
-    "Servicios de ingeniería, mantenimiento de válvulas e instrumentos para la industria.",
+    "Ingeniería, mantenimiento y reparación de válvulas de control y seguridad, calibración de instrumentos y automatización de procesos, con taller propio en Bahía Blanca.",
+  alternates: { canonical: "/servicios" },
+  openGraph: {
+    title: "Servicios · SYRIUS Ingeniería SRL",
+    description:
+      "Ingeniería, mantenimiento de válvulas, calibración de instrumentos y automatización para la industria de la región.",
+    url: "/servicios",
+  },
 };
 
 /**
@@ -46,6 +55,14 @@ export default async function ServiciosPage() {
 
   return (
     <>
+      <JsonLd schema={schemaServicios(servicios)} />
+      <JsonLd
+        schema={schemaBreadcrumb([
+          { nombre: "Inicio", ruta: "/" },
+          { nombre: "Servicios", ruta: "/servicios" },
+        ])}
+      />
+
       <PageHeader
         title="Servicios de ingeniería y mantenimiento"
         lead="Acompañamos a la industria con servicios especializados de ingeniería, mantenimiento de válvulas e instrumentos, para operar procesos más seguros, eficientes y confiables."

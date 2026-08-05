@@ -8,6 +8,23 @@ import { Reveal } from "@/components/common/Reveal";
 import { MarcasCarousel } from "@/components/common/MarcasCarousel";
 import { getLinkedInPosts } from "@/lib/cms/linkedin";
 import { createStaticClient } from "@/lib/supabase/static";
+import type { Metadata } from "next";
+
+/**
+ * El Inicio no usa el `template` de títulos del layout (que agrega
+ * "· SYRIUS Ingeniería SRL" al final): acá el título ya nombra a la empresa,
+ * y repetirlo lo dejaría cortado en los resultados de Google. Por eso
+ * `absolute`.
+ */
+export const metadata: Metadata = {
+  title: {
+    absolute:
+      "SYRIUS Ingeniería SRL — Automatización, válvulas e instrumentación en Bahía Blanca",
+  },
+  description:
+    "Representantes de EMERSON Automation Solutions en Bahía Blanca. Válvulas de control, instrumentación, automatización y servicios de ingeniería y mantenimiento para la industria. Más de 20 años de trayectoria.",
+  alternates: { canonical: "/" },
+};
 
 /**
  * Inicio (Fase 2). Ritmo alternado default / subtle / dark para que las

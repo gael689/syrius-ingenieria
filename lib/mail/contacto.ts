@@ -39,8 +39,11 @@ export async function enviarConsultaContacto(valores: ConsultaContacto): Promise
     from: process.env.CONTACT_FROM_EMAIL ?? "Syrius Ingeniería SRL <onboarding@resend.dev>",
     to,
     replyTo: email,
-    subject: `[Web] ${asunto}`,
+    subject: `[Formulario web] ${asunto}`,
     text: [
+      "Este mensaje llegó a través del formulario de contacto de syriusingenieria.com.ar.",
+      "Para responderle a quien consultó, contestá este mismo mail: llega directo a su casilla.",
+      "",
       `Nombre: ${nombre}`,
       telefono ? `Teléfono: ${telefono}` : null,
       `Email: ${email}`,

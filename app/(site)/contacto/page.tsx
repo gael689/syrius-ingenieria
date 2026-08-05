@@ -10,7 +10,14 @@ import { contactoPagina } from "@/content/contacto";
 export const metadata: Metadata = {
   title: "Contacto",
   description:
-    "Contactate con SYRIUS Ingeniería SRL: dirección, ubicación y formulario de consulta.",
+    "Contactate con SYRIUS Ingeniería SRL en Chile 542, Bahía Blanca. Teléfono, email, WhatsApp, ubicación y formulario de consulta técnica.",
+  alternates: { canonical: "/contacto" },
+  openGraph: {
+    title: "Contacto · SYRIUS Ingeniería SRL",
+    description:
+      "Chile 542, Bahía Blanca. Contanos tu aplicación y te asesoramos sin compromiso.",
+    url: "/contacto",
+  },
 };
 
 export default function ContactoPage() {

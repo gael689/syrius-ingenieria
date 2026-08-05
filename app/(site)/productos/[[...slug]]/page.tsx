@@ -11,8 +11,15 @@ import {
   getHijos,
   getCtaEfectivo,
   getRutasPublicadas,
+  getMigas,
 } from "@/lib/cms/categorias";
 import { createStaticClient } from "@/lib/supabase/static";
+import { JsonLd } from "@/components/seo/JsonLd";
+import {
+  schemaBreadcrumb,
+  schemaCategoriaProducto,
+  schemaListaCategorias,
+} from "@/lib/seo/schemas";
 import type { CategoriaCard, Categoria } from "@/lib/cms/types";
 
 /**
@@ -62,19 +69,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
 
   if (!slug || slug.length === 0) {
+    const descripcion =
+      "Catálogo de productos EMERSON Automation Solutions: elementos finales de control e instrumentos de medición para la industria.";
     return {
       title: "Productos",
-      description:
-        "Catálogo de productos EMERSON Automation Solutions: elementos finales de control e instrumentos de medición para la industria.",
+      description: descripcion,
+      alternates: { canonical: "/productos" },
+      openGraph: { title: "Productos · SYRIUS Ingeniería SRL", description: descripcion, url: "/productos" },
     };
   }
 
   const categoria = await getPorRuta(slug.join("/"), createStaticClient());
   if (!categoria) return {};
 
+  const titulo = categoria.seo_title ?? categoria.titulo_pagina;
+  const descripcion = categoria.seo_desc ?? categoria.lead ?? undefined;
+  const ruta = `/productos/${categoria.ruta}`;
+
   return {
-    title: categoria.seo_title ?? categoria.titulo_pagina,
-    description: categoria.seo_desc ?? categoria.lead ?? undefined,
+    title: titulo,
+    description: descripcion,
+    alternates: { canonical: ruta },
+    openGraph: {
+      title: `${titulo} · SYRIUS Ingeniería SRL`,
+      description: descripcion,
+      url: ruta,
+      ...(categoria.imagen?.startsWith("/") ? { images: [categoria.imagen] } : {}),
+    },
   };
 }
 
@@ -87,6 +108,14 @@ export default async function ProductosPage({ params }: Props) {
 
     return (
       <>
+        <JsonLd
+          schema={schemaBreadcrumb([
+            { nombre: "Inicio", ruta: "/" },
+            { nombre: "Productos", ruta: "/productos" },
+          ])}
+        />
+        <JsonLd schema={schemaListaCategorias(OVERVIEW.title, ramas)} />
+
         <PageHeader
           title={OVERVIEW.title}
           lead={OVERVIEW.lead}
@@ -115,12 +144,16 @@ export default async function ProductosPage({ params }: Props) {
   if (!categoria) notFound();
 
   const cta = await getCtaEfectivo(categoria, supabase);
+  const migas = await getMigas(categoria, supabase);
 
   if (categoria.tipo === "rama") {
     const hijos = await getHijos(categoria.id, supabase);
 
     return (
       <>
+        <JsonLd schema={schemaBreadcrumb(migas)} />
+        <JsonLd schema={schemaListaCategorias(categoria.titulo_pagina, hijos)} />
+
         <PageHeader
           title={categoria.titulo_pagina}
           lead={categoria.lead ?? undefined}
@@ -147,6 +180,9 @@ export default async function ProductosPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd schema={schemaBreadcrumb(migas)} />
+      <JsonLd schema={schemaCategoriaProducto(categoria)} />
+
       <PageHeader
         title={categoria.titulo_pagina}
         lead={categoria.lead ?? undefined}

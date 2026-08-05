@@ -64,9 +64,9 @@ export function MisionVision() {
 
                 <LineaAcento ancho={72} grosor={5} delayMs={i * 120} />
 
-                <h3 className="mt-5 text-h1 font-bold">
+                <h2 className="mt-5 text-h1 font-bold">
                   <Acento>{b.titulo}</Acento>
-                </h3>
+                </h2>
                 <p className="mt-4 text-[1.125rem] leading-[1.7] text-text">
                   {b.texto}
                 </p>
@@ -82,9 +82,9 @@ export function MisionVision() {
 
         <div className="pt-12">
           <LineaAcento ancho={72} grosor={5} />
-          <h3 className="mt-5 text-h1 font-bold">
+          <h2 className="mt-5 text-h1 font-bold">
             <Acento>Nuestros valores</Acento>
-          </h3>
+          </h2>
 
           <div className="relative mt-8">
             {/* Eje alineado al centro de los nodos (size-10 → 20px, menos

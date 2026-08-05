@@ -17,6 +17,13 @@ export const metadata: Metadata = {
   title: "EMERSON Automation Solutions",
   description:
     "SYRIUS Ingeniería SRL es representante de EMERSON Automation Solutions en Bahía Blanca y la zona: automatización, válvulas e instrumentación de clase mundial.",
+  alternates: { canonical: "/emerson" },
+  openGraph: {
+    title: "EMERSON Automation Solutions · SYRIUS Ingeniería SRL",
+    description:
+      "Representantes de EMERSON en Bahía Blanca. Marcas Fisher, Rosemount, Micro Motion, Crosby, Bettis, Keystone, Anderson Greenwood y Biffi.",
+    url: "/emerson",
+  },
 };
 
 export default async function EmersonPage() {
