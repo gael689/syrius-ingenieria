@@ -1,6 +1,7 @@
 import { empresa } from "@/content/empresa";
 import { SITE_URL, urlAbsoluta } from "@/lib/site";
 import type { Categoria, Servicio } from "@/lib/cms/types";
+import type { PreguntaFrecuente } from "@/content/faq";
 
 /**
  * Constructores de los datos estructurados del sitio (schema.org).
@@ -126,6 +127,26 @@ export function schemaListaCategorias(nombre: string, hijos: Categoria[]) {
       position: i + 1,
       name: hijo.nombre,
       url: urlAbsoluta(`/productos/${hijo.ruta}`),
+    })),
+  };
+}
+
+/**
+ * Preguntas frecuentes. Es el bloque que más chance da de que un asistente de
+ * IA cite al sitio, porque le entrega respuestas ya formuladas.
+ *
+ * ⚠️ Google exige que estas preguntas y respuestas estén **visibles** en la
+ * misma página. Si se saca el componente `FAQ` de la página, hay que sacar
+ * también este schema.
+ */
+export function schemaFaq(preguntas: PreguntaFrecuente[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: preguntas.map((item) => ({
+      "@type": "Question",
+      name: item.pregunta,
+      acceptedAnswer: { "@type": "Answer", text: item.respuesta },
     })),
   };
 }

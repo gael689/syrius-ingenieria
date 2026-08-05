@@ -5,7 +5,11 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactInfo } from "@/components/contact/ContactInfo";
 import { ContactMap } from "@/components/contact/ContactMap";
 import { Reveal } from "@/components/common/Reveal";
+import { FAQ } from "@/components/common/FAQ";
 import { contactoPagina } from "@/content/contacto";
+import { faq } from "@/content/faq";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { schemaFaq, schemaBreadcrumb } from "@/lib/seo/schemas";
 
 export const metadata: Metadata = {
   title: "Contacto",
@@ -23,6 +27,14 @@ export const metadata: Metadata = {
 export default function ContactoPage() {
   return (
     <>
+      <JsonLd schema={schemaFaq(faq)} />
+      <JsonLd
+        schema={schemaBreadcrumb([
+          { nombre: "Inicio", ruta: "/" },
+          { nombre: "Contacto", ruta: "/contacto" },
+        ])}
+      />
+
       <PageHeader
         title={contactoPagina.title}
         lead={contactoPagina.lead}
@@ -45,6 +57,8 @@ export default function ContactoPage() {
           </Reveal>
         </Container>
       </section>
+
+      <FAQ preguntas={faq} variant="subtle" />
     </>
   );
 }
