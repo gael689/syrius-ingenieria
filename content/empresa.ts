@@ -14,7 +14,7 @@ export const empresa = {
   ciudad: "Bahía Blanca, Buenos Aires, Argentina",
   direccion: "Chile 542, B8000DQL Bahía Blanca, Provincia de Buenos Aires",
   telefono: "+54 291 456 0934",
-  email: "ordenes@syriusingenieria.com.ar",
+  email: "ventas@syriusingenieria.com.ar",
   whatsapp: "5492914140832", // solo dígitos, formato internacional (ej. 5492911234567)
   linkedin: "https://www.linkedin.com/company/syrius-ingenieria-srl/posts/?feedView=all",
   mapaUrl: "https://maps.app.goo.gl/qgpJWdqHkuttvbRa6",

@@ -67,7 +67,7 @@ export default async function ServiciosPage() {
         title="Servicios de ingeniería y mantenimiento"
         lead="Acompañamos a la industria con servicios especializados de ingeniería, mantenimiento de válvulas e instrumentos, para operar procesos más seguros, eficientes y confiables."
         image="/images/servicios/servicios.jpg"
-        imageAlt="Técnicos trabajando en servicios de ingeniería industrial"
+        imageAlt="Taller de SYRIUS Ingeniería con válvulas de control Fisher y herramental listos para servicio"
       />
 
       {servicios.map((servicio, i) => (
