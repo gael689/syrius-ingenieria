@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { QuienesSomos } from "@/components/empresa/QuienesSomos";
+import { BrochureBand } from "@/components/empresa/BrochureBand";
 import { AboutStats } from "@/components/empresa/AboutStats";
 import { MisionVision } from "@/components/empresa/MisionVision";
 import { Sostenibilidad } from "@/components/empresa/Sostenibilidad";
@@ -41,6 +42,8 @@ export default async function EmpresaPage() {
       />
 
       <QuienesSomos />
+
+      <BrochureBand />
 
       <AboutStats />
 

@@ -16,6 +16,14 @@ export const empresaPagina = {
     "Ser una empresa referente en automatización e instrumentación industrial, reconocida por la calidad de sus soluciones, el compromiso con sus clientes y la excelencia técnica.",
 } as const;
 
+/** Franja de descarga del brochure institucional, debajo de "Quiénes somos". */
+export const brochureEmpresa = {
+  titulo: "Brochure institucional",
+  texto: "Soluciones, marcas representadas y clientes que confían en nosotros, en un PDF descargable.",
+  archivo: "/brochure/syrius-ingenieria-brochure.pdf",
+  ctaLabel: "Descargar PDF",
+} as const;
+
 /** Bloque "Sustentabilidad y responsabilidad ambiental" — versión resumida (pedido del cliente). */
 export const sostenibilidadEmpresa = {
   titulo: "Comprometidos con una industria más eficiente y sostenible",

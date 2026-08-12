@@ -20,6 +20,8 @@ import {
   MapPinIcon,
   EnvelopeIcon,
   PhoneIcon,
+  ArrowDownTrayIcon,
+  DocumentTextIcon,
 } from "@heroicons/react/24/outline";
 
 /**
@@ -47,7 +49,9 @@ export type IconName =
   | "refresh"
   | "mapPin"
   | "mail"
-  | "phone";
+  | "phone"
+  | "download"
+  | "document";
 
 const iconMap: Record<IconName, ComponentType<SVGProps<SVGSVGElement>>> = {
   shield: ShieldCheckIcon,
@@ -70,6 +74,8 @@ const iconMap: Record<IconName, ComponentType<SVGProps<SVGSVGElement>>> = {
   mapPin: MapPinIcon,
   mail: EnvelopeIcon,
   phone: PhoneIcon,
+  download: ArrowDownTrayIcon,
+  document: DocumentTextIcon,
 };
 
 type IconProps = SVGProps<SVGSVGElement> & {
