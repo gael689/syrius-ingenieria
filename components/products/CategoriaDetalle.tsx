@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
@@ -10,6 +11,8 @@ type CategoriaDetalleProps = {
   data: CategoriaDetalleData;
   /** true para vista previa con una imagen recién elegida en el panel (URL `blob:` local). */
   unoptimized?: boolean;
+  /** Botones de consulta, antes del link al catálogo de EMERSON. */
+  acciones?: ReactNode;
 };
 
 /**
@@ -18,7 +21,7 @@ type CategoriaDetalleProps = {
  * que usa el `PageHeader` de la página como fondo del hero (mismo `data.image`
  * en los dos lugares) — no hay un campo de imagen separado.
  */
-export function CategoriaDetalle({ data, unoptimized = false }: CategoriaDetalleProps) {
+export function CategoriaDetalle({ data, unoptimized = false, acciones }: CategoriaDetalleProps) {
   return (
     <section className="bg-tint-panel py-14 md:py-20">
       <Container>
@@ -33,13 +36,13 @@ export function CategoriaDetalle({ data, unoptimized = false }: CategoriaDetalle
                 "bg-gradient-to-r from-primary to-slate-600 bg-clip-text font-bold text-transparent"
               )}
             </p>
+            {acciones}
             <Button
               href={data.catalogoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              variant="secondary"
-              size="lg"
-              className="w-fit text-[1.0625rem] md:text-[1.125rem]"
+              variant="ghost"
+              className="-ml-4 w-fit"
             >
               Ver catálogo en EMERSON
               <Icon name="arrowRight" size={18} />

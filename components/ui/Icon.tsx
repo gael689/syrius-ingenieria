@@ -22,6 +22,7 @@ import {
   PhoneIcon,
   ArrowDownTrayIcon,
   DocumentTextIcon,
+  ChartBarIcon,
 } from "@heroicons/react/24/outline";
 
 /**
@@ -51,7 +52,8 @@ export type IconName =
   | "mail"
   | "phone"
   | "download"
-  | "document";
+  | "document"
+  | "chart";
 
 const iconMap: Record<IconName, ComponentType<SVGProps<SVGSVGElement>>> = {
   shield: ShieldCheckIcon,
@@ -76,6 +78,7 @@ const iconMap: Record<IconName, ComponentType<SVGProps<SVGSVGElement>>> = {
   phone: PhoneIcon,
   download: ArrowDownTrayIcon,
   document: DocumentTextIcon,
+  chart: ChartBarIcon,
 };
 
 type IconProps = SVGProps<SVGSVGElement> & {

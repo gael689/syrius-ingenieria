@@ -48,11 +48,14 @@ export function Hero() {
           <p className="text-[1.25rem] leading-[1.6] text-slate-200 md:text-[1.5rem]">
             {hero.bajada}
           </p>
-          <div className="mt-2">
+          <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+            <Button href="/contacto" size="lg" variant="inverse">
+              Pedir cotización
+            </Button>
             <Button
               href="#por-que-syrius"
               size="lg"
-              variant="inverse"
+              variant="outline-inverse"
               className="shadow-lg shadow-black/30 transition-transform duration-200 hover:-translate-y-0.5"
             >
               Conocé Syrius Ingeniería SRL

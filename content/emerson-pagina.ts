@@ -2,6 +2,7 @@
 
 export const emersonPagina = {
   title: "Tecnología líder para la industria mundial",
+  lead: "Somos representantes de EMERSON Automation Solutions en Bahía Blanca, Argentina.",
   parrafos: [
     "EMERSON Automation Solutions es una compañía global con **más de un siglo de experiencia** desarrollando tecnologías para la automatización industrial, la medición de procesos y el control de plantas industriales.",
     "Su portafolio incluye sistemas de automatización, válvulas, actuadores, instrumentos de medición, software industrial y soluciones digitales que permiten **optimizar el rendimiento**, aumentar la disponibilidad de los activos y mejorar la seguridad operacional.",

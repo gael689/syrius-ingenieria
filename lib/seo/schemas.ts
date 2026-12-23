@@ -2,6 +2,7 @@ import { empresa } from "@/content/empresa";
 import { SITE_URL, urlAbsoluta } from "@/lib/site";
 import type { Categoria, Servicio } from "@/lib/cms/types";
 import type { PreguntaFrecuente } from "@/content/faq";
+import type { PaginaServicio } from "@/lib/cms/paginas-servicio";
 
 /**
  * Constructores de los datos estructurados del sitio (schema.org).
@@ -151,6 +152,23 @@ export function schemaFaq(preguntas: PreguntaFrecuente[]) {
   };
 }
 
+/** La página propia de un servicio. */
+export function schemaServicio(pagina: PaginaServicio) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: pagina.detalle?.tituloPagina ?? pagina.titulo,
+    description: pagina.texto,
+    url: urlAbsoluta(`/servicios/${pagina.slug}`),
+    provider: { "@id": ID_ORGANIZACION },
+    areaServed: [
+      { "@type": "City", name: "Bahía Blanca" },
+      { "@type": "State", name: "Provincia de Buenos Aires" },
+    ],
+    serviceType: pagina.titulo,
+  };
+}
+
 /** Los servicios de /servicios, cada uno como un Service ofrecido por Syrius. */
 export function schemaServicios(servicios: Servicio[]) {
   return {
@@ -165,7 +183,7 @@ export function schemaServicios(servicios: Servicio[]) {
         "@type": "Service",
         name: servicio.titulo,
         description: servicio.texto,
-        url: urlAbsoluta(`/servicios#${servicio.slug}`),
+        url: urlAbsoluta(`/servicios/${servicio.slug}`),
         provider: { "@id": ID_ORGANIZACION },
         areaServed: { "@type": "State", name: "Provincia de Buenos Aires" },
         serviceType: servicio.titulo,

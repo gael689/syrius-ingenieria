@@ -6,6 +6,12 @@ export const metadata: Metadata = { title: "Inicio" };
 
 const modulos = [
   {
+    titulo: "Analítica",
+    descripcion: "Cuánta gente entra al sitio, de dónde viene y cuántos intentan contactarse.",
+    href: "/admin/analitica",
+    icon: "chart" as const,
+  },
+  {
     titulo: "Servicios",
     descripcion: "Crear, editar, ocultar y ordenar los servicios que se muestran en la página Servicios y en el menú.",
     href: "/admin/servicios",

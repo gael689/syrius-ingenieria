@@ -137,6 +137,36 @@ export type Database = {
         };
         Relationships: [];
       };
+      eventos: {
+        Row: {
+          creado_en: string;
+          dispositivo: string;
+          id: number;
+          origen: string | null;
+          ruta: string;
+          sesion: string;
+          tipo: string;
+        };
+        Insert: {
+          creado_en?: string;
+          dispositivo: string;
+          id?: never;
+          origen?: string | null;
+          ruta: string;
+          sesion: string;
+          tipo: string;
+        };
+        Update: {
+          creado_en?: string;
+          dispositivo?: string;
+          id?: never;
+          origen?: string | null;
+          ruta?: string;
+          sesion?: string;
+          tipo?: string;
+        };
+        Relationships: [];
+      };
       linkedin_posts: {
         Row: {
           created_at: string;
@@ -251,6 +281,7 @@ export type Database = {
     };
     Functions: {
       eliminar_imagen_storage: { Args: { p_ruta: string }; Returns: undefined };
+      resumen_analitica: { Args: { p_dias: number }; Returns: Json };
     };
     Enums: {
       [_ in never]: never;

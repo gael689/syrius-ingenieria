@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataPagina } from "@/lib/seo/metadata";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { QuienesSomos } from "@/components/empresa/QuienesSomos";
 import { BrochureBand } from "@/components/empresa/BrochureBand";
@@ -11,18 +12,13 @@ import { empresaPagina } from "@/content/empresa-pagina";
 import { getClientes } from "@/lib/cms/clientes";
 import { createStaticClient } from "@/lib/supabase/static";
 
-export const metadata: Metadata = {
-  title: "Empresa",
-  description:
-    "SYRIUS Ingeniería SRL: automatización industrial, válvulas de control e instrumentación. Misión, visión y valores.",
-  alternates: { canonical: "/empresa" },
-  openGraph: {
-    title: "Empresa · SYRIUS Ingeniería SRL",
-    description:
-      "Equipo de ingenieros y técnicos especializados en automatización, válvulas e instrumentación industrial en Bahía Blanca desde 2002.",
-    url: "/empresa",
-  },
-};
+export const metadata: Metadata = metadataPagina({
+  titulo: "Empresa",
+  descripcion:
+    "Equipo de ingenieros y técnicos especializados en automatización, válvulas e instrumentación industrial en Bahía Blanca desde 2002.",
+  ruta: "/empresa",
+  imagen: "/images/home/hero-oficina.jpg",
+});
 
 export default async function EmpresaPage() {
   const clientes = await getClientes(createStaticClient());

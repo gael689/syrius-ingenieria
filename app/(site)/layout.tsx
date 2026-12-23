@@ -3,6 +3,8 @@ import { IBM_Plex_Sans } from "next/font/google";
 import "../globals.css";
 import { Header } from "@/components/layout/Header/Header";
 import { Footer } from "@/components/layout/Footer/Footer";
+import { WhatsAppFab } from "@/components/common/WhatsAppFab";
+import { Medidor } from "@/components/analitica/Medidor";
 import { ScrollToTop } from "@/components/common/ScrollToTop";
 import { MotionProvider } from "@/components/common/MotionProvider";
 import { empresa } from "@/content/empresa";
@@ -83,11 +85,13 @@ export default async function RootLayout({
         <JsonLd schema={schemaOrganizacion()} />
         <JsonLd schema={schemaSitio()} />
         <ScrollToTop />
+        <Medidor />
         <Header navegacion={navegacion} />
         <MotionProvider>
           <main className="flex-1">{children}</main>
         </MotionProvider>
         <Footer navegacion={navegacion} />
+        <WhatsAppFab />
       </body>
     </html>
   );

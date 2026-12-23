@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
 import { Incluye } from "@/components/servicios/Incluye";
 import { FotosServicio } from "@/components/servicios/FotosServicio";
@@ -8,6 +9,8 @@ type ServicioSeccionProps = {
   id: string;
   data: ServicioDetalleData;
   variant?: "default" | "subtle";
+  /** Botones debajo de "qué incluye". */
+  acciones?: ReactNode;
 };
 
 /**
@@ -21,6 +24,7 @@ export function ServicioSeccion({
   id,
   data,
   variant = "default",
+  acciones,
 }: ServicioSeccionProps) {
   return (
     <section
@@ -40,6 +44,7 @@ export function ServicioSeccion({
           <div className="mx-auto mt-8 max-w-md">
             <Incluye bullets={data.bullets} />
           </div>
+          {acciones ? <div className="mt-8">{acciones}</div> : null}
           {data.fotos?.length ? <FotosServicio fotos={data.fotos} /> : null}
         </Reveal>
       </Container>

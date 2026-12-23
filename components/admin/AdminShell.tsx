@@ -2,10 +2,11 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { AdminNavLink } from "@/components/admin/AdminNavLink";
+import { ExcluirNavegador } from "@/components/analitica/ExcluirNavegador";
 import { cerrarSesion } from "@/lib/cms/mutations/auth";
 
 /**
- * Estructura fija del panel: barra lateral con los 5 módulos + topbar con el
+ * Estructura fija del panel: barra lateral con los módulos + topbar con el
  * usuario logueado y "Cerrar sesión". Ver docs/plan-panel-admin.md 6.1: todo
  * grande, nada que haga falta explicar por fuera de la propia pantalla.
  */
@@ -18,6 +19,7 @@ export function AdminShell({
 }) {
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
+      <ExcluirNavegador />
       <aside className="flex shrink-0 flex-col gap-1 border-b border-border bg-surface p-4 md:w-72 md:border-b-0 md:border-r md:p-6">
         <div className="mb-4 px-2">
           <p className="text-[1.375rem] font-bold text-primary">Panel Syrius</p>
@@ -27,6 +29,9 @@ export function AdminShell({
         <nav className="flex flex-col gap-1" aria-label="Secciones del panel">
           <AdminNavLink href="/admin" icon={<Icon name="gauge" size={22} />}>
             Inicio
+          </AdminNavLink>
+          <AdminNavLink href="/admin/analitica" icon={<Icon name="chart" size={22} />}>
+            Analítica
           </AdminNavLink>
           <AdminNavLink href="/admin/servicios" icon={<Icon name="wrench" size={22} />}>
             Servicios

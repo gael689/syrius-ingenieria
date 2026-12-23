@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataPagina } from "@/lib/seo/metadata";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -13,18 +14,13 @@ import { conMarcaEmerson } from "@/lib/textEmphasis";
 import { getDestacados } from "@/lib/cms/destacados";
 import { createStaticClient } from "@/lib/supabase/static";
 
-export const metadata: Metadata = {
-  title: "EMERSON Automation Solutions",
-  description:
-    "SYRIUS Ingeniería SRL es representante de EMERSON Automation Solutions en Bahía Blanca y la zona: automatización, válvulas e instrumentación de clase mundial.",
-  alternates: { canonical: "/emerson" },
-  openGraph: {
-    title: "EMERSON Automation Solutions · SYRIUS Ingeniería SRL",
-    description:
-      "Representantes de EMERSON en Bahía Blanca. Marcas Fisher, Rosemount, Micro Motion, Crosby, Bettis, Keystone, Anderson Greenwood y Biffi.",
-    url: "/emerson",
-  },
-};
+export const metadata: Metadata = metadataPagina({
+  titulo: "Representante de EMERSON en Bahía Blanca, Argentina",
+  descripcion:
+    "Representantes de EMERSON Automation Solutions en Bahía Blanca, Argentina: Fisher, Rosemount, Micro Motion, Crosby, Bettis, Keystone y más. Asesoramiento, venta y servicio técnico local.",
+  ruta: "/emerson",
+  imagen: "/images/emerson/emerson.jpg",
+});
 
 export default async function EmersonPage() {
   const destacados = await getDestacados(createStaticClient());
@@ -33,6 +29,7 @@ export default async function EmersonPage() {
     <>
       <PageHeader
         title={emersonPagina.title}
+        lead={emersonPagina.lead}
         image="/images/emerson/emerson.jpg"
         imageAlt="Tecnología EMERSON Automation Solutions en plantas industriales"
         rightSlot={<EmersonBadge variant="white" size="lg" />}

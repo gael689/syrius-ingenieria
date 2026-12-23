@@ -3,8 +3,8 @@ import { empresa } from "@/content/empresa";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 
 /**
- * Botón flotante de WhatsApp. Se renderiza explícitamente desde cada page.tsx
- * que lo necesita (Inicio, Empresa) en vez de detectar la ruta con JS.
+ * Botón flotante de WhatsApp, presente en todo el sitio público (ver
+ * app/(site)/layout.tsx).
  */
 export function WhatsAppFab() {
   if (!empresa.whatsapp) return null;

@@ -18,8 +18,16 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import {
   schemaBreadcrumb,
   schemaCategoriaProducto,
+  schemaFaq,
   schemaListaCategorias,
 } from "@/lib/seo/schemas";
+import { fichasProductos, titulosSeoRamas } from "@/content/fichas-productos";
+import { FichaAmpliada } from "@/components/products/FichaAmpliada";
+import { BotonesConsulta } from "@/components/common/BotonesConsulta";
+import { FAQ } from "@/components/common/FAQ";
+import { linkCotizacion } from "@/lib/contacto";
+import { metadataPagina } from "@/lib/seo/metadata";
+import { urlDeImagen } from "@/lib/cms/storage";
 import type { CategoriaCard, Categoria } from "@/lib/cms/types";
 
 /**
@@ -71,32 +79,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!slug || slug.length === 0) {
     const descripcion =
       "Catálogo de productos EMERSON Automation Solutions: elementos finales de control e instrumentos de medición para la industria.";
-    return {
-      title: "Productos",
-      description: descripcion,
-      alternates: { canonical: "/productos" },
-      openGraph: { title: "Productos · SYRIUS Ingeniería SRL", description: descripcion, url: "/productos" },
-    };
+    return metadataPagina({
+      titulo: "Productos EMERSON: válvulas e instrumentación",
+      descripcion,
+      ruta: "/productos",
+      imagen: "/images/productos/productos.jpg",
+    });
   }
 
   const categoria = await getPorRuta(slug.join("/"), createStaticClient());
   if (!categoria) return {};
 
-  const titulo = categoria.seo_title ?? categoria.titulo_pagina;
-  const descripcion = categoria.seo_desc ?? categoria.lead ?? undefined;
-  const ruta = `/productos/${categoria.ruta}`;
-
-  return {
-    title: titulo,
-    description: descripcion,
-    alternates: { canonical: ruta },
-    openGraph: {
-      title: `${titulo} · SYRIUS Ingeniería SRL`,
-      description: descripcion,
-      url: ruta,
-      ...(categoria.imagen?.startsWith("/") ? { images: [categoria.imagen] } : {}),
-    },
-  };
+  return metadataPagina({
+    titulo:
+      categoria.seo_title ??
+      fichasProductos[categoria.ruta]?.tituloSeo ??
+      titulosSeoRamas[categoria.ruta] ??
+      categoria.titulo_pagina,
+    descripcion: categoria.seo_desc ?? categoria.lead ?? undefined,
+    ruta: `/productos/${categoria.ruta}`,
+    imagen: categoria.imagen ? urlDeImagen(categoria.imagen) : undefined,
+  });
 }
 
 export default async function ProductosPage({ params }: Props) {
@@ -178,10 +181,13 @@ export default async function ProductosPage({ params }: Props) {
     );
   }
 
+  const ficha = fichasProductos[categoria.ruta];
+
   return (
     <>
       <JsonLd schema={schemaBreadcrumb(migas)} />
       <JsonLd schema={schemaCategoriaProducto(categoria)} />
+      {ficha ? <JsonLd schema={schemaFaq(ficha.preguntas)} /> : null}
 
       <PageHeader
         title={categoria.titulo_pagina}
@@ -199,14 +205,22 @@ export default async function ProductosPage({ params }: Props) {
           image: categoria.imagen ?? "",
           catalogoUrl: categoria.catalogo_url ?? "",
         }}
+        acciones={<BotonesConsulta tema={categoria.titulo_pagina} />}
       />
+
+      {ficha ? (
+        <>
+          <FichaAmpliada ficha={ficha} />
+          <FAQ preguntas={ficha.preguntas} titulo={`Sobre ${categoria.titulo_pagina}`} />
+        </>
+      ) : null}
 
       <Reveal>
         <CTABand
           title={cta.titulo}
           text={cta.texto}
-          buttonLabel="Contactanos"
-          buttonHref="/contacto"
+          buttonLabel="Pedir cotización"
+          buttonHref={linkCotizacion(categoria.titulo_pagina)}
         />
       </Reveal>
     </>

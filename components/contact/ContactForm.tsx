@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { ChangeEvent, FormEvent, ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { registrarEvento } from "@/lib/analitica/registrar";
 import { enviarConsultaContacto } from "@/lib/mail/contacto";
 
 type FormValues = {
@@ -70,8 +71,8 @@ function Field({
  * Formulario de contacto (docs/07). Valida en cliente y envía la consulta
  * por mail vía el Server Action `enviarConsultaContacto` (Resend).
  */
-export function ContactForm() {
-  const [values, setValues] = useState<FormValues>(initialValues);
+export function ContactForm({ asuntoInicial = "" }: { asuntoInicial?: string }) {
+  const [values, setValues] = useState<FormValues>({ ...initialValues, asunto: asuntoInicial });
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const [enviando, setEnviando] = useState(false);
@@ -95,6 +96,7 @@ export function ContactForm() {
     setEnviando(false);
 
     if (resultado.ok) {
+      registrarEvento("formulario");
       setSubmitted(true);
     } else {
       setErrorEnvio(resultado.error);

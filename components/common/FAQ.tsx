@@ -16,10 +16,12 @@ import type { PreguntaFrecuente } from "@/content/faq";
 export function FAQ({
   preguntas,
   variant = "default",
+  titulo = "Lo que más nos consultan",
 }: {
   preguntas: PreguntaFrecuente[];
   /** Alterna el tono de fondo, igual que `CategoriaGrid` y `ServicioSeccion`. */
   variant?: "default" | "subtle";
+  titulo?: string;
 }) {
   return (
     <section
@@ -31,7 +33,7 @@ export function FAQ({
         <Reveal>
           <SectionHeading
             eyebrow="Preguntas frecuentes"
-            title="Lo que más nos consultan"
+            title={titulo}
             subtitle="Si no encontrás lo que buscabas, escribinos y te respondemos a la brevedad."
             align="center"
             className="mx-auto mb-12 max-w-3xl"

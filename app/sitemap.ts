@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
 import { getRutasParaSitemap } from "@/lib/cms/categorias";
+import { getPaginasServicio } from "@/lib/cms/paginas-servicio";
 import { createStaticClient } from "@/lib/supabase/static";
 import { urlAbsoluta } from "@/lib/site";
 
 /**
- * Sitemap de las 30 URLs públicas. Las 5 páginas fijas van a mano; las 24
- * categorías de Productos salen de la base, así que una categoría nueva
- * cargada desde el panel aparece sola acá (y en el menú) sin tocar código.
+ * Sitemap de las URLs públicas. Las páginas fijas van a mano; las de
+ * Productos y Servicios salen de la base, así que una nueva cargada desde el
+ * panel aparece sola acá (y en el menú) sin tocar código.
  *
  * `/admin/**` queda afuera a propósito: es privado (ver app/robots.ts).
  */
@@ -31,5 +32,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: ruta.split("/").length <= 2 ? 0.8 : 0.6,
   }));
 
-  return [...fijas, ...productos];
+  const servicios: MetadataRoute.Sitemap = (await getPaginasServicio()).map(({ slug }) => ({
+    url: urlAbsoluta(`/servicios/${slug}`),
+    lastModified: ahora,
+    changeFrequency: "monthly",
+    priority: 0.9,
+  }));
+
+  return [...fijas, ...servicios, ...productos];
 }

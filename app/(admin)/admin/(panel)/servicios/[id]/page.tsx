@@ -22,7 +22,7 @@ export default async function EditarServicioPage({
       <EncabezadoPantalla
         titulo={`Editar "${servicio.titulo}"`}
         explicacion='Estos cambios se ven en la sección correspondiente de la página Servicios apenas los guardás.'
-        verEnElSitioHref={`/servicios#${servicio.slug}`}
+        verEnElSitioHref={`/servicios/${servicio.slug}`}
       />
       <ServicioFormulario servicio={servicio} accion={actualizarServicio.bind(null, id)} />
     </div>

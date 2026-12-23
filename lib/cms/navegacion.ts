@@ -29,7 +29,7 @@ export async function getNavegacionDinamica(): Promise<NavItem[]> {
       href: "/servicios",
       children: servicios.map((s) => ({
         label: s.titulo,
-        href: `/servicios#${s.slug}`,
+        href: `/servicios/${s.slug}`,
       })),
     },
     {

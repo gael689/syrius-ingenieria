@@ -5,50 +5,19 @@ import { CTABand } from "@/components/common/CTABand";
 import { Reveal } from "@/components/common/Reveal";
 import { getServicios } from "@/lib/cms/servicios";
 import { createStaticClient } from "@/lib/supabase/static";
-import type { FotoServicio } from "@/components/servicios/FotosServicio";
+import { serviciosDetalle } from "@/content/servicios-detalle";
+import { metadataPagina } from "@/lib/seo/metadata";
+import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { schemaServicios, schemaBreadcrumb } from "@/lib/seo/schemas";
 
-export const metadata: Metadata = {
-  title: "Servicios",
-  description:
+export const metadata: Metadata = metadataPagina({
+  titulo: "Servicios industriales en Bahía Blanca",
+  descripcion:
     "Ingeniería, mantenimiento y reparación de válvulas de control y seguridad, calibración de instrumentos y automatización de procesos, con taller propio en Bahía Blanca.",
-  alternates: { canonical: "/servicios" },
-  openGraph: {
-    title: "Servicios · SYRIUS Ingeniería SRL",
-    description:
-      "Ingeniería, mantenimiento de válvulas, calibración de instrumentos y automatización para la industria de la región.",
-    url: "/servicios",
-  },
-};
-
-/**
- * Fotos propias del taller de SYRIUS por servicio: no son contenido editable
- * desde el panel (la tabla `servicios` no modela galerías), así que quedan
- * acá, referenciadas por el `slug` del servicio en la base.
- */
-const FOTOS_POR_SERVICIO: Record<string, FotoServicio[]> = {
-  "mantenimiento-valvulas": [
-    {
-      src: "/images/servicios/taller-valvulas.jpg",
-      alt: "Dos válvulas de control Fisher con actuador neumático en el taller de SYRIUS Ingeniería",
-    },
-    {
-      src: "/images/servicios/taller-fisher.jpg",
-      alt: "Válvula Fisher desarmada sobre la morsa durante una reparación",
-    },
-    {
-      src: "/images/servicios/taller-valvulas-2.jpg",
-      alt: "Válvula de control Fisher lista para prueba en el taller",
-    },
-  ],
-  instrumentos: [
-    {
-      src: "/images/servicios/banco-pruebas.jpg",
-      alt: "Banco de prueba y calibración de instrumentos en el taller de SYRIUS Ingeniería",
-    },
-  ],
-};
+  ruta: "/servicios",
+  imagen: "/images/servicios/servicios.jpg",
+});
 
 export default async function ServiciosPage() {
   const servicios = await getServicios(createStaticClient());
@@ -79,8 +48,13 @@ export default async function ServiciosPage() {
             title: servicio.titulo,
             textoObligatorio: servicio.texto,
             bullets: servicio.bullets,
-            fotos: FOTOS_POR_SERVICIO[servicio.slug],
+            fotos: serviciosDetalle[servicio.slug]?.fotos,
           }}
+          acciones={
+            <Button href={`/servicios/${servicio.slug}`} size="lg">
+              Ver más sobre {servicio.titulo}
+            </Button>
+          }
         />
       ))}
 
